@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日本己書 亞洲區文化交流作品展｜展會成果</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Serif+TC:wght@400;600;900&family=Yuji+Boku&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7efd9; --paper2:#fbf6e6; --ink:#1d1710; --gold:#c8962a; --gold2:#e3b54a; --gold3:#a8760f;
+  --seal:#c23b2a; --green:#4a7a52; --line:rgba(168,118,15,.45);
+  --brush:'Yuji Boku','Noto Serif TC',serif; --hand:'Klee One','Noto Serif TC',serif; --serif:'Noto Serif TC',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--serif);color:var(--ink);background:var(--paper);line-height:1.8;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .38  0 0 0 0 .15  0 0 0 .09 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+  -webkit-text-size-adjust:100%}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* seigaiha pattern */
+.wave{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'><g fill='none' stroke='%23fff' stroke-opacity='.28' stroke-width='1.2'><circle cx='30' cy='30' r='28'/><circle cx='30' cy='30' r='20'/><circle cx='30' cy='30' r='12'/><circle cx='0' cy='0' r='28'/><circle cx='0' cy='0' r='20'/><circle cx='0' cy='0' r='12'/><circle cx='60' cy='0' r='28'/><circle cx='60' cy='0' r='20'/><circle cx='60' cy='0' r='12'/></g></svg>")}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:50;background:rgba(247,239,217,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--brush);font-size:20px;text-decoration:none}
+.seal{display:inline-grid;place-items:center;width:30px;height:30px;background:var(--seal);color:#fff;font-family:var(--brush);font-size:20px;line-height:1;border-radius:4px;transform:rotate(-5deg);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.nav{display:flex;gap:18px;font-size:14px}
+.nav a{text-decoration:none;opacity:.8}
+.nav a:hover{opacity:1;color:var(--gold3)}
+.share-btn{font-family:var(--hand);font-weight:600;font-size:15px;border:none;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--gold2),var(--gold3));padding:8px 16px;border-radius:999px;display:flex;align-items:center;gap:6px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.share-btn:active{transform:translateY(1px)}
+@media(max-width:640px){.nav{display:none}}
+
+/* share sheet */
+.sheet-bg{position:fixed;inset:0;background:rgba(20,14,6,.55);z-index:90;display:none;align-items:flex-end;justify-content:center}
+.sheet-bg.on{display:flex}
+.sheet{background:var(--paper2);width:100%;max-width:460px;border-radius:20px 20px 0 0;padding:22px 20px 28px;border-top:4px solid var(--gold)}
+@media(min-width:640px){.sheet-bg{align-items:center}.sheet{border-radius:20px}}
+.sheet h3{font-family:var(--brush);font-size:26px;margin-bottom:4px}
+.sheet p.s{font-size:13px;opacity:.7;margin-bottom:14px}
+.urlbox{width:100%;border:1px dashed var(--gold3);background:#fff;border-radius:10px;padding:10px 12px;font-size:13px;font-family:ui-monospace,monospace;margin-bottom:12px}
+.srow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.srow a,.srow button{font-family:var(--hand);font-weight:600;font-size:15px;text-align:center;text-decoration:none;border:1.5px solid var(--gold3);background:#fff;color:var(--ink);padding:10px 6px;border-radius:12px;cursor:pointer}
+.srow .primary{background:var(--gold);color:#fff;border-color:var(--gold3)}
+.sheet .close{margin-top:14px;width:100%;border:none;background:none;font-family:var(--hand);font-size:14px;opacity:.6;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 20px;border-radius:999px;font-family:var(--hand);opacity:0;pointer-events:none;transition:.3s;z-index:99}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* hero */
+.hero{padding:28px 0 46px}
+.card-gold{position:relative;border-radius:22px;overflow:hidden;color:#1d1710;
+  background:linear-gradient(135deg,#e6bb55 0%,#cf9a2c 45%,#b9831b 100%);box-shadow:0 18px 40px -14px rgba(120,80,10,.55),inset 0 0 0 1px rgba(255,255,255,.4)}
+.card-gold::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 20% 0%,rgba(255,255,255,.35),transparent 55%)}
+.hero .card-gold{padding:34px 24px 0}
+.hero .wave{position:absolute;inset:0;opacity:.9}
+.hero-in{position:relative;z-index:2}
+.kicker{font-family:var(--hand);font-weight:600;letter-spacing:.2em;font-size:13px;color:#4a3205}
+.h1{font-family:var(--brush);font-weight:400;line-height:1.08;margin:8px 0 4px;color:#150f06;text-shadow:0 2px 0 rgba(255,255,255,.35)}
+.h1 .a{display:block;font-size:clamp(66px,17vw,132px)}
+.h1 .b{display:block;font-size:clamp(24px,6.3vw,56px);letter-spacing:.04em}
+.tag{display:inline-block;font-family:var(--hand);font-weight:600;background:rgba(21,15,6,.88);color:#f3d58a;border-radius:999px;padding:3px 14px;font-size:14px;margin:6px 0 16px}
+.meta{display:grid;gap:4px;font-family:var(--hand);font-size:16px;font-weight:600}
+.hero-photo{position:relative;z-index:2;margin:26px -24px 0;border-top:3px solid rgba(255,255,255,.6)}
+.hero-photo img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 40%}
+.stamp{position:absolute;right:14px;top:14px;z-index:3;width:74px;height:74px;display:grid;place-items:center;text-align:center;border:3px solid var(--seal);color:var(--seal);font-family:var(--brush);font-size:17px;line-height:1.15;border-radius:8px;transform:rotate(7deg);background:rgba(255,246,226,.94);box-shadow:0 4px 10px rgba(0,0,0,.25)}
+@media(min-width:820px){
+  .hero .card-gold{display:grid;grid-template-columns:1.05fr 1fr;padding:0}
+  .hero-text{padding:50px 24px 50px 46px}
+  .h1 .a{font-size:clamp(72px,8.4vw,100px);white-space:nowrap}
+  .h1 .b{font-size:clamp(26px,3.1vw,38px)}
+  .hero-photo{margin:0;border-top:none;border-left:3px solid rgba(255,255,255,.6)}
+  .hero-photo img{height:100%;aspect-ratio:auto}
+}
+
+/* sections */
+section{padding:56px 0}
+.sec-h{text-align:center;margin-bottom:30px}
+.sec-h small{font-family:var(--hand);font-weight:600;letter-spacing:.3em;color:var(--gold3);font-size:13px}
+.sec-h h2{font-family:var(--brush);font-weight:400;font-size:clamp(34px,8vw,54px);line-height:1.2;margin-top:2px}
+.sec-h p{max-width:560px;margin:8px auto 0;font-size:15px;opacity:.78}
+.sec-h .ink{display:block;width:90px;height:8px;margin:12px auto 0;background:var(--ink);border-radius:50% 40% 60% 40%/100% 100% 60% 60%;transform:rotate(-1.5deg)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:18px 14px 14px;text-align:center;position:relative;box-shadow:0 6px 0 -2px rgba(168,118,15,.25)}
+.stat::before{content:"";position:absolute;inset:6px;border:1px solid rgba(168,118,15,.3);border-radius:9px;pointer-events:none}
+.stat .n{font-family:var(--brush);font-size:56px;line-height:1.1;color:var(--ink)}
+.stat .n sup{font-size:.45em;color:var(--seal);vertical-align:top;margin-left:2px}
+.stat .u{font-family:var(--hand);font-weight:600;font-size:15px}
+.stat .d{font-size:12px;opacity:.65;margin-top:2px}
+.note{font-size:12px;opacity:.55;text-align:center;margin-top:14px;font-family:var(--hand)}
+
+/* lively gallery */
+.band{background:linear-gradient(180deg,rgba(200,150,42,.12),rgba(200,150,42,.04))}
+.mosaic{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.ph{position:relative;margin:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:#ddd;box-shadow:0 10px 24px -14px rgba(60,40,0,.6);border:4px solid #fffaf0}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.ph:hover img{transform:scale(1.04)}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;color:#fff;font-family:var(--hand);font-weight:600;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.m1{grid-column:span 6;aspect-ratio:16/10}
+.m2,.m3{grid-column:span 3;aspect-ratio:1/1}
+.m4{grid-column:span 6;aspect-ratio:16/9}
+@media(min-width:760px){
+  .m1{grid-column:span 4;grid-row:span 2;aspect-ratio:auto;min-height:420px}
+  .m2,.m3{grid-column:span 2;aspect-ratio:auto}
+  .m4{grid-column:span 3;aspect-ratio:4/3}
+  .m5{grid-column:span 3;aspect-ratio:4/3}
+}
+.m5{grid-column:span 6;aspect-ratio:16/9}
+.quote{margin:34px auto 0;text-align:center;font-family:var(--brush);font-size:clamp(22px,5.5vw,34px);line-height:1.5}
+.quote span{display:block;font-family:var(--hand);font-size:14px;opacity:.6;margin-top:4px}
+
+/* activities */
+.acts{display:grid;gap:16px}
+@media(min-width:760px){.acts{grid-template-columns:1fr 1fr}}
+.act{display:flex;gap:16px;align-items:flex-start;background:var(--paper2);border:1.5px solid var(--gold3);border-radius:16px;padding:20px}
+.act .no{flex:none;width:52px;height:52px;border-radius:50%;background:var(--seal);color:#fff;display:grid;place-items:center;font-family:var(--brush);font-size:28px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+.act h3{font-family:var(--hand);font-size:20px;font-weight:600}
+.act p{font-size:14.5px;opacity:.8}
+.pill{display:inline-block;font-family:var(--hand);font-size:13px;font-weight:600;background:var(--ink);color:#f3d58a;padding:0 10px;border-radius:999px;margin-bottom:4px}
+
+/* dojo */
+.dojo-tabs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 14px;margin:0 -4px;-webkit-overflow-scrolling:touch}
+.dtab{flex:none;scroll-snap-align:start;min-width:0;width:158px;border:1.5px solid var(--gold3);background:var(--paper2);border-radius:14px;padding:12px 12px 10px;text-align:left;cursor:pointer;font-family:inherit;color:inherit;position:relative}
+.dtab b{display:block;font-family:var(--brush);font-weight:400;font-size:19px;line-height:1.25}
+.dtab span{font-family:var(--hand);font-size:12px;opacity:.7}
+.dtab.on{background:linear-gradient(135deg,#e6bb55,#c8962a);box-shadow:0 8px 16px -8px rgba(120,80,10,.7)}
+.dtab.soon{opacity:.55;cursor:default;border-style:dashed}
+.dtab .n{position:absolute;right:10px;top:8px;font-family:var(--hand);font-size:12px;opacity:.5}
+.panel{display:none;margin-top:10px}
+.panel.on{display:block}
+.teacher{display:grid;gap:22px;margin-bottom:26px}
+@media(min-width:820px){.teacher{grid-template-columns:420px 1fr;align-items:stretch}}
+.biz{position:relative;border-radius:18px;overflow:hidden;padding:22px;color:#1d1710;background:linear-gradient(135deg,#e6bb55,#c8962a 55%,#a8760f);box-shadow:0 18px 34px -16px rgba(120,80,10,.7)}
+.biz .wave{position:absolute;inset:0}
+.biz-in{position:relative;z-index:2}
+.biz .dj{font-family:var(--brush);font-size:34px;line-height:1.15;text-shadow:0 2px 0 rgba(255,255,255,.35)}
+.biz .row{display:flex;align-items:center;gap:14px;margin-top:16px;background:rgba(251,246,230,.88);border-radius:12px;padding:14px}
+.avatar{flex:none;width:76px;height:76px;border-radius:50%;border:3px solid var(--gold);display:grid;place-items:center;background:#fffaf0;font-family:var(--brush);font-size:44px;color:var(--ink);position:relative}
+.avatar::after{content:"己";position:absolute;right:-6px;bottom:-4px;width:24px;height:24px;border-radius:4px;background:var(--seal);color:#fff;font-size:15px;display:grid;place-items:center;transform:rotate(-6deg)}
+.who .nm{font-family:var(--brush);font-size:34px;line-height:1.1}
+.who .rl{font-family:var(--hand);font-weight:600;font-size:14px}
+.who .rl2{font-size:12.5px;opacity:.75}
+.intro{background:var(--paper2);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.intro h3{font-family:var(--brush);font-weight:400;font-size:28px;text-wrap:balance}
+.intro p{font-size:14.5px;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chips span{font-family:var(--hand);font-weight:600;font-size:13px;border:1.5px solid var(--gold3);border-radius:999px;padding:1px 12px;background:#fff}
+.sub{font-family:var(--hand);font-weight:600;font-size:17px;margin:6px 0 12px;display:flex;align-items:center;gap:10px}
+.sub::after{content:"";flex:1;height:1px;background:var(--line)}
+.works{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:760px){.works{grid-template-columns:repeat(4,1fr)}}
+.works .ph{aspect-ratio:3/4}
+.works .ph:nth-child(odd){transform:rotate(-1deg)}
+.works .ph:nth-child(even){transform:rotate(1deg)}
+.tour{display:grid;gap:22px;margin-top:32px;align-items:center}
+@media(min-width:820px){.tour{grid-template-columns:300px 1fr}}
+.vid{border-radius:20px;overflow:hidden;border:6px solid var(--ink);background:#000;max-width:300px;margin:0 auto;box-shadow:0 20px 40px -18px rgba(0,0,0,.7)}
+.vid video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+.tour h3{font-family:var(--brush);font-weight:400;font-size:30px}
+.tour p{font-size:14.5px;opacity:.82}
+.one{max-width:560px;margin:0 auto}
+.one .ph{aspect-ratio:3/4}
+.works.two{max-width:760px;margin:0 auto;grid-template-columns:1fr 1fr}
+.works.two .ph{transform:none}
+.works.three .ph{transform:none}
+.works.three .ph:last-child{grid-column:span 2;aspect-ratio:4/3}
+@media(min-width:760px){.works.three{grid-template-columns:repeat(3,1fr);max-width:900px;margin:0 auto}.works.three .ph:last-child{grid-column:auto;aspect-ratio:3/4}}
+
+/* about */
+.about{display:grid;gap:14px}
+@media(min-width:760px){.about{grid-template-columns:1fr 1fr}}
+.box{background:var(--paper2);border:1px solid var(--line);border-radius:16px;padding:20px}
+.box h3{font-family:var(--hand);font-weight:600;font-size:17px;margin-bottom:6px}
+.box p,.box li{font-size:14px;opacity:.85}
+.box ul{list-style:none;columns:1}
+.box li{padding:1px 0}
+
+footer{padding:40px 0 60px;text-align:center;border-top:1px solid var(--line)}
+footer .big{font-family:var(--brush);font-size:30px}
+footer p{font-size:12.5px;opacity:.6;font-family:var(--hand)}
+footer .seal{width:42px;height:42px;font-size:28px;margin-bottom:8px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(10,7,3,.92);z-index:100;display:none;place-items:center;padding:14px;cursor:zoom-out}
+.lb.on{display:grid}
+.lb img{max-height:92vh;max-width:96vw;object-fit:contain;border-radius:6px}
+
+.rv{opacity:1;transform:none}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="seal">己</span>己書展・成果</a>
+    <nav class="nav">
+      <a href="#numbers">成果</a><a href="#live">現場</a><a href="#acts">活動</a><a href="#dojo">道場</a>
+    </nav>
+    <button class="share-btn" id="shareBtn" aria-haspopup="dialog">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>分享
+    </button>
+  </div>
+</header>
+
+<div class="sheet-bg" id="sheetBg" role="dialog" aria-modal="true" aria-label="分享">
+  <div class="sheet">
+    <h3>分享這一頁</h3>
+    <p class="s">把這次己書展的成果，分享給朋友吧</p>
+    <input class="urlbox" id="urlBox" readonly>
+    <div class="srow">
+      <button class="primary" id="copyBtn">複製連結</button>
+      <a id="lineLink" target="_blank" rel="noopener">LINE</a>
+      <a id="fbLink" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <button class="close" id="closeSheet">關閉</button>
+  </div>
+</div>
+<div class="toast" id="toast">已複製連結</div>
+
+<main id="top">
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <div class="card-gold">
+      <div class="wave"></div>
+      <div class="hero-text hero-in" style="padding-bottom:0">
+        <div class="kicker">2026.11.26 – 11.29　展會成果報告</div>
+        <h1 class="h1"><span class="a">日本己書</span><span class="b">亞洲區文化交流作品展</span></h1>
+        <span class="tag">日本・臺灣・香港</span>
+        <div class="meta">
+          <div>📍 台北地下街 四號廣場（Y19 出口）</div>
+          <div>🕙 每日 10:00 – 17:00　✦ 免費入場</div>
+        </div>
+      </div>
+      <div class="hero-photo"><div class="stamp">圓滿<br>成功</div><img src="img/p08.jpg" alt="台北地下街四號廣場的己書展現場" fetchpriority="high"></div>
+    </div>
+  </div>
+</div>
+
+<!-- NUMBERS -->
+<section id="numbers" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-h rv"><small>RESULTS</small><h2>展會成果</h2><i class="ink"></i></div>
+    <div class="stats rv">
+      <div class="stat"><div class="n"><span data-c="4">4</span></div><div class="u">天</div><div class="d">11/26 – 11/29 連續展出</div></div>
+      <div class="stat"><div class="n"><span data-c="3">3</span></div><div class="u">地</div><div class="d">日本・臺灣・香港同台</div></div>
+      <div class="stat"><div class="n"><span data-c="20">20</span><sup>＋</sup></div><div class="u">個道場</div><div class="d">三地道場共襄盛舉</div></div>
+      <div class="stat"><div class="n"><span data-c="0">0</span></div><div class="u">元入場</div><div class="d">歡迎參觀，免費體驗</div></div>
+    </div>
+    <p class="note">道場數依展覽海報之主辦、特別參展、參展單位署名統計</p>
+  </div>
+</section>
+
+<!-- LIVE -->
+<section id="live" class="band">
+  <div class="wrap">
+    <div class="sec-h rv"><small>LIVE</small><h2>現場熱絡</h2><p>體驗桌前坐滿了人，大家提起筆，寫出屬於自己的字。</p><i class="ink"></i></div>
+    <div class="mosaic rv">
+      <figure class="ph m1"><img src="img/p05.jpg" alt="民眾圍坐體驗己書" loading="lazy" style="object-position:center 60%"><figcaption>體驗桌座無虛席，老師手把手教學</figcaption></figure>
+      <figure class="ph m2"><img src="img/p02.jpg" alt="己書台灣旗幟" loading="lazy"><figcaption>旗幟迎風，一眼就找到</figcaption></figure>
+      <figure class="ph m3"><img src="img/p01.jpg" alt="展覽海報立牌" loading="lazy"><figcaption>展覽立牌</figcaption></figure>
+      <figure class="ph m4"><img src="img/p04.jpg" alt="展區全景與人潮" loading="lazy"><figcaption>展區人來人往</figcaption></figure>
+      <figure class="ph m5"><img src="img/p06.jpg" alt="己書作品陳列桌" loading="lazy"><figcaption>各道場作品陳列</figcaption></figure>
+    </div>
+    <div class="mosaic rv" style="margin-top:14px">
+      <figure class="ph m5" style="grid-column:span 6;aspect-ratio:4/3"><img src="img/g01.jpg" alt="己書台灣師範會的老師們在展場合影" loading="lazy" style="object-position:center 60%"><figcaption>己書台灣師範會的老師們，展場大合照</figcaption></figure>
+    </div>
+    <div class="quote rv">自分らしく、楽しく描くこと<span>— 做自己，開心地寫、開心地畫</span></div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section id="acts">
+  <div class="wrap">
+    <div class="sec-h rv"><small>EVENTS</small><h2>現場限定活動</h2><i class="ink"></i></div>
+    <div class="acts rv">
+      <div class="act"><div class="no">一</div><div><span class="pill">免費</span><h3>己書免費體驗</h3><p>參觀作品展，現場免費體驗己書創作。不需要書法或繪畫基礎，一筆一畫都是自己的風格。</p></div></div>
+      <div class="act"><div class="no">二</div><div><span class="pill">NT$200 發票</span><h3>己書・姓名藝術卡</h3><p>憑台北地下街當日消費滿 NT$200 的發票，即可兌換客製姓名藝術卡一張。</p></div></div>
+    </div>
+    <div class="mosaic rv" style="margin-top:26px">
+      <figure class="ph m5" style="grid-column:span 6;aspect-ratio:16/9"><img src="img/p03.jpg" alt="展覽主視覺大型帆布" loading="lazy" style="object-position:center 40%"><figcaption>主視覺：龍與地藏們，迎接龍年的祝福</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- DOJO -->
+<section id="dojo" class="band">
+  <div class="wrap">
+    <div class="sec-h rv"><small>DOJO & TEACHERS</small><h2>道場巡禮</h2><p>認識每一位師範與他們的作品。左右滑動，點選道場名片。</p><i class="ink"></i></div>
+
+    <div class="dojo-tabs rv" id="tabs" role="tablist">
+      <button class="dtab on" data-p="p1" role="tab"><i class="n">01</i><b>己書<br>心之境道場</b><span>李冠儀 老師</span></button>
+      <button class="dtab" data-p="p16" role="tab"><i class="n">02</i><b>日本<br>己書道場</b><span>杉浦正 總師範</span></button>
+      <button class="dtab" data-p="p2" role="tab"><i class="n">03</i><b>己書<br>小畫嘉道場</b><span>Leila 老師</span></button>
+      <button class="dtab" data-p="p3" role="tab"><i class="n">04</i><b>己書<br>紫墨書苑道場</b><span>賴玥蓉 老師</span></button>
+      <button class="dtab" data-p="p4" role="tab"><i class="n">05</i><b>己書<br>舒墨逐光道場</b><span>許舒婷 老師</span></button>
+      <button class="dtab" data-p="p5" role="tab"><i class="n">06</i><b>青雲<br>己書道場</b><span>許韶儒 老師</span></button>
+      <button class="dtab" data-p="p6" role="tab"><i class="n">07</i><b>禪無限<br>己書道場</b><span>謝莉華 老師</span></button>
+      <button class="dtab" data-p="p7" role="tab"><i class="n">08</i><b>己書<br>芙蓉道場</b><span>吳艾蓉 老師</span></button>
+      <button class="dtab" data-p="p8" role="tab"><i class="n">09</i><b>己書<br>台灣道場</b><span>簡凱平 老師</span></button>
+      <button class="dtab" data-p="p10" role="tab"><i class="n">10</i><b>己書<br>彩墨道場</b><span>胡采涵 老師</span></button>
+      <button class="dtab" data-p="p11" role="tab"><i class="n">11</i><b>不可書藝<br>己書道場</b><span>曾允勛 老師</span></button>
+      <button class="dtab" data-p="p12" role="tab"><i class="n">12</i><b>未來<br>己書道場</b><span>張姝雅 老師</span></button>
+      <button class="dtab" data-p="p13" role="tab"><i class="n">13</i><b>己書無邊<br>國際道場</b><span>盧品方 老師</span></button>
+      <button class="dtab" data-p="p14" role="tab"><i class="n">14</i><b>香港<br>己書道場</b><span>Jason Li 老師</span></button>
+      <button class="dtab" data-p="p15" role="tab"><i class="n">15</i><b>天海晴明<br>マリアレイ道場</b><span>天海晴明 老師</span></button>
+      <button class="dtab" data-p="p17" role="tab"><i class="n">16</i><b>豊田<br>己書道場</b><span>廣瀨晴美 老師</span></button>
+      <button class="dtab" data-p="p18" role="tab"><i class="n">17</i><b>己書太郎<br>道場</b><span>則武謙太郎 老師</span></button>
+      <button class="dtab" data-p="p19" role="tab"><i class="n">18</i><b>己書みね子<br>道場</b><span>京井みね子 老師</span></button>
+      <button class="dtab" data-p="p20" role="tab"><i class="n">19</i><b>己書夢書<br>道場</b><span>龜山美千代 老師</span></button>
+      <button class="dtab" data-p="p21" role="tab"><i class="n">20</i><b>己書彩亨<br>道場</b><span>吳彩亨 老師</span></button>
+      <button class="dtab" data-p="p22" role="tab"><i class="n">21</i><b>己書艸君<br>道場</b><span>呂宙君 老師</span></button>
+      <button class="dtab" data-p="p23" role="tab"><i class="n">22</i><b>己書<br>千手千眼道場</b><span>沈青穎 老師</span></button>
+      <button class="dtab" data-p="p9" role="tab"><i class="n">23</i><b>每個人的<br>心中之龍</b><span>介紹待補</span></button>
+      <button class="dtab soon" disabled><i class="n">24</i><b>更多道場</b><span>陸續上線</span></button>
+    </div>
+
+    <!-- Panel 1: 心之境 -->
+    <div class="panel on" id="p1">
+      <div class="teacher">
+        <div class="biz">
+          <div class="wave"></div>
+          <div class="biz-in">
+            <div class="kicker">己書 · 第 52 期師範</div>
+            <div class="dj">己書・<br>心之境道場</div>
+            <div class="row">
+              <div class="avatar">冠</div>
+              <div class="who"><div class="nm">李冠儀</div><div class="rl">己書老師</div><div class="rl2">荒野保護協會志工講師</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="intro">
+          <h3>走進你的「心之境」</h3>
+          <p>李冠儀老師是己書第 52 期師範，同時也是荒野保護協會的志工講師。心之境道場的作品，從金箔般的底色、浪花與富士山，到祝福的龍與地藏，每一幅都帶著溫暖的筆觸。</p>
+          <p>沒有基礎也沒關係——不用書法底子，也不用會畫畫，一支筆就能開始，寫給自己，也送給別人。</p>
+          <div class="chips"><span>沒有基礎也能學</span><span>一支筆就開始</span><span>寫出自己的味道</span></div>
+        </div>
+      </div>
+
+      <div class="sub">本次展出作品</div>
+      <div class="works three rv">
+        <figure class="ph"><img src="img/p11c.jpg" alt="金底系列與降龍昇龍掛軸" loading="lazy" style="object-position:60% 50%"><figcaption>金底系列 · 降龍昇龍掛軸</figcaption></figure>
+        <figure class="ph"><img src="img/p10c.jpg" alt="夏季問候與富士山茶園" loading="lazy" style="object-position:center 30%"><figcaption>暑中見舞い・茶園與富士山</figcaption></figure>
+        <figure class="ph"><img src="img/p09.jpg" alt="蔬果與台灣山岳作品牆" loading="lazy" style="object-position:center 40%"><figcaption>蔬果笑顏・台灣山岳</figcaption></figure>
+      </div>
+
+      <div class="tour rv">
+        <div class="vid"><video controls playsinline preload="metadata" poster="img/tour-poster.jpg"><source src="img/tour.mp4" type="video/mp4"></video></div>
+        <div>
+          <span class="pill">現場導覽</span>
+          <h3>走一趟心之境道場</h3>
+          <p>從道場的招牌、老師的介紹牌，一路看到金色框畫與黑底作品牆。點播放，彷彿親臨現場。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 2: 小畫嘉 -->
+    <div class="panel" id="p2">
+      <div class="teacher">
+        <div class="biz">
+          <div class="wave"></div>
+          <div class="biz-in">
+            <div class="kicker">己書 · 第 52 期師範</div>
+            <div class="dj">己書・<br>小畫嘉道場</div>
+            <div class="row">
+              <div class="avatar">嘉</div>
+              <div class="who"><div class="nm">Leila</div><div class="rl">己書老師</div><div class="rl2">作品不必完美，寫出獨一無二的自己</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="intro">
+          <h3>小畫嘉道場</h3>
+          <p>黑底作品牆上，有觀音與菩薩、日本山岳、新年生肖與滿滿的祝福小卡，風格明亮、親切。</p>
+          <p>（完整介紹製作中）</p>
+        </div>
+      </div>
+      <div class="one rv"><figure class="ph"><img src="img/p12.jpg" alt="小畫嘉道場作品牆" loading="lazy" style="object-position:center 55%"><figcaption>小畫嘉道場 作品牆</figcaption></figure></div>
+    </div>
+
+    <div class="panel" id="p3">
+      <div class="teacher">
+        <div class="biz">
+          <div class="wave"></div>
+          <div class="biz-in">
+            <div class="kicker">己書 · 第 52 期師範</div>
+            <div class="dj">己書・<br>紫墨書苑道場</div>
+            <div class="row">
+              <div class="avatar">玥</div>
+              <div class="who"><div class="nm">賴玥蓉</div><div class="rl">己書老師</div><div class="rl2">紫微斗數因果老師</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="intro">
+          <h3>以字修心，以心療癒</h3>
+          <p>賴玥蓉老師是己書第 52 期師範，也是紫微斗數因果老師。她的道場主張在一筆一畫之中，與自己溫柔相遇，不必急著寫得完美。</p>
+          <p>作品牆上有觀音與菩薩、台灣鳥瞰地圖、紫色文字圓環，還有滿滿的新年生肖小卡。</p>
+          <div class="chips"><span>不必急著寫得完美</span><span>慢慢安放心情</span><span>以字修心</span></div>
+        </div>
+      </div>
+      <div class="sub">本次展出作品</div>
+      <div class="works three rv"><figure class="ph"><img src="img/d01.jpg" alt="紫墨書苑道場作品牆" loading="lazy" style="object-position:center 45%"><figcaption>紫墨書苑道場 作品牆</figcaption></figure><figure class="ph"><img src="img/e12.jpg" alt="紫墨書苑道場展桌" loading="lazy" style="object-position:center 50%"><figcaption>展桌：相框 · 燈籠 · 折本</figcaption></figure><figure class="ph"><img src="img/h02.jpg" alt="紫墨書苑道場展桌" loading="lazy" style="object-position:center 50%"><figcaption>展桌：燈籠 · 相框 · 木板</figcaption></figure><figure class="ph"><img src="img/h03.jpg" alt="紫墨書苑道場展桌" loading="lazy" style="object-position:center 50%"><figcaption>展桌：燈籠 · 折本</figcaption></figure></div>
+    </div>
+
+    <div class="panel" id="p4">
+      <div class="teacher">
+        <div class="biz">
+          <div class="wave"></div>
+          <div class="biz-in">
+            <div class="kicker">己書 · 第 52 期師範</div>
+            <div class="dj">舒墨逐光<br>己書道場</div>
+            <div class="row">
+              <div class="avatar">舒</div>
+              <div class="who"><div class="nm">許舒婷</div><div class="rl">己書老師</div><div class="rl2">兩個孩子的全職媽媽</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="intro">
+          <h3>只要開始，一切都不晚</h3>
+          <p>許舒婷老師是己書第 52 期師範，也是兩個孩子的全職媽媽。她用一筆一筆畫到今天，告訴大家只要開始，一切都不晚。</p>
+          <p>展出有金底的駆け出せ掛軸、笑顏的和顏愛語、七福神系列與新年賀卡，熱鬧又喜氣。</p>
+          <div class="chips"><span>只要開始就不晚</span><span>七福神</span><span>新年賀卡</span></div>
+        </div>
+      </div>
+      <div class="sub">本次展出作品</div>
+      <div class="one rv"><figure class="ph"><img src="img/d03.jpg" alt="舒墨逐光己書道場作品" loading="lazy" style="object-position:center 45%"><figcaption>舒墨逐光己書道場 作品牆</figcaption></figure></div>
+    </div>
+
+    <div class="panel" id="p5">
+      <div class="teacher">
+        <div class="biz">
+          <div class="wave"></div>
+          <div class="biz-in">
+            <div class="kicker">己書 · 第 52 期師範</div>
+            <div class="dj">青雲<br>己書道場</div>
+            <div class="row">
+              <div class="avatar">韶</div>
+              <div class="who"><div class="nm">許韶儒</div><div class="rl">己書老師</div><div class="rl2">健身教練</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="intro">
+          <h3>願你所有努力，都是因為熱愛</h3>
+          <p>許韶儒老師是己書第 52 期師範，本業是健身教練。她的道場以龍為主題，青龍、水龍、飛龍各有個性，還有降龍、昇龍兩幅長掛軸。</p>
+          <p>另一面作品牆則有七福神、宇賀神、般若心經佛像，以及可愛的昭和貓咪與水彩字。</p>
+          <div class="chips"><span>龍系列</span><span>降龍・昇龍掛軸</span><span>七福神</span><span>昭和貓咪</span></div>
+        </div>
+      </div>
+      <div class="sub">本次展出作品</div>
+      <div class="works two rv"><figure class="ph"><img src="img/d04.jpg" alt="青雲己書道場龍系列" loading="lazy" style="object-position:center 45%"><figcaption>龍系列 · 降龍昇龍</figcaption></figure><figure class="ph"><img src="img/d05.jpg" alt="青雲己書道場七福神與貓咪" loading="lazy" style="object-position:center 45%"><figcaption>七福神 · 昭和貓咪 · 水彩字</figcaption></figure></div>
+    </div>
+
+    <div class="panel" id="p6">
+      <div class="teacher">
+        <div class="biz">
+          <div class="wave"></div>
+          <div class="biz-in">
+            <div class="kicker">己書 · 第 53 期師範</div>
+            <div class="dj">禪無限<br>己書道場</div>
+            <div class="row">
+              <div class="avatar">莉</div>
+              <div class="who"><div class="nm">謝莉華</div><div class="rl">己書老師</div><div class="rl2">數字翻譯師</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="intro">
+          <h3>畫出屬於自己的精彩篇章</h3>
+          <p>謝莉華老師是己書第 53 期師範，同時是數字翻譯師。她鼓勵大家帶上勇氣，畫出屬於自己的精彩篇章。</p>
+          <p>作品有圓光觀音、「感謝」系列、仙台祭典的貓咪，以及溫暖的水彩新年卡。</p>
+          <div class="chips"><span>帶上勇氣</span><span>感謝系列</span><span>水彩小品</span></div>
+        </div>
+      </div>
+      <div class="sub">本次展出作品</div>
+      <div class="one rv"><figure class="ph"><img src="img/d06.jpg" alt="禪無限己書道場作品" loading="lazy" style="object-position:center 45%"><figcaption>禪無限己書道場 作品牆</figcaption></figure></div>
+    </div>
+
+    <div class="panel" id="p7">
+      <div class="teacher">
+        <div class="biz">
+          <div class="wave"></div>
+          <div class="biz-in">
+            <div class="kicker">己書 · 第 53 期師範</div>
+            <div class="dj">己書<br>芙蓉道場</div>
+            <div class="row">
+              <div class="avatar">艾</div>
+              <div class="who"><div class="nm">吳艾蓉</div><div class="rl">己書老師</div><div class="rl2">大學生</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="intro">
+          <h3>把煩惱留在紙外</h3>
+          <p>吳艾蓉老師是己書第 53 期師範，目前是大學生。她用己書一筆一劃畫出快樂，把生活的熱情畫給大家看。</p>
+          <p>展出有招財貓掛軸、京野菜、般若心經長卷、笑顏滿滿的蔬果，以及富士山與祭典小畫。</p>
+          <div class="chips"><span>招財貓</span><span>京野菜</span><span>般若心經長卷</span></div>
+        </div>
+      </div>
+      <div class="sub">本次展出作品</div>
+      <div class="one rv"><figure class="ph"><img src="img/d07.jpg" alt="己書芙蓉道場作品" loading="lazy" style="object-position:center 45%"><figcaption>芙蓉道場 作品牆</figcaption></figure></div>
+    </div>
+
+    <div class="panel" id="p8">
+      <div class="teacher">
+        <div class="biz">
+          <div class="wave"></div>
+          <div class="biz-in">
+            <div class="kicker">己書 · 第 40 期上席師範</div>
+            <div class="dj">己書<br>台灣道場</div>
+            <div class="row">
+              <div class="avatar">凱</div>
+              <div class="who"><div class="nm">簡凱平</div><div class="rl">己書專職講師</div><div class="rl2">上席師範・暱稱 ピンちゃん</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="intro">
+          <h3>不用會畫畫，來玩玩己書</h3>
+          <p>簡凱平老師是己書第 40 期上席師範，也是己書專職講師。本次展覽的封面作品，就是他畫的龍。</p>
+          <p>他的展牆有四面標語：「不設限，更好玩」「提筆畫就笑了」「喚醒右腦，更靈活」「從零開始，也能畫」，每一面都在邀請大家來試試。</p>
+          <div class="chips"><span>封面龍</span><span>七福神滑板</span><span>千手觀音</span><span>學員作品</span></div>
+        </div>
+      </div>
+      <div class="sub">老師作品</div>
+      <div class="works rv"><figure class="ph"><img src="img/e04.jpg" alt="不設限更好玩" loading="lazy" style="object-position:center 35%"><figcaption>不設限，更好玩</figcaption></figure><figure class="ph"><img src="img/e05.jpg" alt="提筆畫就笑了" loading="lazy" style="object-position:center 35%"><figcaption>提筆畫就笑了</figcaption></figure><figure class="ph"><img src="img/e06.jpg" alt="喚醒右腦更靈活" loading="lazy" style="object-position:center 35%"><figcaption>喚醒右腦，更靈活</figcaption></figure><figure class="ph"><img src="img/e08.jpg" alt="從零開始也能畫" loading="lazy" style="object-position:center 35%"><figcaption>從零開始，也能畫</figcaption></figure></div>
+      <div class="sub">學員作品</div>
+      <div class="works three rv"><figure class="ph"><img src="img/d09.jpg" alt="學員作品" loading="lazy" style="object-position:center 45%"><figcaption>春夏秋冬 · 愛心 · 小地藏</figcaption></figure><figure class="ph"><img src="img/d10.jpg" alt="學員作品" loading="lazy" style="object-position:center 45%"><figcaption>七福神 · 觀音 · 龍</figcaption></figure><figure class="ph"><img src="img/d11.jpg" alt="學員作品" loading="lazy" style="object-position:center 45%"><figcaption>動物與生活小品 · 水彩字</figcaption></figure></div>
+    </div>
+
+    <div class="panel" id="p10">
+      <div class="teacher">
+        <div class="biz">
+          <div class="wave"></div>
+          <div class="biz-in">
+            <div class="kicker">己書 · 第 46 期師範</div>
+            <div class="dj">己書<br>彩墨道場</div>
+            <div class="row">
+              <div class="avatar">采</div>
+              <div class="who"><div class="nm">胡采涵</div><div class="rl">己書專職老師</div><div class="rl2">暱稱 あや</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="intro">
+          <h3>笑顏滿滿的佛與菩薩</h3>
+          <p>胡采涵老師是己書第 46 期師範，也是己書專職老師。</p>
+          <p>作品有光環中的大日如來、一整排笑得開懷的如來與菩薩，還有台灣山岳與鳥瞰圖。另一面牆是一整片龍：青龍、赤龍、黃龍排成「八龍」，旁邊是毘沙門天、可愛的西瓜與蔬菜小品，以及用心經寫成的龍。</p>
+          <div class="chips"><span>八龍</span><span>如來與菩薩</span><span>毘沙門天</span><span>台灣山岳</span></div>
+        </div>
+      </div>
+      <div class="sub">本次展出作品</div>
+      <div class="works two rv"><figure class="ph"><img src="img/e20.jpg" alt="己書彩墨道場作品" loading="lazy" style="object-position:center 45%"><figcaption>彩墨道場 作品牆</figcaption></figure><figure class="ph"><img src="img/f01.jpg" alt="己書彩墨道場的龍與毘沙門天" loading="lazy" style="object-position:center 40%"><figcaption>八龍 · 毘沙門天 · 心經龍</figcaption></figure></div>
+    </div>
+
+    <div class="panel" id="p11">
+      <div class="teacher">
+        <div class="biz">
+          <div class="wave"></div>
+          <div class="biz-in">
+            <div class="kicker">己書 · 第 47 期師範</div>
+            <div class="dj">不可書藝<br>己書道場</div>
+            <div class="row">
+              <div class="avatar">允</div>
+              <div class="who"><div class="nm">曾允勛</div><div class="rl">己書專職老師</div><div class="rl2">暱稱 Max</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="intro">
+          <h3>一筆一畫，寫出獨一無二的自己</h3>
+          <p>曾允勛（Max）老師是己書第 47 期師範，也是己書專職老師。</p>
+          <p>作品有一笑一怒的達摩、台灣的廟宇與神明、公園古蹟的水彩小畫，還有「樂」「笑」系列。展牆旁的留言板，貼滿了觀眾留下的愛心便條。</p>
+          <div class="chips"><span>達摩</span><span>廟宇與神明</span><span>樂與笑</span><span>觀眾留言板</span></div>
+        </div>
+      </div>
+      <div class="sub">本次展出作品</div>
+      <div class="works two rv"><figure class="ph"><img src="img/e18.jpg" alt="不可書藝己書道場作品" loading="lazy" style="object-position:center 45%"><figcaption>達摩 · 神明 · 古蹟水彩</figcaption></figure><figure class="ph"><img src="img/e19.jpg" alt="不可書藝己書道場作品與觀眾留言板" loading="lazy" style="object-position:center 45%"><figcaption>樂與笑 · 觀眾留言板</figcaption></figure></div>
+    </div>
+
+    <div class="panel" id="p12">
+      <div class="teacher">
+        <div class="biz">
+          <div class="wave"></div>
+          <div class="biz-in">
+            <div class="kicker">己書 · 第 47 期師範</div>
+            <div class="dj">未來<br>己書道場</div>
+            <div class="row">
+              <div class="avatar">姝</div>
+              <div class="who"><div class="nm">張姝雅</div><div class="rl">己書老師</div><div class="rl2">大學生</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="intro">
+          <h3>幸福，快樂</h3>
+          <p>張姝雅老師是己書第 47 期師範，目前是大學生。</p>
+          <p>展出「幸福」「快樂」兩幅長掛軸，搭配粉彩漸層的小品，傳達感受並知足的心情。</p>
+          <div class="chips"><span>幸福</span><span>快樂</span><span>知足</span></div>
+        </div>
+      </div>
+      <div class="sub">本次展出作品</div>
+      <div class="one rv"><figure class="ph"><img src="img/e17.jpg" alt="未來己書道場作品" loading="lazy" style="object-position:center 45%"><figcaption>幸福・快樂 掛軸</figcaption></figure></div>
+    </div>
+
+    <div class="panel" id="p13">
+      <div class="teacher">
+        <div class="biz">
+          <div class="wave"></div>
+          <div class="biz-in">
+            <div class="kicker">己書 · 第 46 期師範</div>
+            <div class="dj">己書無邊<br>國際道場</div>
+            <div class="row">
+              <div class="avatar">品</div>
+              <div class="who"><div class="nm">盧品方</div><div class="rl">己書老師</div><div class="rl2">第 46 期師範</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="intro">
+          <h3>創作無邊，心也無邊</h3>
+          <p>盧品方老師是己書第 46 期師範，創立己書無邊國際道場，座右銘是「一支筆就能開始無限可能」。</p>
+          <p>展牆最醒目的是三排昭和街景的貓咪明信片，另有花卉組成的「福」字、「心田有光花開」，以及傳統點心主題的框畫，旁邊還有永生花花藝作品。</p>
+          <div class="chips"><span>昭和貓咪</span><span>福字花卉</span><span>傳統點心</span><span>花藝己書</span></div>
+        </div>
+      </div>
+      <div class="sub">老師作品</div>
+      <div class="works two rv"><figure class="ph"><img src="img/f02.jpg" alt="己書無邊國際道場作品" loading="lazy" style="object-position:center 40%"><figcaption>福字花卉 · 心田有光花開 · 點心框畫</figcaption></figure><figure class="ph"><img src="img/f03.jpg" alt="昭和街景貓咪明信片" loading="lazy" style="object-position:center 40%"><figcaption>昭和街景貓咪明信片</figcaption></figure></div>
+      <div class="sub">學員作品</div>
+      <div class="works two rv"><figure class="ph"><img src="img/f04.jpg" alt="己書無邊國際道場學員作品" loading="lazy" style="object-position:center 40%"><figcaption>拉麵 · 地藏 · 小品</figcaption></figure><figure class="ph"><img src="img/f05.jpg" alt="己書無邊國際道場學員作品" loading="lazy" style="object-position:center 40%"><figcaption>春夏秋冬 · 愛心 · 達摩</figcaption></figure></div>
+      <div class="sub">展桌</div>
+      <div class="works two rv"><figure class="ph"><img src="img/e03.jpg" alt="摺扇折本與相框" loading="lazy" style="object-position:center 50%"><figcaption>摺扇折本 · 風景小畫</figcaption></figure><figure class="ph"><img src="img/e10.jpg" alt="七福神木板與折帖" loading="lazy" style="object-position:center 50%"><figcaption>七福神木板 · 達摩色卡 · 折帖</figcaption></figure></div>
+    </div>
+
+    <div class="panel" id="p14">
+      <div class="teacher">
+        <div class="biz">
+          <div class="wave"></div>
+          <div class="biz-in">
+            <div class="kicker">己書 · 第 44 期師範</div>
+            <div class="dj">香港<br>己書道場</div>
+            <div class="row">
+              <div class="avatar">J</div>
+              <div class="who"><div class="nm">Jason Li</div><div class="rl">己書老師</div><div class="rl2">物流行政管理</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="intro">
+          <h3>從香港來的己書</h3>
+          <p>Jason Li 老師是香港己書道場的第 44 期師範，本業是物流行政管理。</p>
+          <p>展牆上有香港的菠蘿包與奶茶、北海道的美食筆記、台灣的花朵與鳥瞰圖，還有一整排新年賀卡。</p>
+          <div class="chips"><span>香港</span><span>美食筆記</span><span>台灣鳥瞰圖</span><span>新年賀卡</span></div>
+        </div>
+      </div>
+      <div class="sub">本次展出作品</div>
+      <div class="works two rv"><figure class="ph"><img src="img/e14.jpg" alt="香港己書道場作品" loading="lazy" style="object-position:center 35%"><figcaption>香港己書道場 · 美食與水果</figcaption></figure><figure class="ph"><img src="img/e15.jpg" alt="香港己書道場作品" loading="lazy" style="object-position:center 35%"><figcaption>台灣花朵 · 鳥瞰圖 · 新年賀卡</figcaption></figure></div>
+    </div>
+
+    <div class="panel" id="p15">
+      <div class="teacher">
+        <div class="biz">
+          <div class="wave"></div>
+          <div class="biz-in">
+            <div class="kicker">己書 · 日本 · 上席師範</div>
+            <div class="dj">天海晴明<br>マリアレイ道場</div>
+            <div class="row">
+              <div class="avatar">天</div>
+              <div class="who"><div class="nm">天海晴明 マリアレイ</div><div class="rl">己書老師</div><div class="rl2">日本・上席師範</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="intro">
+          <h3>笑顏的神明與佛</h3>
+          <p>天海晴明マリアレイ老師來自日本，是本次展覽的上席師範之一。</p>
+          <p>三幅金色長卷分別是「笑う福神」七福神、「神様仏様大笑い」諸佛如來，以及「笑うシリーズ 古事記」諸神，每一張臉都笑得很開懷。</p>
+          <div class="chips"><span>七福神</span><span>諸佛如來</span><span>古事記諸神</span></div>
+        </div>
+      </div>
+      <div class="sub">本次展出作品</div>
+      <div class="one rv"><figure class="ph"><img src="img/e16.jpg" alt="天海晴明マリアレイ道場作品" loading="lazy" style="object-position:center 40%"><figcaption>笑う福神・神様仏様大笑い・古事記</figcaption></figure></div>
+    </div>
+
+    <div class="panel" id="p16">
+      <div class="teacher">
+        <div class="biz">
+          <div class="wave"></div>
+          <div class="biz-in">
+            <div class="kicker">己書 · 創辦人</div>
+            <div class="dj">日本<br>己書道場</div>
+            <div class="row">
+              <div class="avatar">正</div>
+              <div class="who"><div class="nm">杉浦正</div><div class="rl">總師範・己書創辦人</div><div class="rl2">一般社團法人日本己書道場</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="intro">
+          <h3>四天王，守護笑顏</h3>
+          <p>杉浦正老師是己書創辦人，也是一般社團法人日本己書道場的總師範。</p>
+          <p>展出的是四尊護法天王，每一幅都配上佛語：「自燈明 法燈明」「諸行無常 諸法無我 涅槃寂靜」「己こそが自分の主である」，旁邊立著「己書作品の展」的木牌。</p>
+          <div class="chips"><span>創辦人</span><span>四天王</span><span>佛語</span></div>
+        </div>
+      </div>
+      <div class="sub">本次展出作品</div>
+      <div class="works two rv"><figure class="ph"><img src="img/f12.jpg" alt="四天王掛軸" loading="lazy" style="object-position:center 40%"><figcaption>毘沙門天 · 廣目天</figcaption></figure><figure class="ph"><img src="img/f13.jpg" alt="四天王掛軸" loading="lazy" style="object-position:center 40%"><figcaption>增長天 · 持國天</figcaption></figure></div>
+    </div>
+
+    <div class="panel" id="p17">
+      <div class="teacher">
+        <div class="biz">
+          <div class="wave"></div>
+          <div class="biz-in">
+            <div class="kicker">己書 · 明星師範</div>
+            <div class="dj">豊田<br>己書道場</div>
+            <div class="row">
+              <div class="avatar">晴</div>
+              <div class="who"><div class="nm">廣瀨晴美</div><div class="rl">己書明星師範</div><div class="rl2">豊田己書道場</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="intro">
+          <h3>紅日、雙龍與雙達摩</h3>
+          <p>廣瀨晴美老師是豊田己書道場的明星師範。</p>
+          <p>兩幅掛軸，一幅是紅日前的一對龍，一幅是紅底上的白色雙達摩，黑白與紅色對比很鮮明。</p>
+          <div class="chips"><span>雙龍</span><span>雙達摩</span><span>紅與白</span></div>
+        </div>
+      </div>
+      <div class="sub">本次展出作品</div>
+      <div class="one rv"><figure class="ph"><img src="img/f14.jpg" alt="豊田己書道場作品" loading="lazy" style="object-position:center 45%"><figcaption>雙龍 · 雙達摩</figcaption></figure></div>
+    </div>
+
+    <div class="panel" id="p18">
+      <div class="teacher">
+        <div class="biz">
+          <div class="wave"></div>
+          <div class="biz-in">
+            <div class="kicker">己書 · 明星師範</div>
+            <div class="dj">己書太郎<br>道場</div>
+            <div class="row">
+              <div class="avatar">太</div>
+              <div class="who"><div class="nm">則武謙太郎</div><div class="rl">己書明星師範</div><div class="rl2">己書太郎道場</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="intro">
+          <h3>蓮花上的佛與大黑天</h3>
+          <p>則武謙太郎老師是己書太郎道場的明星師範。</p>
+          <p>一幅是粉紅蓮花上圍著小佛與地藏、旁邊有青蛙的水彩，另一幅是笑得開懷的大黑天，抱著福袋與米俵。</p>
+          <div class="chips"><span>蓮花</span><span>地藏</span><span>大黑天</span></div>
+        </div>
+      </div>
+      <div class="sub">本次展出作品</div>
+      <div class="one rv"><figure class="ph"><img src="img/f15.jpg" alt="己書太郎道場作品" loading="lazy" style="object-position:center 45%"><figcaption>蓮花小佛 · 大黑天</figcaption></figure></div>
+    </div>
+
+    <div class="panel" id="p19">
+      <div class="teacher">
+        <div class="biz">
+          <div class="wave"></div>
+          <div class="biz-in">
+            <div class="kicker">己書 · 明星師範</div>
+            <div class="dj">己書みね子<br>道場</div>
+            <div class="row">
+              <div class="avatar">京</div>
+              <div class="who"><div class="nm">京井みね子</div><div class="rl">己書明星師範</div><div class="rl2">己書みね子道場</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="intro">
+          <h3>金墨圓相與兩尾金魚</h3>
+          <p>京井みね子老師是己書みね子道場的明星師範。</p>
+          <p>一幅是金色與黑墨暈開的圓相，中間寫著長長的詩句；另一幅是紅與黑兩尾金魚，魚鰭與水草都勾上金線。</p>
+          <div class="chips"><span>圓相</span><span>金魚</span><span>金線</span></div>
+        </div>
+      </div>
+      <div class="sub">本次展出作品</div>
+      <div class="one rv"><figure class="ph"><img src="img/f16.jpg" alt="己書みね子道場作品" loading="lazy" style="object-position:center 40%"><figcaption>圓相 · 金魚</figcaption></figure></div>
+    </div>
+
+    <div class="panel" id="p20">
+      <div class="teacher">
+        <div class="biz">
+          <div class="wave"></div>
+          <div class="biz-in">
+            <div class="kicker">己書 · 明星師範</div>
+            <div class="dj">己書夢書<br>道場</div>
+            <div class="row">
+              <div class="avatar">夢</div>
+              <div class="who"><div class="nm">龜山美千代</div><div class="rl">己書明星師範</div><div class="rl2">己書夢書道場</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="intro">
+          <h3>夜空煙火與聖誕紅</h3>
+          <p>龜山美千代老師是己書夢書道場的明星師範。</p>
+          <p>黑底上的煙火寫著「感謝」「有り難し」，另一幅是藍色渲染的底，上面一朵紅色聖誕紅與冬青果。</p>
+          <div class="chips"><span>煙火</span><span>感謝</span><span>聖誕紅</span></div>
+        </div>
+      </div>
+      <div class="sub">本次展出作品</div>
+      <div class="one rv"><figure class="ph"><img src="img/f17.jpg" alt="己書夢書道場作品" loading="lazy" style="object-position:center 45%"><figcaption>煙火 · 聖誕紅</figcaption></figure></div>
+    </div>
+
+    <div class="panel" id="p21">
+      <div class="teacher">
+        <div class="biz">
+          <div class="wave"></div>
+          <div class="biz-in">
+            <div class="kicker">己書 · 第 48 期師範</div>
+            <div class="dj">己書彩亨<br>道場</div>
+            <div class="row">
+              <div class="avatar">亨</div>
+              <div class="who"><div class="nm">吳彩亨</div><div class="rl">己書老師</div><div class="rl2">手作療癒課程講師・暱稱 菲比</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="intro">
+          <h3>把自己的生活，畫成喜歡的樣子</h3>
+          <p>吳彩亨老師是己書第 48 期師範，也是手作療癒課程講師，暱稱菲比。</p>
+          <p>展牆上有一整排表情各異的招き貓、杯子蛋糕和布丁等甜點小品，右邊的九宮格寫著「感謝」「亞洲文化」「日本」「香港」，呼應這次的展覽主題。另一面牆則有獅舞、達摩、聖誕與動物賀卡。</p>
+          <div class="chips"><span>招き貓</span><span>甜點小品</span><span>九宮格</span><span>賀卡</span></div>
+        </div>
+      </div>
+      <div class="sub">本次展出作品</div>
+      <div class="works two rv"><figure class="ph"><img src="img/f06.jpg" alt="己書彩亨道場作品" loading="lazy" style="object-position:center 35%"><figcaption>招き貓 · 甜點 · 亞洲文化九宮格</figcaption></figure><figure class="ph"><img src="img/f07.jpg" alt="己書彩亨道場作品" loading="lazy" style="object-position:center 35%"><figcaption>獅舞 · 達摩 · 聖誕賀卡 · 雲字</figcaption></figure></div>
+    </div>
+
+    <div class="panel" id="p22">
+      <div class="teacher">
+        <div class="biz">
+          <div class="wave"></div>
+          <div class="biz-in">
+            <div class="kicker">己書 · 第 48 期師範</div>
+            <div class="dj">己書艸君<br>道場</div>
+            <div class="row">
+              <div class="avatar">君</div>
+              <div class="who"><div class="nm">呂宙君</div><div class="rl">己書師範</div><div class="rl2">蒙特梭利幼教老師・暱稱 Candy</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="intro">
+          <h3>讓創作遇見最自在的自己</h3>
+          <p>呂宙君（Candy）老師是己書第 48 期師範，也是蒙特梭利幼教老師，希望讓書寫成為療癒。</p>
+          <p>展牆有 2027 羊年的達摩月曆與各種羊年賀卡、獅子與龍，以及一整面秋天的招き猫；另一幅是閉眼合掌的觀音。學員的作品牆也一起展出。</p>
+          <div class="chips"><span>羊年賀卡</span><span>招き貓</span><span>觀音</span><span>學員作品</span></div>
+        </div>
+      </div>
+      <div class="sub">老師作品</div>
+      <div class="one rv"><figure class="ph"><img src="img/f08.jpg" alt="己書艸君道場作品" loading="lazy" style="object-position:center 35%"><figcaption>羊年達摩月曆 · 賀卡 · 招き猫</figcaption></figure></div>
+      <div class="sub">學員作品</div>
+      <div class="works two rv"><figure class="ph"><img src="img/f09.jpg" alt="己書艸君道場學員作品" loading="lazy" style="object-position:center 40%"><figcaption>毘沙門天 · 蓮花 · 賀年</figcaption></figure><figure class="ph"><img src="img/f10.jpg" alt="己書艸君道場學員作品" loading="lazy" style="object-position:center 40%"><figcaption>陰陽和合 · 達摩 · 楽</figcaption></figure></div>
+    </div>
+
+    <div class="panel" id="p23">
+      <div class="teacher">
+        <div class="biz">
+          <div class="wave"></div>
+          <div class="biz-in">
+            <div class="kicker">己書 · 第 51 期師範</div>
+            <div class="dj">己書<br>千手千眼道場</div>
+            <div class="row">
+              <div class="avatar">眼</div>
+              <div class="who"><div class="nm">沈青穎</div><div class="rl">己書師範</div><div class="rl2">暱稱 千音</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="intro">
+          <h3>千手觀音與心經</h3>
+          <p>沈青穎（千音）老師是己書第 51 期師範。</p>
+          <p>展牆有金底的心經觀音、細密抄寫的千手觀音、感謝掛軸，還有羊年賀卡、團扇與萬聖節小品。</p>
+          <div class="chips"><span>千手觀音</span><span>心經</span><span>羊年賀卡</span><span>團扇</span></div>
+        </div>
+      </div>
+      <div class="sub">本次展出作品</div>
+      <div class="one rv"><figure class="ph"><img src="img/h01.jpg" alt="己書千手千眼道場作品" loading="lazy" style="object-position:center 40%"><figcaption>心經觀音 · 千手觀音 · 羊年賀卡</figcaption></figure></div>
+    </div>
+
+    <div class="panel" id="p9">
+      <div class="teacher">
+        <div class="biz">
+          <div class="wave"></div>
+          <div class="biz-in">
+            <div class="kicker">己書 · 特別展板</div>
+            <div class="dj">每個人的<br>心中之龍</div>
+            <div class="row">
+              <div class="avatar">龍</div>
+              <div class="who"><div class="nm">心中之龍</div><div class="rl">己書</div><div class="rl2">道場與師範介紹待補</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="intro">
+          <h3>每個人，都有一條自己的龍</h3>
+          <p>展板標題為「每個人心中之龍」，十多幅彩虹色的龍排成一面牆，每一幅都配上不同的祝福與勉勵，各自畫出心中的那一條龍。</p>
+          <p>龍年的祝福，就這樣一筆一畫寫進了作品裡。</p>
+          <div class="chips"><span>彩虹龍</span><span>龍年祝福</span><span>祝福語</span></div>
+        </div>
+      </div>
+      <div class="sub">本次展出作品</div>
+      <div class="one rv"><figure class="ph"><img src="img/d08.jpg" alt="每個人心中之龍展板" loading="lazy" style="object-position:center 45%"><figcaption>每個人心中之龍</figcaption></figure></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-h rv"><small>ABOUT</small><h2>關於己書</h2><i class="ink"></i></div>
+    <div class="about rv">
+      <div class="box"><h3>什麼是己書？</h3><p>源自日本的 ONORESHO 自由畫字藝術，打破傳統筆順與字形框架，讓文字與繪畫自在交融。啟動右腦，快樂畫出字。</p></div>
+      <div class="box"><h3>主辦與協力</h3><p>主辦：己書台灣師範會<br>日本特別參展：一般社團法人日本己書道場　杉浦正總師範<br>合作單位：台北地下街</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="seal">己</span>
+    <div class="big">感謝每一位蒞臨的您</div>
+    <p>日本己書 亞洲區文化交流作品展　2026.11.26 – 11.29　台北地下街</p>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><img alt=""></div>
+
+<script>
+(function(){
+  // reveal
+  var rv=[].slice.call(document.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    rv.forEach(function(el){io.observe(el)});
+  } else rv.forEach(function(el){el.classList.add('in')});
+
+  // counters
+  var cs=[].slice.call(document.querySelectorAll('[data-c]'));
+  function run(el){var to=+el.dataset.c,t0=null;if(!to)return;function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1100,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+  if('IntersectionObserver' in window){
+    var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);io2.unobserve(e.target)}})},{threshold:.6});
+    cs.forEach(function(el){io2.observe(el)});
+  }
+
+  // tabs
+  var tabs=[].slice.call(document.querySelectorAll('.dtab:not(.soon)'));
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(x){x.classList.toggle('on',x===t)});
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===t.dataset.p)});
+  })});
+
+  // lightbox
+  var lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+  document.addEventListener('click',function(e){
+    var ph=e.target.closest('.ph');
+    if(ph){var im=ph.querySelector('img');lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('on');return}
+    if(e.target.closest('#lb')) lb.classList.remove('on');
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.classList.remove('on');closeSheet()}});
+
+  // share
+  var bg=document.getElementById('sheetBg'),box=document.getElementById('urlBox'),toast=document.getElementById('toast');
+  function url(){return location.href.split('#')[0]}
+  function openSheet(){var u=url();box.value=u;
+    document.getElementById('lineLink').href='https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(u);
+    document.getElementById('fbLink').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u);
+    bg.classList.add('on')}
+  function closeSheet(){bg.classList.remove('on')}
+  function say(m){toast.textContent=m;toast.classList.add('on');setTimeout(function(){toast.classList.remove('on')},1800)}
+  document.getElementById('shareBtn').addEventListener('click',openSheet);
+  document.getElementById('closeSheet').addEventListener('click',closeSheet);
+  bg.addEventListener('click',function(e){if(e.target===bg)closeSheet()});
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var u=url();
+    function fallback(){box.focus();box.select();try{document.execCommand('copy');say('已複製連結')}catch(_){say('請長按網址複製')}}
+    try{navigator.clipboard.writeText(u).then(function(){say('已複製連結')},fallback)}catch(_){fallback()}
+  });
+})();
+</script>
+</body>
+</html>
