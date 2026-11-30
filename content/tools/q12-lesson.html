@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>八年級數學：兩正方形與矩形求三角形面積（輔助線逐步講解）</title>
+<style>
+:root{--bg:#fff;--fg:#1f1f1d;--sub:#5f5e5a;--line:#b4b2a9;--btn:#f1efe8}
+@media (prefers-color-scheme:dark){:root{--bg:#1f1f1d;--fg:#f1efe8;--sub:#b4b2a9;--line:#5f5e5a;--btn:#2c2c2a}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.7}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;font-weight:500;margin:0 0 8px}
+.q{font-size:15px;color:var(--sub);margin:0 0 16px}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--fg);font-size:12px}
+svg .th{font-size:14px;font-weight:500}
+#cap{font-size:16px;min-height:120px;padding:10px 0}
+.bar{display:flex;gap:8px;align-items:center}
+button{padding:9px 16px;border:1px solid var(--line);border-radius:8px;background:var(--btn);color:var(--fg);font-size:15px;cursor:pointer}
+#pg{font-size:13px;color:var(--sub)}
+.ans{margin-top:20px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<h1>兩正方形與矩形：求 △GFH 的面積</h1>
+<p class="q">題目：兩正方形 ABCD、BEFG 與矩形 DGHI 的位置如圖，G、F 兩點分別在 BC、EH 上，AB=5，BG=3，求 △GFH 的面積。<br>(A) 10　(B) 11　(C) 15/2　(D) 45/4</p>
+
+<svg viewBox="0 0 380 270" role="img" aria-label="第12題輔助線圖">
+<polygon id="t1" points="112,160 160,40 160,160" fill="#5DCAA5" fill-opacity="0.45" style="opacity:0"/>
+<polygon id="t2" points="112,160 160,40 292,232" fill="#AFA9EC" fill-opacity="0.4" style="opacity:0"/>
+<polygon id="t3" points="160,40 160,232 292,232" fill="#F0997B" fill-opacity="0.4" style="opacity:0"/>
+<polygon id="t4" points="112,160 112,232 292,232" fill="#EF9F27" fill-opacity="0.6" style="opacity:0"/>
+<polygon points="40,40 160,40 160,160 40,160" fill="none" stroke="#888780" stroke-width="1"/>
+<polygon points="40,160 112,160 112,232 40,232" fill="none" stroke="#888780" stroke-width="1"/>
+<polygon points="112,160 160,40 340,112 292,232" fill="none" stroke="#378ADD" stroke-width="1"/>
+<line id="l1" x1="112" y1="160" x2="160" y2="40" stroke="#0F6E56" stroke-width="3" style="opacity:0"/>
+<line id="l2" x1="160" y1="40" x2="292" y2="232" stroke="#7F77DD" stroke-width="2.5" stroke-dasharray="6 4" style="opacity:0"/>
+<line id="l3" x1="160" y1="40" x2="160" y2="232" stroke="#D85A30" stroke-width="2.5" stroke-dasharray="6 4" style="opacity:0"/>
+<path id="r1" d="M148,160 L148,148 L160,148" fill="none" stroke="#0F6E56" stroke-width="1.2" style="opacity:0"/>
+<path id="r2" d="M116.5,148.9 L127.6,153.4 L123.1,164.5" fill="none" stroke="#7F77DD" stroke-width="1.2" style="opacity:0"/>
+<path id="r3" d="M148,232 L148,220 L160,220" fill="none" stroke="#D85A30" stroke-width="1.2" style="opacity:0"/>
+<text class="th" x="28" y="38" text-anchor="middle">A</text>
+<text class="th" x="160" y="30" text-anchor="middle">D</text>
+<text class="th" x="28" y="166" text-anchor="middle">B</text>
+<text class="th" x="170" y="176">C</text>
+<text class="th" x="106" y="176" text-anchor="end">G</text>
+<text class="th" x="28" y="246" text-anchor="middle">E</text>
+<text class="th" x="112" y="250" text-anchor="middle">F</text>
+<text class="th" x="292" y="250" text-anchor="middle">H</text>
+<text class="th" x="348" y="110">I</text>
+<text x="30" y="105" text-anchor="end">5</text>
+<text x="76" y="152" text-anchor="middle">3</text>
+<text x="136" y="176" text-anchor="middle">2</text>
+<text x="170" y="105">5</text>
+<text x="102" y="200" text-anchor="end">3</text>
+<g id="k" style="opacity:0"><circle cx="160" cy="232" r="3" fill="#D85A30"/><text class="th" x="160" y="250" text-anchor="middle">K</text><text x="170" y="205">8</text><text x="136" y="226" text-anchor="middle">2</text><text x="226" y="226" text-anchor="middle">y−2</text></g>
+<text id="n1" x="116" y="96" text-anchor="end" style="opacity:0">√29</text>
+<text id="n2" x="236" y="124" style="opacity:0">DH</text>
+<text id="n4" x="200" y="248" text-anchor="middle" style="opacity:0">y=15/2</text>
+</svg>
+
+<div id="cap"></div>
+<div class="bar"><button id="pv">上一步</button><button id="nx">下一步</button><span id="pg"></span></div>
+
+<div class="ans"><strong>答案：(D) 45/4</strong><br>列式：38 + y² = 64 + (y−2)²，得 y = 15/2；面積 = ½ × 3 × 15/2 = 45/4。</div>
+</main>
+<script>
+var T=["已知 AB=5，BG=3，所以 GC=2，DC=5。要求 △GFH 面積。先設 FH=y、GH=x。","輔助線①：連 DG（綠線）。△DGC 直角在 C，DG²=5²+2²=29，所以 DG=√29。","輔助線②：連 DH（紫虛線）。DGHI 是矩形，所以 ∠DGH=90°。△DGH：DH²=DG²+x²=29+x²。又 △GFH：x²=3²+y²，所以 DH²=38+y²。","輔助線③：延長 DC 交 EH 於 K（紅虛線）。DK=5+3=8，FK=GC=2，所以 KH=y−2。△DKH 直角在 K：DH²=8²+(y−2)²。","兩個 DH² 相等：38+y²=64+(y−2)²，化簡 38=68−4y，y=15/2。面積=½×3×15/2=45/4，選 (D)。"];
+var S=0;
+function op(id,v){document.getElementById(id).style.opacity=v?1:0}
+function R(){
+op('t1',S>=1);op('l1',S>=1);op('r1',S>=1);op('n1',S>=1);
+op('t2',S==2);op('l2',S>=2);op('r2',S>=2);op('n2',S>=2);
+op('t3',S==3);op('l3',S>=3);op('r3',S>=3);op('k',S>=3);
+op('t4',S>=4);op('n4',S>=4);
+document.getElementById('cap').textContent=T[S];
+document.getElementById('pg').textContent=(S+1)+' / 5';
+}
+document.getElementById('nx').onclick=function(){if(S<4){S++;R()}};
+document.getElementById('pv').onclick=function(){if(S>0){S--;R()}};
+R();
+</script>
+</body>
+</html>
