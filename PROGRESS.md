@@ -22,7 +22,7 @@ Joption 官網（https://www.joption.com.tw）。`content/*.md` 由 `build.py` �
 - 11/29 自我介紹頁上方媒體區（安慶大華按鈕下面、比賽與獲獎上面，歐大指定的位置）加了 2026 大會特刊專訪兩頁（第 76～77 頁，`/images/歐大的自我介紹/17.jpg、18.jpg`，原圖縮到寬 1600），圖說照去年寫「全球期貨交易者大會特刊報導」。頁面文字不寫本名（圖裡有）。
 - 11/29 自我介紹頁「2026 期貨日報全球賽」段補了本金收益率 16.29%、群益期貨（香港），加三段短文（頒獎大會 11/27～28 廣州南沙、大會現場、和台灣朋友一起得獎）和照片（長邊縮到 1600，兩張一排）。原本 14 張，11/29 歐大要求拿掉重複的：去掉 25（同 28 拿獎在風采牆前）、26（同 24 攤位合照）、29（同 23 台上合照）、32（名牌＋特刊，特刊上面已有），剩 19～24、27、28、30、31 共 10 張。
 - 12/1 數學第 5 題（正三角形與正方形鋪色面積）同樣做法：`content/tools/q5-lesson.html`，https://www.joption.com.tw/tools/q5-lesson.html 。
-- 11/30 數學第 12 題輔助線逐步講解（八年級，△GFH 面積）放成不公開網頁：`content/tools/q12-lesson.html`，網址 https://www.joption.com.tw/tools/q12-lesson.html 。不在選單、搜尋、sitemap，加了 noindex，只有知道網址的人看得到。原檔是歐大給的 q12-lesson.zip（單一 html，沒有外部檔案）。
+- 11/30 數學第 12 題輔助線逐步講解（八年級，△GFH 面積）放成不公開網頁：`content/tools/q12-lesson.html`，網址 https://www.joption.com.tw/tools/q12-lesson.html 。不在選單、搜尋、sitemap，加了 noindex，只有知道網址的人看得到。原檔是歐大給的 q12-lesson.zip（單一 html，沒有外部檔案）。12/1 歐大要更清楚：改寫成 9 步（先設 GH=x 藍、FH=y 粉紅，每步一個關係式），下方「目前知道的」逐步累積，答案收在「看答案」裡，可點圓點跳步、鍵盤左右鍵。
 
 ## 重要做法
 - 下載檔放 `content/files/`（原樣複製，網址 `/files/檔名`）；`content/tools/` 只能放 html。
