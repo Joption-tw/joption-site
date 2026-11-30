@@ -15,7 +15,8 @@ h1{font-size:22px;font-weight:500;margin:0 0 8px}
 svg{width:100%;height:auto;display:block}
 svg text{fill:var(--fg);font-size:12px}
 svg .th{font-size:14px;font-weight:500}
-#cap{font-size:16px;min-height:130px;padding:10px 0}
+#cap{font-size:16px;min-height:150px;padding:10px 0}
+#cap svg{width:100%}
 .bar{display:flex;gap:8px;align-items:center}
 button{padding:9px 16px;border:1px solid var(--line);border-radius:8px;background:var(--btn);color:var(--fg);font-size:15px;cursor:pointer}
 #pg{font-size:13px;color:var(--sub)}
@@ -51,17 +52,17 @@ button{padding:9px 16px;border:1px solid var(--line);border-radius:8px;backgroun
 <div class="ans"><strong>答案：100</strong><br>鋪色面積 = 正方形 − △CFA + △ADB + △BEC，而 △ADB + △BEC = △CFA，所以等於正方形面積 10×10 = 100。<br><small>（圖中以 a=6、b=8 作示意，解法對任何直角三角形都成立。）</small></div>
 </main>
 <script>
-var T=["第1步：先看直角三角形 ABC，直角在 B。兩股設為 AB=a、BC=b，斜邊 AC=10。畢氏定理：a²+b²=10²=100。","第2步：在 AB、BC 外面各作正三角形 ADB、BEC（橘色）。正三角形面積 =(√3/4)×邊長²，所以它們是 (√3/4)a² 和 (√3/4)b²。","第3步：以 AC 為邊作正方形 ACHG（面積 10²=100），並在正方形裡面作正三角形 CFA（橘色），面積 (√3/4)×10²。","第4步：關鍵！(√3/4)a² + (√3/4)b² = (√3/4)(a²+b²) = (√3/4)×10²。所以 △ADB + △BEC = △CFA。（兩個小橘色面積相加 = 大橘色面積）","第5步：鋪色區域 = 正方形 − △CFA + △ADB + △BEC。因為 △ADB + △BEC = △CFA，剛好抵消，所以鋪色面積 = 正方形面積 = 10×10 = 100。"];
+var T=["第1步：先看直角三角形 ABC，直角在 B。兩股設為 AB=a、BC=b，斜邊 AC=10。畢氏定理：a²+b²=10²=100。","第2步：在 AB、BC 外面各作正三角形 ADB、BEC（橘色）。正三角形面積 =(√3/4)×邊長²（公式怎麼來，下一步說明），所以它們是 (√3/4)a² 和 (√3/4)b²。","第3步（補充）：正三角形的面積怎麼算？<br>正三角形三邊一樣長，設邊長 s。從頂點往底邊畫一條高 h（紅虛線），高會把底邊切成兩半，各是 s/2，也把正三角形切成兩個直角三角形。<svg viewBox="0 0 170 128" style="max-width:240px;margin:6px auto" aria-label="正三角形邊長 s、高 h"><polygon points="25,112 145,112 85,8.1" fill="#EF9F27" fill-opacity="0.35" stroke="#BA7517" stroke-width="1.5"/><line x1="85" y1="8.1" x2="85" y2="112" stroke="#D85A30" stroke-width="2" stroke-dasharray="5 3"/><path d="M85,102 L95,102 L95,112" fill="none" stroke="#D85A30" stroke-width="1.2"/><text x="44" y="56" text-anchor="end">s</text><text x="126" y="56">s</text><text x="55" y="125" text-anchor="middle">s/2</text><text x="115" y="125" text-anchor="middle">s/2</text><text x="80" y="70" text-anchor="end" style="fill:#D85A30;font-weight:600">h</text></svg>用畢氏定理（斜邊是 s）：h² + (s/2)² = s²<br>h² = s² − s²/4 = 3s²/4，所以 h = (√3/2)s<br>面積 = ½ × 底 × 高 = ½ × s × (√3/2)s = <b>(√3/4)s²</b><br>所以：邊長 a 的正三角形面積 = (√3/4)a²，邊長 b 的 = (√3/4)b²，邊長 10 的 = (√3/4)×100 = 25√3。","第4步：以 AC 為邊作正方形 ACHG（面積 10²=100），並在正方形裡面作正三角形 CFA（橘色），面積 (√3/4)×10²。","第5步：關鍵！(√3/4)a² + (√3/4)b² = (√3/4)(a²+b²) = (√3/4)×10²。所以 △ADB + △BEC = △CFA。（兩個小橘色面積相加 = 大橘色面積）","第6步：鋪色區域 = 正方形 − △CFA + △ADB + △BEC。因為 △ADB + △BEC = △CFA，剛好抵消，所以鋪色面積 = 正方形面積 = 10×10 = 100。"];
 var S=0;
 function op(id,v){document.getElementById(id).style.opacity=v?1:0}
 function R(){
-op('s1',S>=1);op('s2',S>=2);
-op('fDa',S>=1&&S<=3);op('fEa',S>=1&&S<=3);op('fF',S>=2&&S<=3);
-op('sqf',S==4);op('fDg',S==4);op('fEg',S==4);
-document.getElementById('cap').textContent=T[S];
-document.getElementById('pg').textContent=(S+1)+' / 5';
+op('s1',S>=1);op('s2',S>=3);
+op('fDa',S>=1&&S<=4);op('fEa',S>=1&&S<=4);op('fF',S>=3&&S<=4);
+op('sqf',S==5);op('fDg',S==5);op('fEg',S==5);
+document.getElementById('cap').innerHTML=T[S];
+document.getElementById('pg').textContent=(S+1)+' / '+T.length;
 }
-document.getElementById('nx').onclick=function(){if(S<4){S++;R()}};
+document.getElementById('nx').onclick=function(){if(S<T.length-1){S++;R()}};
 document.getElementById('pv').onclick=function(){if(S>0){S--;R()}};
 R();
 </script>
