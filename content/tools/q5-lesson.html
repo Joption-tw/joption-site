@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>八年級數學：正三角形與正方形的鋪色面積（逐步圖解）</title>
+<style>
+:root{--bg:#fff;--fg:#1f1f1d;--sub:#5f5e5a;--line:#b4b2a9;--btn:#f1efe8}
+@media (prefers-color-scheme:dark){:root{--bg:#1f1f1d;--fg:#f1efe8;--sub:#b4b2a9;--line:#5f5e5a;--btn:#2c2c2a}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.7}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;font-weight:500;margin:0 0 8px}
+.q{font-size:15px;color:var(--sub);margin:0 0 16px}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--fg);font-size:12px}
+svg .th{font-size:14px;font-weight:500}
+#cap{font-size:16px;min-height:130px;padding:10px 0}
+.bar{display:flex;gap:8px;align-items:center}
+button{padding:9px 16px;border:1px solid var(--line);border-radius:8px;background:var(--btn);color:var(--fg);font-size:15px;cursor:pointer}
+#pg{font-size:13px;color:var(--sub)}
+.ans{margin-top:20px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<h1>鋪色區域面積總和</h1>
+<p class="q">題目：直角三角形 ABC 中，斜邊 AC=10，△ADB、△BEC、△CFA 皆為正三角形，四邊形 ACHG 為正方形，求圖中鋪色區域面積總和。</p>
+
+<svg viewBox="0 0 380 310" role="img" aria-label="第5題圖解">
+<path id="sqf" d="M117.6,124 L221.6,202 L299.6,98 L195.6,20 Z M221.6,202 L237.1,72.9 L117.6,124 Z" fill="#888780" fill-opacity="0.5" fill-rule="evenodd" style="opacity:0"/>
+<polygon id="fF" points="117.6,124 221.6,202 237.1,72.9" fill="#EF9F27" fill-opacity="0.6" style="opacity:0"/>
+<polygon id="fDa" points="117.6,124 117.6,202 50,163" fill="#EF9F27" fill-opacity="0.6" style="opacity:0"/>
+<polygon id="fEa" points="117.6,202 221.6,202 169.6,292.1" fill="#EF9F27" fill-opacity="0.6" style="opacity:0"/>
+<polygon id="fDg" points="117.6,124 117.6,202 50,163" fill="#888780" fill-opacity="0.5" style="opacity:0"/>
+<polygon id="fEg" points="117.6,202 221.6,202 169.6,292.1" fill="#888780" fill-opacity="0.5" style="opacity:0"/>
+<polygon points="117.6,124 117.6,202 221.6,202" fill="none" stroke="#378ADD" stroke-width="1.5"/>
+<g id="s1" style="opacity:0"><polygon points="117.6,124 117.6,202 50,163" fill="none" stroke="#BA7517" stroke-width="1"/><polygon points="117.6,202 221.6,202 169.6,292.1" fill="none" stroke="#BA7517" stroke-width="1"/><text class="th" x="42" y="167" text-anchor="end">D</text><text class="th" x="169.6" y="308" text-anchor="middle">E</text></g>
+<g id="s2" style="opacity:0"><polygon points="117.6,124 221.6,202 299.6,98 195.6,20" fill="none" stroke="#888780" stroke-width="1.2"/><polygon points="117.6,124 221.6,202 237.1,72.9" fill="none" stroke="#BA7517" stroke-width="1"/><text class="th" x="195.6" y="14" text-anchor="middle">G</text><text class="th" x="308" y="98">H</text><text class="th" x="237" y="66" text-anchor="middle">F</text></g>
+<text class="th" x="108" y="122" text-anchor="end">A</text>
+<text class="th" x="108" y="208" text-anchor="end">B</text>
+<text class="th" x="226" y="218">C</text>
+<text x="126" y="168">a</text>
+<text x="168" y="196">b</text>
+<text x="150" y="168">10</text>
+</svg>
+
+<div id="cap"></div>
+<div class="bar"><button id="pv">上一步</button><button id="nx">下一步</button><span id="pg"></span></div>
+
+<div class="ans"><strong>答案：100</strong><br>鋪色面積 = 正方形 − △CFA + △ADB + △BEC，而 △ADB + △BEC = △CFA，所以等於正方形面積 10×10 = 100。<br><small>（圖中以 a=6、b=8 作示意，解法對任何直角三角形都成立。）</small></div>
+</main>
+<script>
+var T=["第1步：先看直角三角形 ABC，直角在 B。兩股設為 AB=a、BC=b，斜邊 AC=10。畢氏定理：a²+b²=10²=100。","第2步：在 AB、BC 外面各作正三角形 ADB、BEC（橘色）。正三角形面積 =(√3/4)×邊長²，所以它們是 (√3/4)a² 和 (√3/4)b²。","第3步：以 AC 為邊作正方形 ACHG（面積 10²=100），並在正方形裡面作正三角形 CFA（橘色），面積 (√3/4)×10²。","第4步：關鍵！(√3/4)a² + (√3/4)b² = (√3/4)(a²+b²) = (√3/4)×10²。所以 △ADB + △BEC = △CFA。（兩個小橘色面積相加 = 大橘色面積）","第5步：鋪色區域 = 正方形 − △CFA + △ADB + △BEC。因為 △ADB + △BEC = △CFA，剛好抵消，所以鋪色面積 = 正方形面積 = 10×10 = 100。"];
+var S=0;
+function op(id,v){document.getElementById(id).style.opacity=v?1:0}
+function R(){
+op('s1',S>=1);op('s2',S>=2);
+op('fDa',S>=1&&S<=3);op('fEa',S>=1&&S<=3);op('fF',S>=2&&S<=3);
+op('sqf',S==4);op('fDg',S==4);op('fEg',S==4);
+document.getElementById('cap').textContent=T[S];
+document.getElementById('pg').textContent=(S+1)+' / 5';
+}
+document.getElementById('nx').onclick=function(){if(S<4){S++;R()}};
+document.getElementById('pv').onclick=function(){if(S>0){S--;R()}};
+R();
+</script>
+</body>
+</html>
