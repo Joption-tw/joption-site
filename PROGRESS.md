@@ -24,9 +24,9 @@ Joption 官網（https://www.joption.com.tw）。`content/*.md` 由 `build.py` �
 - 12/1 數學第 5 題（正三角形與正方形鋪色面積）同樣做法：`content/tools/q5-lesson.html`，https://www.joption.com.tw/tools/q5-lesson.html 。歐大要求加了第 3 步（補充）：正三角形面積 (√3/4)s² 怎麼來，附小圖（畫高、畢氏定理），共 6 步。
 - 11/30 數學第 12 題輔助線逐步講解（八年級，△GFH 面積）放成不公開網頁：`content/tools/q12-lesson.html`，網址 https://www.joption.com.tw/tools/q12-lesson.html 。不在選單、搜尋、sitemap，加了 noindex，只有知道網址的人看得到。原檔是歐大給的 q12-lesson.zip（單一 html，沒有外部檔案）。12/1 歐大要更清楚：改寫成 9 步（先設 GH=x 藍、FH=y 粉紅，每步一個關係式），下方「目前知道的」逐步累積，答案收在「看答案」裡，可點圓點跳步、鍵盤左右鍵。
 - **12/3 各券商下載頁**（可單獨分享、看不到別家）：`content/` 根目錄的隱藏頁，網址帶隨機碼。按鈕「⬇ 下載X版安裝程式」用網頁上的小程式問 GitHub 最新版，直接下載 `*_Setup_*.exe`（讀不到才退回發行頁），下面寫下載後點兩下安裝、「保留」「仍要執行」。不連安裝說明（那是雲端硬碟的「安裝包」，不同東西）。
-  - 群益 /dl-capital-14c4c7/ → JOption-Capital；凱基 /dl-kgi-322753/ → JOption-KGI；富邦 /dl-fubon-3691f1/ → JOption-Fubon
+  - 群益 /dl-capital-14c4c7/ → JOption-Capital；凱基 /dl-kgi-322753/ → JOption-KGI；富邦 /dl-fubon-3691f1/ → JOption-Fubon；台新 /dl-taishin-67b852/ → JOption-Taishin（12/3 加）
   - 「下載及安裝說明」頁歐大專用 5 個按鈕下面放「客人下載網址＋複製」。網址在原始碼裡是加密的（AES，金鑰由歐大登入的 E-mail 算出，存在那台瀏覽器 localStorage `jo-owner-k`；site.js `ownerSecrets`）。舊的登入沒有金鑰，要登出再登入一次。
-  - 新增統一（president）、台新（taishin）：先照樣做下載頁，再用 `deno run owner_secret.ts <歐大E-mail> '<JSON 全部五家網址>'` 重算 data-ct/data-iv 換進 index.md。E-mail 不要寫進 repo（repo 是公開的）。
+  - 新增統一（president）：先照樣做下載頁，再用 `deno run owner_secret.ts <歐大E-mail> '<JSON 全部五家網址>'` 重算 data-ct/data-iv 換進 index.md。E-mail 不要寫進 repo（repo 是公開的）。
 - 12/3 群益安裝說明的 API 版本改成 2.13.58（表格和第 213 行兩處）。
 
 ## 重要做法

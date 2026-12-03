@@ -13,7 +13,7 @@ children: false
 #### 歐大專用
 
 
-<div class="dl-owner" markdown="0" data-owner-secret data-ct="kYllBJRKseDpLN+UMqwXKyMk1hZFGeCKmdDTjSf6xhB4K5N6xuutfezRRuy/VSmkqBxNfJQ8UpYdM0w36gg3gPWmAVtR8zHqxkd012VQIF4uz3mUUpyjoUt536+msk+43qq33iXZ32opilnskN4GA3VayQbpIb+NiANzLF8eCDoi16o6bJ6eieSD0Ii83KcEqu0ZyIslYrD0omwwX2fO1L1nvank9uHks1cX1HBCd86CrmI=" data-iv="Kr1cN47ULvV5ei3E"><div class="dl-row"><a class="btn" href="/選單/下載及安裝說明/群益下載點及安裝說明/">群益下載點及安裝說明</a><div class="dl-share" data-dl="capital">讀取中…</div></div>
+<div class="dl-owner" markdown="0" data-owner-secret data-ct="JkDdTdJ37VTWXXQ/EyjV56TnnW3hHAjTO1iL11D+fubi3ihGd1TApTLGohQIlNrqBf+Z+ZiT48twFBqgjRMvvWGfX3cTQhvFrPMvnSLrCeDm8c3dCjnFLkfM7XT724Lbon5qYet2d/uPgxATzJhK3VlmDgjkm/d5ORHN2nAoYpxOuR+ITm4JJRYntELwMVYYK4PC6vIFFN109MqpL8dyYsQX9HWj0DdstfT9lCC6DJYOK4fnmMVj45N3HbfB6xafoHRVAUQY5UACcZFJatBXrIYNcuR3OVrsGgNutLbu8jd4i+pZODxp86dEkcwL" data-iv="c7pN5998NR2w5nfm"><div class="dl-row"><a class="btn" href="/選單/下載及安裝說明/群益下載點及安裝說明/">群益下載點及安裝說明</a><div class="dl-share" data-dl="capital">讀取中…</div></div>
 <div class="dl-row"><a class="btn" href="/選單/下載及安裝說明/凱基下載點及安裝說明/">凱基下載點及安裝說明</a><div class="dl-share" data-dl="kgi">讀取中…</div></div>
 <div class="dl-row"><a class="btn" href="/選單/下載及安裝說明/台新下載點及安裝說明/">台新下載點及安裝說明</a><div class="dl-share" data-dl="taishin">讀取中…</div></div>
 <div class="dl-row"><a class="btn" href="/選單/下載及安裝說明/富邦期貨下載點及安裝說明/">富邦期貨下載點及安裝說明</a><div class="dl-share" data-dl="fubon">讀取中…</div></div>
