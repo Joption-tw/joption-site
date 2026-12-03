@@ -23,11 +23,11 @@ Joption 官網（https://www.joption.com.tw）。`content/*.md` 由 `build.py` �
 - 11/29 自我介紹頁「2026 期貨日報全球賽」段補了本金收益率 16.29%、群益期貨（香港），加三段短文（頒獎大會 11/27～28 廣州南沙、大會現場、和台灣朋友一起得獎）和照片（長邊縮到 1600，兩張一排）。原本 14 張，11/29 歐大要求拿掉重複的：去掉 25（同 28 拿獎在風采牆前）、26（同 24 攤位合照）、29（同 23 台上合照）、32（名牌＋特刊，特刊上面已有），剩 19～24、27、28、30、31 共 10 張。
 - 12/1 數學第 5 題（正三角形與正方形鋪色面積）同樣做法：`content/tools/q5-lesson.html`，https://www.joption.com.tw/tools/q5-lesson.html 。歐大要求加了第 3 步（補充）：正三角形面積 (√3/4)s² 怎麼來，附小圖（畫高、畢氏定理），共 6 步。
 - 11/30 數學第 12 題輔助線逐步講解（八年級，△GFH 面積）放成不公開網頁：`content/tools/q12-lesson.html`，網址 https://www.joption.com.tw/tools/q12-lesson.html 。不在選單、搜尋、sitemap，加了 noindex，只有知道網址的人看得到。原檔是歐大給的 q12-lesson.zip（單一 html，沒有外部檔案）。12/1 歐大要更清楚：改寫成 9 步（先設 GH=x 藍、FH=y 粉紅，每步一個關係式），下方「目前知道的」逐步累積，答案收在「看答案」裡，可點圓點跳步、鍵盤左右鍵。
-- **12/3 各券商下載頁**（可單獨分享、看不到別家）：`content/` 根目錄的隱藏頁，網址帶隨機碼，頁裡只連自己那家的 GitHub 發行頁（releases/latest，有 Setup exe 和更新用 zip），不連安裝說明（安裝說明還是雲端硬碟的「安裝包」，兩套不同）。
-  - 群益 https://www.joption.com.tw/dl-capital-14c4c7/ → JOption-Capital
-  - 凱基 https://www.joption.com.tw/dl-kgi-322753/ → JOption-KGI
-  - 富邦 https://www.joption.com.tw/dl-fubon-3691f1/ → JOption-Fubon
-  - 統一、台新等歐大給 repo 再照樣做（隨機碼用 secrets.token_hex(3)）。已確認首頁選單、搜尋、sitemap 都沒有。注意 joption-site repo 是公開的，到 GitHub 翻 content/ 還是看得到全部檔名。
+- **12/3 各券商下載頁**（可單獨分享、看不到別家）：`content/` 根目錄的隱藏頁，網址帶隨機碼。按鈕「⬇ 下載X版安裝程式」用網頁上的小程式問 GitHub 最新版，直接下載 `*_Setup_*.exe`（讀不到才退回發行頁），下面寫下載後點兩下安裝、「保留」「仍要執行」。不連安裝說明（那是雲端硬碟的「安裝包」，不同東西）。
+  - 群益 /dl-capital-14c4c7/ → JOption-Capital；凱基 /dl-kgi-322753/ → JOption-KGI；富邦 /dl-fubon-3691f1/ → JOption-Fubon
+  - 「下載及安裝說明」頁歐大專用 5 個按鈕下面放「客人下載網址＋複製」。網址在原始碼裡是加密的（AES，金鑰由歐大登入的 E-mail 算出，存在那台瀏覽器 localStorage `jo-owner-k`；site.js `ownerSecrets`）。舊的登入沒有金鑰，要登出再登入一次。
+  - 新增統一（president）、台新（taishin）：先照樣做下載頁，再用 `deno run owner_secret.ts <歐大E-mail> '<JSON 全部五家網址>'` 重算 data-ct/data-iv 換進 index.md。E-mail 不要寫進 repo（repo 是公開的）。
+- 12/3 群益安裝說明的 API 版本改成 2.13.58（表格和第 213 行兩處）。
 
 ## 重要做法
 - 下載檔放 `content/files/`（原樣複製，網址 `/files/檔名`）；`content/tools/` 只能放 html。
