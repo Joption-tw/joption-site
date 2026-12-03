@@ -1,20 +1,22 @@
 ---
 title: 群益版 Joption 下載
 hidden: true
-summary: 群益版 Joption 雙賣平衡下單機安裝檔下載。
+summary: 群益版 Joption 雙賣平衡下單機安裝程式下載。
 ---
 
-<p class="lead">群益版 Joption 雙賣平衡下單機，永遠是最新版。</p>
+<p class="lead">群益版 Joption 雙賣平衡下單機，點一下就下載最新版安裝程式。</p>
 
-[前往下載群益版安裝檔](https://github.com/Joption-tw/JOption-Capital/releases/latest){.btn}
+<div class="dl-box" style="text-align:center;margin:24px 0 8px"><a id="dl-btn" class="btn" href="https://github.com/Joption-tw/JOption-Capital/releases/latest" data-repo="Joption-tw/JOption-Capital" style="font-size:1.25em;padding:14px 32px">⬇ 下載群益版安裝程式</a><p id="dl-ver" style="margin:10px 0 0;font-size:14px;opacity:.75">讀取最新版本中…</p></div>
 
-## 下載步驟
+<script>
+(function(){var a=document.getElementById('dl-btn'),v=document.getElementById('dl-ver');if(!a)return;var repo=a.getAttribute('data-repo');fetch('https://api.github.com/repos/'+repo+'/releases/latest',{headers:{Accept:'application/vnd.github+json'}}).then(function(r){return r.ok?r.json():null}).then(function(d){var f=d&&(d.assets||[]).filter(function(x){return /_Setup_.*\.exe$/i.test(x.name)})[0];if(!f){v.textContent='按按鈕會打開下載頁，點檔名有 Setup、結尾 .exe 的檔案下載';return}a.href=f.browser_download_url;a.setAttribute('download',f.name);v.textContent='最新版 '+(d.tag_name||'')+'　檔案：'+f.name}).catch(function(){v.textContent='按按鈕會打開下載頁，點檔名有 Setup、結尾 .exe 的檔案下載'});})();
+</script>
 
-1. 按上面的按鈕，會打開下載頁。
-2. 往下找到 **Assets**，點檔名是 **JOption_Capital_Setup_v版本號.exe** 的那個檔案，就會開始下載。
-3. 下載好後雙擊安裝。如果 Windows 跳出「Windows 已保護您的電腦」，按 **「其他資訊」→「仍要執行」**。
+## 下載好之後
 
-> 檔名後面的數字是版本號，每次更新都會變，下載頁永遠是最新的一版。
+1. 瀏覽器下方或右上角會出現下載好的檔案，**點兩下**就開始安裝。
+2. 瀏覽器如果提示「這個檔案不常被下載」，選**「保留」**。
+3. Windows 如果跳出「Windows 已保護您的電腦」，按 **「其他資訊」→「仍要執行」**。
 
 有問題請聯繫歐大官方客服：
 
