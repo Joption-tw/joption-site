@@ -202,13 +202,47 @@
       sha(v).then(function (h) {
         if (h !== OWNER) { box.querySelector('.owner-msg').textContent = '這個 E-mail 沒有權限'; return; }
         try { localStorage.setItem(KEY, h); } catch (err) {}
-        location.reload();
+        ownerKey(v).then(function (k) { try { localStorage.setItem(KEY + '-k', k); } catch (err) {} })
+          .catch(function () {}).then(function () { location.reload(); });
       });
     });
   }
   function logoutBox(box) {
     box.innerHTML = '<button class="owner-out" type="button">歐大登出</button>';
-    box.firstChild.addEventListener('click', function () { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); });
+    box.firstChild.addEventListener('click', function () { try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '-k'); } catch (e) {} location.reload(); });
+  }
+  // 只給歐大看的資料（例如各家客人下載網址）在原始碼裡是加密的：用登入的 E-mail 算出金鑰才解得開（加密工具 owner_secret.ts）
+  var enc = new TextEncoder();
+  function b64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+  function ownerKey(email) {
+    return crypto.subtle.importKey('raw', enc.encode(email), 'PBKDF2', false, ['deriveBits']).then(function (base) {
+      return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode('joption-owner-v1'), iterations: 150000, hash: 'SHA-256' }, base, 256);
+    }).then(function (bits) { return btoa(String.fromCharCode.apply(null, new Uint8Array(bits))); });
+  }
+  function ownerSecrets() {
+    var boxes = document.querySelectorAll('[data-owner-secret]');
+    if (!boxes.length) return;
+    var k = null;
+    try { k = localStorage.getItem(KEY + '-k'); } catch (e) {}
+    boxes.forEach(function (box) {
+      var slots = box.querySelectorAll('[data-dl]');
+      if (!k) { slots.forEach(function (s) { s.textContent = '按下面「歐大登出」再登入一次，客人下載網址就會出現'; }); return; }
+      crypto.subtle.importKey('raw', b64(k), 'AES-GCM', false, ['decrypt']).then(function (key) {
+        return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(box.dataset.iv) }, key, b64(box.dataset.ct));
+      }).then(function (buf) {
+        var map = JSON.parse(new TextDecoder().decode(buf));
+        slots.forEach(function (s) {
+          var url = map[s.dataset.dl];
+          if (!url) { s.textContent = '客人下載網址：準備中'; return; }
+          s.innerHTML = '客人下載網址：<a href="' + url + '" target="_blank" rel="noopener"></a> <button type="button" class="dl-copy">複製</button>';
+          s.querySelector('a').textContent = url;
+          s.querySelector('button').addEventListener('click', function (ev) {
+            var b = ev.currentTarget;
+            navigator.clipboard.writeText(url).then(function () { b.textContent = '已複製'; setTimeout(function () { b.textContent = '複製'; }, 1500); });
+          });
+        });
+      }).catch(function () { slots.forEach(function (s) { s.textContent = '解不開：請按「歐大登出」再登入一次'; }); });
+    });
   }
   var ok = saved();
   if (document.body.classList.contains('owner-only') && !ok) {
@@ -220,7 +254,7 @@
       art.insertAdjacentHTML('beforeend', '<p>請聯繫歐大官方客服</p><p><a class="btn" href="' + LINE + '" rel="noopener">加歐大 LINE@ 官方客服</a></p><div class="owner-login"></div>');
     }
   }
-  if (ok) document.querySelectorAll('.owner-links').forEach(function (el) { el.hidden = false; });
+  if (ok) { document.querySelectorAll('.owner-links').forEach(function (el) { el.hidden = false; }); ownerSecrets(); }
   document.querySelectorAll('.owner-login').forEach(function (box) { (ok ? logoutBox : loginBox)(box); });
   document.body.classList.add('owner-ready');
 })();
