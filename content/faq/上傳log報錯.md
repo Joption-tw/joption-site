@@ -6,15 +6,15 @@ summary: 程式怪怪的？把 Log 壓縮檔、整個螢幕的截圖直接上傳
 
 <p class="lead">程式怪怪的、不知道原因？把 Log 壓縮檔、螢幕截圖傳上來就好，有多少傳多少。</p>
 
-## 怎麼取得 Log 檔
+> **程式開得起來，直接在程式裡按「一鍵報錯」更快**：會自動打包 Log、連同截圖一起送出，不用來這一頁。見 [快速生成 Log 檔步驟](/faq/快速生成-log-檔步驟/)。
+
+## 程式打不開時，怎麼取得 Log 檔
 
 <div class="cards trio">
-<div class="card"><h3>1. 按「一鍵報錯」</h3><p>在 Joption 主畫面上方，點「一鍵報錯」按鈕。</p></div>
-<div class="card"><h3>2. 輸入 2</h3><p>在跳出的視窗輸入「2」＝產生 LOG 壓縮包，按 OK。</p></div>
-<div class="card"><h3>3. 找到 ZIP</h3><p>檔名是 LOG_日期_時間.zip，會在 Joption 資料夾，並自動開啟目錄。</p></div>
+<div class="card"><h3>1. 找到 Logs 資料夾</h3><p>在 Joption 安裝的資料夾裡。</p></div>
+<div class="card"><h3>2. 壓縮成 ZIP</h3><p>在 Logs 資料夾上按右鍵 →「壓縮成 ZIP 檔」。</p></div>
+<div class="card"><h3>3. 上傳</h3><p>把這個 ZIP 檔和螢幕截圖拖到下面上傳。</p></div>
 </div>
-
-詳細圖解請看 [快速生成 Log 檔步驟](/faq/快速生成-log-檔步驟/)。
 
 ## 上傳
 
