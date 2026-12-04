@@ -37,7 +37,11 @@ Joption 官網（https://www.joption.com.tw）。`content/*.md` 由 `build.py` �
 - 標題錨點用 `## 標題 {#id}`（markdown 沒有自動 id）。
 - **截圖做法**：雲端 `JOption下單機_安裝版\JOption_<版>.zip` 解到 scratchpad（不要碰 C:\JOption 正在用的那份），`JOption.exe --snapshot 檔.png --size 1920x1040 [--tab 下單回報|庫存|Log|手工單|策略顯示|滑價|模擬帳戶|排版|策略名] [--layout A|B|C|Legacy] [--demo-orders]`；系統設定、登入、版本更新、一鍵報錯要用 UI Automation＋PostMessage 點開再 PrintWindow（PowerShell 5.1 腳本要存 UTF-8 BOM）。登入圖要遮期貨商那格和標題小圖示；系統設定「紀錄」頁要遮 CapitalLog 那行；版本清單有兩行寫到券商要遮。
 - 內容來源：原始碼 `src\JOption.App\Ui\StrategyHelp.cs`（每個策略說明）、`ControlHelp.cs`、`Forms\SettingsForm.cs`——就是程式裡滑鼠停 5 秒的說明。
-- **下一步**：第二批 懶人包（新版當沖懶人包，圖 win-lazy.png 已拍）＋全策略說明（27 個策略，含花式下單法3、加(減)碼策略3、C/P Delta平衡法、Delta權重設置等舊手冊沒有的）；第三批 FAQ（如何更新程式、更換金鑰流程、快速生成 Log、Telegram、如何分享績效都是舊版畫面）。安裝說明要不要改版還沒問歐大。
+- **第二批已上線（12/5，commit 95d9cbb）**：懶人包（前半觀念保留，#執行、#進階設定、#參數 改新版）＋全策略說明 index（children:false、order 130，分六類）＋16 頁，固定格式「lead→視窗圖→它怎麼做→怎麼啟動→參數①②…→設定範例（以下只是示範）→注意」，範本是雙賣建倉.md。新檔：加減碼策略3 178、Delta平衡法 185、Delta平衡 200、試算 205、Delta權重設置 207；put點數控管 轉址到 call點數控管（#put）；減碼策略 order 220→175；指定清倉 240、閃電清倉 250（對調）。策略圖在 `content/images/策略/`（`--snapshot --tab 策略名`，懶人包 `--section 1` 是參數頁）。
+- 寫法依據：StrategyHelp＋`[ParamField]`（`scratchpad\params\*.txt`）＋策略原始碼；說明跟程式不一致時照程式寫。
+- **程式和說明對不上、要開發者決定的（網頁已照程式寫）**：C/P Delta平衡法視窗①小字方向寫反（網頁有提醒句，改程式後要刪）；減碼策略「保證金上限」預設 0 = 永遠不下單；加碼策略2 參數提示 C 值公式寫 ÷B（程式是 ÷A）；點數試算「抓取外部資料」沒接上；試算「剩餘倒數」固定 0:00；保證金回收2「不下總量低於」沒作用；指定／閃電清倉、雙買建倉檔位預設值方向反了（抓不到部位）；加(減)碼策略3 預設夜盤不加倉。
+- 自編範例要歐大看：Delta平衡法、Call/Put Delta平衡、Delta權重設置的數字。
+- **下一步**：第三批 FAQ（如何更新程式、更換金鑰流程、快速生成 Log、Telegram、如何分享績效都是舊版畫面）。安裝說明要不要改版、「切換商品」按鈕要不要遮，還沒問歐大。
 
 ## 重要做法
 - 下載檔放 `content/files/`（原樣複製，網址 `/files/檔名`）；`content/tools/` 只能放 html。
