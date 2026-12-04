@@ -42,7 +42,7 @@ icon = "payoff"
 
 [[home_cards]]
 title = "操作手冊"
-url = "/選單/介面說明/"
+url = "/選單/操作手冊/"
 icon = "book"
 
 [[home_cards]]
