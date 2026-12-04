@@ -29,6 +29,16 @@ Joption 官網（https://www.joption.com.tw）。`content/*.md` 由 `build.py` �
   - 之後要改網址或加新的一家：先照樣做下載頁，再用 `deno run owner_secret.ts <歐大E-mail> '<JSON 全部五家網址>'` 重算 data-ct/data-iv 換進 index.md。E-mail 不要寫進 repo（repo 是公開的）。
 - 12/3 群益安裝說明的 API 版本改成 2.13.58（表格和第 213 行兩處）。
 
+## 操作手冊改版（2026-12-05 起，照新版 Joption v2026.12.4.13）
+- 交接：`群益資料夾\操作手冊改版_交接.md`。歐大確認的目錄：總覽＋8 頁操作畫面 → 懶人包 → 全策略說明 → FAQ 最後整理。
+- **歐大規定：手冊不提任何券商名稱、不放券商 logo，也不提美選、陸選**（文字和截圖都是；「切換商品」按鈕不介紹）。
+- **第一批已上線（12/5）**：`content/選單/操作手冊/`（index children:false、order 70）＋第一次開啟與登入 10、主畫面總覽 20、報價表與手動下單 30、下單回報庫存與log 40（檔名小寫 log，網址分大小寫）、策略視窗怎麼用 50、系統設定 60、版面與排版 70、更新版本與一鍵報錯 80。圖在 `content/images/操作手冊/`。
+- 舊頁 介面說明／訊息區說明／報價區及手動下單／通用設定 改成 hidden 轉址頁；首頁卡片（site.toml）改連 /選單/操作手冊/；全策略說明各頁「價格說明」連到 /選單/操作手冊/報價表與手動下單/#價位別。舊圖資料夾先留著（FAQ telegram 還在用 通用設定/07、08）。
+- 標題錨點用 `## 標題 {#id}`（markdown 沒有自動 id）。
+- **截圖做法**：雲端 `JOption下單機_安裝版\JOption_<版>.zip` 解到 scratchpad（不要碰 C:\JOption 正在用的那份），`JOption.exe --snapshot 檔.png --size 1920x1040 [--tab 下單回報|庫存|Log|手工單|策略顯示|滑價|模擬帳戶|排版|策略名] [--layout A|B|C|Legacy] [--demo-orders]`；系統設定、登入、版本更新、一鍵報錯要用 UI Automation＋PostMessage 點開再 PrintWindow（PowerShell 5.1 腳本要存 UTF-8 BOM）。登入圖要遮期貨商那格和標題小圖示；系統設定「紀錄」頁要遮 CapitalLog 那行；版本清單有兩行寫到券商要遮。
+- 內容來源：原始碼 `src\JOption.App\Ui\StrategyHelp.cs`（每個策略說明）、`ControlHelp.cs`、`Forms\SettingsForm.cs`——就是程式裡滑鼠停 5 秒的說明。
+- **下一步**：第二批 懶人包（新版當沖懶人包，圖 win-lazy.png 已拍）＋全策略說明（27 個策略，含花式下單法3、加(減)碼策略3、C/P Delta平衡法、Delta權重設置等舊手冊沒有的）；第三批 FAQ（如何更新程式、更換金鑰流程、快速生成 Log、Telegram、如何分享績效都是舊版畫面）。安裝說明要不要改版還沒問歐大。
+
 ## 重要做法
 - 下載檔放 `content/files/`（原樣複製，網址 `/files/檔名`）；`content/tools/` 只能放 html。
 - 排程小幫手改版時：換 `content/files/` 裡的安裝檔，並改兩個地方的連結版本號（群益安裝說明第 8 節、FAQ 排程小幫手頁）。
