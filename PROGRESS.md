@@ -59,6 +59,9 @@ Joption 官網（https://www.joption.com.tw）。`content/*.md` 由 `build.py` �
 - 把 exe 放 `content/tools/` → build.py 當文字讀，UnicodeDecodeError。
 - 電腦螢幕鎖住時截程式畫面會全黑；改用 PIL 修舊圖數字。
 
+## 每週換週自動化停用（12/05）
+- 歐大不要了：監控中心 .gs 已把 monRecord 裡的 `weekRollCheck_` 註解掉（要歐大在 Apps Script 編輯器同樣改、存檔才真的停）。官網「每週換週自動化說明」頁改成轉址回「下載及安裝說明」、按鈕拿掉；9 張圖 `images/每週換週自動化說明/` 留著沒刪。
+
 ## 歐大專區（12/05）
 - 選單最下面（同學會監控中心下面）新增「歐大專區」`content/歐大專區/`：只有歐大登入後選單才出現（build.py：owner 頁的選單項目帶 `class="owner-links" hidden`，site.js 登入後打開）；不進搜尋、sitemap、上一頁／下一頁，加 noindex，不顯示分享按鈕。
 - 五家下載點頁搬進 `content/歐大專區/`，舊網址留轉址；「歐大專用」按鈕和加密的客人下載網址（data-ct 原封不動）從「下載及安裝說明」搬到歐大專區首頁。「下載及安裝說明」只留 LINE@、每週換週兩顆按鈕（歐大要求拿掉「進入歐大專區」和登入／登出）。歐大登入、登出改在 /歐大專區/ 頁最下面。
