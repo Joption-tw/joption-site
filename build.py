@@ -91,7 +91,8 @@ def build_tree(pages):
         if key not in nodes:
             page = by_nav.get(key)
             nodes[key] = {"url": page["url"] if page else None, "page": page, "title": page["title"] if page else parts[-1],
-                          "order": page["order"] if page else 100000, "children": [], "hidden": bool(page and page["hidden"])}
+                          "order": page["order"] if page else 100000, "children": [], "hidden": bool(page and page["hidden"]),
+                          "owner": bool(page and page["owner"])}
             if not page:  # 只有分類沒有頁面（例如「選單」）時，順序跟著第一個子頁
                 nodes[key]["order"] = min((p["order"] for p in pages if p["nav"][:len(parts)] == parts and not p["hidden"]), default=100000)
             if len(parts) > 1:
@@ -148,6 +149,8 @@ def render_nav(items, current, depth=0, preview=False):
             attr = f' data-file="{esc(n["page"]["file"])}"' if n["page"] else f' data-group="{esc(n["title"])}"'
             if n["hidden"]:
                 attr += ' data-hidden="1"'
+        elif n["owner"]:  # 歐大專區：一般人的選單看不到，歐大登入後 site.js 才打開
+            attr = ' class="owner-links" hidden'
         if kids:
             out.append(f'<li{attr}><details{" open" if inside else ""}><summary>{label}</summary>'
                        f'{render_nav(kids, current, depth + 1, preview)}</details></li>')
@@ -337,7 +340,7 @@ def card(title, url, summary="", icon=None):
 
 def flatten(items):
     for n in items:
-        if n["hidden"]:
+        if n["hidden"] or n["owner"]:  # 歐大專區不進上一頁／下一頁、sitemap
             continue
         if n["page"] and not n["page"]["redirect"]:
             yield n
@@ -547,7 +550,7 @@ def build(base=None, preview=False):
                     f'width="1120" height="1120" alt="" fetchpriority="high">{ART_FX}</div></div>{PAYOFF}</section>')
             body_class, full_title = "home", site["name"]
         else:
-            main = (f'{crumbs(p, nodes)}<article class="prose"><h1>{esc(p["title"])}</h1>{SHARE}{content}</article>'
+            main = (f'{crumbs(p, nodes)}<article class="prose"><h1>{esc(p["title"])}</h1>{"" if p["owner"] else SHARE}{content}</article>'
                     f'{extra}{pager}')
             hero, body_class = "", "doc owner-only" if p["owner"] else "doc"
             full_title = f'{p["title"]} | {site["name"]}'
@@ -563,10 +566,10 @@ def build(base=None, preview=False):
                                 .replace("{{nav}}", render_nav(tree, p["url"], preview=preview))
                                 .replace("{{hero}}", hero)
                                 .replace("{{body_class}}", body_class)
-                                .replace("{{robots}}", '<meta name="robots" content="noindex">' if p["hidden"] else "")
+                                .replace("{{robots}}", '<meta name="robots" content="noindex">' if p["hidden"] or p["owner"] else "")
                                 .replace("{{main}}", main)
                                 .replace("{{footer_links}}", foot))
-        if not p["hidden"]:
+        if not p["hidden"] and not p["owner"]:  # 歐大專用頁不進搜尋
             text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(content))).strip()
             search.append({"t": p["title"], "u": base + p["url"], "x": text})
 

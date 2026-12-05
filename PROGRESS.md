@@ -59,5 +59,10 @@ Joption 官網（https://www.joption.com.tw）。`content/*.md` 由 `build.py` �
 - 把 exe 放 `content/tools/` → build.py 當文字讀，UnicodeDecodeError。
 - 電腦螢幕鎖住時截程式畫面會全黑；改用 PIL 修舊圖數字。
 
+## 歐大專區（12/05）
+- 選單最下面（同學會監控中心下面）新增「歐大專區」`content/歐大專區/`：只有歐大登入後選單才出現（build.py：owner 頁的選單項目帶 `class="owner-links" hidden`，site.js 登入後打開）；不進搜尋、sitemap、上一頁／下一頁，加 noindex，不顯示分享按鈕。
+- 五家下載點頁搬進 `content/歐大專區/`，舊網址留轉址；「歐大專用」按鈕和加密的客人下載網址（data-ct 原封不動）從「下載及安裝說明」搬到歐大專區首頁。「下載及安裝說明」只留 LINE@、每週換週、歐大登入，登入後多一顆「進入歐大專區」。
+- 以後新增只給歐大看的頁：放進 `content/歐大專區/`，front matter 寫 `owner: true` 和 `hidden: true`，再到歐大專區首頁加按鈕。
+
 ## 下一步 / 待決定
 - 排程小幫手截圖的 08:31 是修圖的，螢幕開著時可以重截。
