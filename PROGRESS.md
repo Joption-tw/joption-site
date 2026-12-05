@@ -1,5 +1,12 @@
 # joption-site 進度
 
+## 最後更新
+- 版本：沒有版號（網站），最後內容更新 12/05 11:17
+- 完成了什麼：12/05 拿掉「每週換週自動化說明」頁（自動化已停用）
+- 目前狀態：網站上線中，推到 GitHub 就自動發布
+- 下一步：Log 上傳工具的上傳網址還沒填；凱基下載點第 1 張圖要不要改連安裝包，等使用者決定
+- 電腦：SUNTRE　時間：2026-12-05 19:26
+
 ## 這是什麼
 Joption 官網（https://www.joption.com.tw）。`content/*.md` 由 `build.py` 產生網站，推到 main 會自動部署（GitHub Actions）。
 
@@ -60,7 +67,7 @@ Joption 官網（https://www.joption.com.tw）。`content/*.md` 由 `build.py` �
 - 電腦螢幕鎖住時截程式畫面會全黑；改用 PIL 修舊圖數字。
 
 ## 每週換週自動化停用（12/05）
-- 歐大不要了：監控中心 .gs 已把 monRecord 裡的 `weekRollCheck_` 註解掉（要歐大在 Apps Script 編輯器同樣改、存檔才真的停）。官網「每週換週自動化說明」頁改成轉址回「下載及安裝說明」、按鈕拿掉；9 張圖 `images/每週換週自動化說明/` 留著沒刪。
+- 歐大不要了：監控中心 .gs 已把 monRecord 裡的 `weekRollCheck_` 註解掉（12/05 雲端 Apps Script 也已改好存檔，已停）。官網「每週換週自動化說明」頁改成轉址回「下載及安裝說明」、按鈕拿掉；9 張圖 `images/每週換週自動化說明/` 留著沒刪。
 
 ## 歐大專區（12/05）
 - 選單最下面（同學會監控中心下面）新增「歐大專區」`content/歐大專區/`：只有歐大登入後選單才出現（build.py：owner 頁的選單項目帶 `class="owner-links" hidden`，site.js 登入後打開）；不進搜尋、sitemap、上一頁／下一頁，加 noindex，不顯示分享按鈕。
