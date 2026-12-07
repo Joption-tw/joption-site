@@ -4,6 +4,8 @@ order: 207
 summary: 不下單。設定算 Delta 合計時每一檔的權重（價平上下各 6 檔，CALL、PUT 分開），會影響主畫面的 Delta 合計和看 Delta 的平衡策略。
 ---
 
+<p class="lead">⚠ 2026.12.7.1 起已拿掉這顆按鈕，下面只留舊版本的說明。</p>
+
 <p class="lead">不下單，只改「Delta 合計怎麼算」：讓你指定的檔位在合計裡算得比較重（或比較輕）。</p>
 
 ![Delta權重設置視窗](/images/策略/delta-weight.png)
