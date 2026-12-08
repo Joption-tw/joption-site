@@ -9,6 +9,8 @@
 
 - 12/08 18:20 `content/tools/oda.html`（歐大專區時間價值）換成監控中心樣式新版（華碩，commit 2c4364a），原始檔在私人 repo joption-monitor 的 `oda.html`，以後原樣複製過來。
 
+- 12/08 晚 JOption 2026.12.8.5：改版記錄、主畫面總覽的滑價燈段落、報價表小燈、花式下單說明已更新（林口新電腦）。手冊舊的滑價燈視窗截圖拿掉了，之後盤中補截。
+
 ## 這是什麼
 Joption 官網（https://www.joption.com.tw）。`content/*.md` 由 `build.py` 產生網站，推到 main 會自動部署（GitHub Actions）。
 
