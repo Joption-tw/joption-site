@@ -70,7 +70,7 @@ h1{font-family:"Lilita One","Noto Sans TC",sans-serif;font-weight:900;font-size:
 
   <h2 id="h1t">與前幾期比較（對齊到期前剩餘時間）</h2>
   <div class="box"><canvas id="ch1"></canvas></div>
-  <div class="note" id="n1">橫軸是距離到期（週三／週五 13:30）還剩幾小時，往右越接近到期。每條線是一期合約，最粗的是本期。</div>
+  <div class="note" id="n1">橫軸是距離到期（週三／週五 13:30）還剩多久（天 時:分），往右越接近到期。每條線是一期合約，最粗的是本期。</div>
 
   <h2 id="h2t">本期走勢（依時間）</h2>
   <div class="box"><canvas id="ch2"></canvas></div>
@@ -157,8 +157,8 @@ document.getElementById('out').addEventListener('click',function(){setToken(null
 function setLabels(){
   document.body.classList.toggle('ms',isMs());
   document.getElementById('unitMoney').textContent=isMs()?'金額（×5 美元）':'金額（×50 元）';
-  document.getElementById('h1t').textContent=isMs()?'每個契約的走勢（對齊到期前剩餘小時，每條線是一個到期日）':'與前幾期比較（對齊到期前剩餘時間）';
-  document.getElementById('n1').textContent=isMs()?'橫軸是距離到期（美東到期日 16:00）還剩幾小時，往右越接近到期。每條線是一個每日到期的契約，只畫它進入「最後三天」之後的資料。':'橫軸是距離到期（週三／週五 13:30）還剩幾小時，往右越接近到期。每條線是一期合約，最粗的是本期。';
+  document.getElementById('h1t').textContent=isMs()?'每個契約的走勢（對齊到期前剩餘時間，每條線是一個到期日）':'與前幾期比較（對齊到期前剩餘時間）';
+  document.getElementById('n1').textContent=isMs()?'橫軸是距離到期（美東到期日 16:00）還剩多久（天 時:分），往右越接近到期。每條線是一個每日到期的契約，只畫它進入「最後三天」之後的資料。':'橫軸是距離到期（週三／週五 13:30）還剩多久（天 時:分），往右越接近到期。每條線是一期合約，最粗的是本期。';
   document.getElementById('h2t').textContent=isMs()?'三條線（依時間）：最近到期 d0、次近 d1、第三 d2':'本期走勢（依時間）';
 }
 function draw(){
@@ -185,7 +185,7 @@ function cards(last){
     var cur=num(last[s[0]+met]),code=last[s[0]+'code']||'-',hrs=num(last[s[0]+'hrs']);
     var all=ROWS.filter(function(r){return r[s[0]+'code']===last[s[0]+'code']}).map(function(r){return num(r[s[0]+met])}).filter(function(x){return x!=null});
     var hi=all.length?Math.max.apply(null,all):null,lo=all.length?Math.min.apply(null,all):null;
-    h+='<div class="card"><div class="l">'+s[1]+' 最新（'+code+'）</div><div class="v">'+fmt(val(cur))+'</div><div class="s">距到期 '+(hrs==null?'-':hrs.toFixed(1))+' 小時</div></div>';
+    h+='<div class="card"><div class="l">'+s[1]+' 最新（'+code+'）</div><div class="v">'+fmt(val(cur))+'</div><div class="s">距到期 '+(hrs==null?'-':left(hrs))+'</div></div>';
     h+='<div class="card"><div class="l">'+s[1]+' 本期高 / 低</div><div class="v" style="font-size:20px">'+fmt(val(hi))+' / '+fmt(val(lo))+'</div><div class="s">期貨 '+fmt(num(last.fut))+'</div></div>';
   });
   document.getElementById('cards').innerHTML=h;
@@ -194,7 +194,7 @@ function cardsMs(last){
   var h='';
   MSL.forEach(function(d){
     var cur=num(last[d+'_'+met]),code=last[d+'_code']||'',hrs=num(last[d+'_hrs']);
-    h+='<div class="card"><div class="l">'+MSN[d]+(code?'（'+code+'）':'')+'</div><div class="v" style="color:'+MSC[d]+'">'+(code?fmt1(val(cur)):'-')+'</div><div class="s">'+(code&&hrs!=null?'距到期 '+hrs.toFixed(1)+' 小時':'這一輪沒有資料')+'</div></div>';
+    h+='<div class="card"><div class="l">'+MSN[d]+(code?'（'+code+'）':'')+'</div><div class="v" style="color:'+MSC[d]+'">'+(code?fmt1(val(cur)):'-')+'</div><div class="s">'+(code&&hrs!=null?'距到期 '+left(hrs):'這一輪沒有資料')+'</div></div>';
   });
   h+='<div class="card"><div class="l">標的（MES 期貨）</div><div class="v">'+(num(last.mes)==null?'-':fmt1(num(last.mes)))+'</div><div class="s">'+(last.d0_u?'模擬標的 '+fmt1(num(last.d0_u)):'')+'</div></div>';
   document.getElementById('cards').innerHTML=h;
@@ -236,12 +236,14 @@ function chart1Ms(){
   order.slice(0,6).forEach(function(k,i){ds.push({label:g[k].code+'（到期 '+g[k].exp.slice(5,10)+'）',data:g[k].pts,borderColor:cols[i],backgroundColor:cols[i],borderWidth:i===0?2.4:1.5,pointRadius:0,tension:.1,showLine:true})});
   scatter(ds);
 }
+/* 小時數 → 「3天 04:30」 */
+function left(h){var m=Math.round(h*60),d=Math.floor(m/1440),p=function(n){return (n<10?'0':'')+n};m-=d*1440;return d+'天 '+p(Math.floor(m/60))+':'+p(m%60)}
 function scatter(ds){
   var mute=css('--mute'),line=css('--line');
   if(c1)c1.destroy();
   c1=new Chart(document.getElementById('ch1'),{type:'scatter',data:{datasets:ds},options:{responsive:true,maintainAspectRatio:false,animation:false,parsing:false,
-    plugins:{legend:{labels:{color:mute,usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{title:function(i){return '距到期 '+i[0].parsed.x.toFixed(1)+' 小時'},label:function(c){return c.dataset.label+'：'+fmt1(c.parsed.y)}}}},
-    scales:{x:{type:'linear',reverse:true,title:{display:true,text:'距到期（小時）',color:mute},ticks:{color:mute},grid:{color:line}},y:{ticks:{color:mute},grid:{color:line},title:{display:true,text:unit==='twd'?ML()+'（'+(isMs()?'美元':'元')+'）':ML()+'（點）',color:mute}}}}});
+    plugins:{legend:{labels:{color:mute,usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{title:function(i){return '剩 '+left(i[0].parsed.x)},label:function(c){return c.dataset.label+'：'+fmt1(c.parsed.y)}}}},
+    scales:{x:{type:'linear',reverse:true,title:{display:true,text:'距到期（天 時:分）',color:mute},ticks:{color:mute,callback:function(v){return left(v)}},grid:{color:line}},y:{ticks:{color:mute},grid:{color:line},title:{display:true,text:unit==='twd'?ML()+'（'+(isMs()?'美元':'元')+'）':ML()+'（點）',color:mute}}}}});
 }
 function chart2(){
   var p=pre(),lastRow=ROWS[ROWS.length-1],code=lastRow[p+'code'];
