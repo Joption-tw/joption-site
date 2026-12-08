@@ -72,6 +72,7 @@ Joption 官網（https://www.joption.com.tw）。`content/*.md` 由 `build.py` �
 ## 歐大專區（12/05）
 - 選單最下面（同學會監控中心下面）新增「歐大專區」`content/歐大專區/`：只有歐大登入後選單才出現（build.py：owner 頁的選單項目帶 `class="owner-links" hidden`，site.js 登入後打開）；不進搜尋、sitemap、上一頁／下一頁，加 noindex，不顯示分享按鈕。
 - 五家下載點頁搬進 `content/歐大專區/`，舊網址留轉址；「歐大專用」按鈕和加密的客人下載網址（data-ct 原封不動）從「下載及安裝說明」搬到歐大專區首頁。「下載及安裝說明」只留 LINE@、每週換週兩顆按鈕（歐大要求拿掉「進入歐大專區」和登入／登出）。歐大登入、登出改在 /歐大專區/ 頁最下面。
+- 12/08 加「時間價值走勢」（`content/歐大專區/時間價值走勢.md` 轉址到 `/tools/oda.html`，沒設 hidden 所以出現在歐大專區選單底下）。頁面原始檔在私人 repo joption-monitor 的 `oda.html`，改那邊再複製過來；資料由後台認人才給。
 - 以後新增只給歐大看的頁：放進 `content/歐大專區/`，front matter 寫 `owner: true` 和 `hidden: true`，再到歐大專區首頁加按鈕。
 
 ## 下一步 / 待決定
