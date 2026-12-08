@@ -7,6 +7,8 @@
 - 下一步：Log 上傳工具的上傳網址還沒填；凱基下載點第 1 張圖要不要改連安裝包，等使用者決定
 - 電腦：林口新電腦（DESKTOP-RGBLBKA）　時間：2026-12-06 09:22
 
+- 12/08 18:20 `content/tools/oda.html`（歐大專區時間價值）換成監控中心樣式新版（華碩，commit 2c4364a），原始檔在私人 repo joption-monitor 的 `oda.html`，以後原樣複製過來。
+
 ## 這是什麼
 Joption 官網（https://www.joption.com.tw）。`content/*.md` 由 `build.py` 產生網站，推到 main 會自動部署（GitHub Actions）。
 
