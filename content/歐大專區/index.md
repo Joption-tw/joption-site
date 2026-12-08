@@ -8,6 +8,10 @@ summary: 只有歐大登入後才看得到：各家下載點、安裝說明和�
 
 <p class="lead">這一區只有歐大看得到。一般人打開這頁，只會看到「請聯繫歐大官方客服」。</p>
 
+#### 時間價值走勢
+
+<p><a class="btn" href="/tools/oda.html">週三選、週五選、月選、微 SP 時間價值走勢</a></p>
+
 #### 下載點及安裝說明
 
 <div class="dl-owner" markdown="0" data-owner-secret data-ct="QKxtbRQyZOWhFsIShFFUd0dVVEprqAx2zlX8kabG6ghQBh7+IMIzEqBA089nNEcGOH+PnOmpO8+GxL1garYR7+3eiOMSRXphJU9SVKWQDd2a9nu1CCtmrCEV7CasdKaQZaztGielwHHTSyxgxTo8qoBTBFi68Ah7tqewdHcSeUL4PnK9mgrM5vRGsx1TmI8JacfbecgzsnzTstpzjkP/8peaiL7mJv2d1J3X7dLg3n8bsOidH+h6/bzR4eumkejnUIhqdzd32wbRFTZ7dTC8dBBqeuV882RUeB2Ws286H/pdOm5U/5Zb8qtc3TWu24WPrIjRIoAAVKbx9JUvo1oCOOAdRClsEKEMOpwFvUkAehW1Tc/fMqTo1gWu3r1BX13NEg4rQmJpnKJ1MRg=" data-iv="szlHzDRd/H2+tZuG"><div class="dl-row"><a class="btn" href="/歐大專區/群益下載點及安裝說明/">群益下載點及安裝說明</a><div class="dl-share" data-dl="capital">讀取中…</div></div>

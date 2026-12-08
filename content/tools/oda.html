@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>歐大專區 時間價值</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Noto+Sans+TC:wght@900&display=swap">
+<style>
+:root{--bg:#fffcf5;--card:#fff;--ink:#17142b;--mute:#5c5870;--line:#e7dfd0;--coin:#ffc62e;--sky:#cff3fb;--indigo:#3a35c4;--edge:2.5px solid #17142b;--pop:4px 4px 0 #17142b;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:20px;margin:4px 0 2px}h2{font-size:16px;margin:22px 0 8px}
+.sub{color:var(--mute);font-size:13px;margin:0 0 12px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.seg button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:700px){.cards{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card .l{font-size:12px;color:var(--mute)}.card .v{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}.card .s{font-size:12px;color:var(--mute)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 8px 6px;height:340px}
+.box.short{height:260px}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:340px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{position:sticky;top:0;background:var(--card);color:var(--mute);font-weight:500}
+.note{color:var(--mute);font-size:12px;margin-top:6px}
+#empty{display:none;background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:18px;color:var(--mute)}
+.only-ms{display:none}
+body.ms .only-ms{display:block}
+body.ms .not-ms{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-family:"Lilita One","Noto Sans TC",sans-serif;font-weight:900;font-size:24px}
+.card,.box,.tbl{border:var(--edge);box-shadow:var(--pop)}
+.seg button{border:var(--edge);font-weight:700}
+.seg button.on{background:var(--coin);color:var(--ink);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.out{border:var(--edge);background:#fff;border-radius:10px;padding:6px 12px;font-weight:700;cursor:pointer}
+.gate{max-width:420px;margin:56px auto;padding:22px 24px 24px;background:#fff;border:var(--edge);border-radius:16px;box-shadow:var(--pop)}
+.gate p{margin:0 0 14px;color:var(--mute)}
+.gate input{width:100%;height:44px;padding:0 12px;border:var(--edge);border-radius:10px;font-size:16px;margin-bottom:10px}
+.gate button{width:100%;height:44px;background:var(--coin);border:var(--edge);border-radius:10px;box-shadow:3px 3px 0 var(--ink);font-weight:900;font-size:16px;cursor:pointer}
+.gate button:disabled{opacity:.6;cursor:default}
+.gate .err{margin:12px 0 0;color:#d9321f;font-weight:700;font-size:14px}
+#stale{margin:0 0 10px;color:#d9321f;font-weight:700;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<form class="gate" id="gate" hidden>
+  <h1>歐大專區</h1>
+  <p>時間價值走勢。用監控中心同一個 Email 進來。</p>
+  <input id="email" type="email" autocomplete="email" placeholder="Email" required>
+  <button type="submit">進入</button>
+  <p class="err" id="err" hidden></p>
+</form>
+<div id="app" hidden>
+  <div class="top"><h1>歐大專區・時間價值</h1><button type="button" class="out" id="out">登出</button></div>
+  <p class="sub" id="sub">讀取中…</p>
+  <p id="stale" hidden></p>
+  <div class="seg" id="kind"><button data-k="wed" class="on">週三選</button><button data-k="fri">週五選</button><button data-k="mon">月選</button><button data-k="ms">微 SP（最後三天）</button></div>
+  <div class="seg" id="met"><button data-m="tv" class="on">時間價值</button><button data-m="ap">價平和</button></div>
+  <div class="seg" id="unit"><button data-u="pts" class="on">點數</button><button data-u="twd" id="unitMoney">金額（×50 元）</button></div>
+  <div id="empty">還沒有資料。收集程式在開盤時間每 2 分鐘會新增一筆，請稍後重新整理。</div>
+  <div class="cards" id="cards"></div>
+
+  <h2 id="h1t">與前幾期比較（對齊到期前剩餘時間）</h2>
+  <div class="box"><canvas id="ch1"></canvas></div>
+  <div class="note" id="n1">橫軸是距離到期（週三／週五 13:30）還剩幾小時，往右越接近到期。每條線是一期合約，最粗的是本期。</div>
+
+  <h2 id="h2t">本期走勢（依時間）</h2>
+  <div class="box"><canvas id="ch2"></canvas></div>
+
+  <div class="only-ms">
+    <h2>哪一段時間衰退比較快？（每個開盤小時掉多少）</h2>
+    <div class="box short"><canvas id="ch3"></canvas></div>
+    <div class="tbl" style="margin-top:8px"><table><thead><tr><th>距到期（開盤小時）</th><th>每小時衰退</th><th>占目前數值 %／小時</th><th>樣本數</th></tr></thead><tbody id="decay"></tbody></table></div>
+    <div class="note">衰退量＝相鄰兩筆的減少量 ÷ 相差的開盤小時（休市時間不算，所以過週末不會被稀釋）。三個契約（最後三天）合併計算，相差超過 3 小時的兩筆（收集中斷）不算。資料越多越準。</div>
+  </div>
+
+  <h2>最新 30 筆</h2>
+  <div class="tbl"><table><thead id="thead"></thead><tbody id="rows"></tbody></table></div>
+  <div class="note" id="note">時間價值＝照 JOption 的算法：價平上下各 40 檔的時間價值加總（價外那邊乘 2，再加價平買權、賣權；不滿 40 檔就只加有的）；沒有真實中間價的履約價用相鄰價格內插；標的價用模擬小台。價平和＝價平買權中間價＋價平賣權中間價。月選＝最近一個月契約。報價資料來源：臺灣期貨交易所行情資訊網，僅供參考。</div>
+  <div class="note only-ms">微 SP＝CME 微型 S&amp;P 500 選擇權，取「最近三個還沒到期的每日到期契約」（d0＝最近到期、d1、d2）。同一套算法，點數門檻照 JOption 微 SP 版縮成 1/10；標的價用群益海外報價的 MES 期貨，再用選擇權推出模擬標的。報價來自群益海外報價，只收開盤中有新報價的時間。金額＝點數×5 美元。僅供參考。</div>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+(function(){
+var ROWS=[],MROWS=[],kind='wed',unit='pts',met='tv',c1=null,c2=null,c3=null;
+var PAL={wed:['#2563eb','#6f97ee','#9db3dc','#c3cde3'],fri:['#ea580c','#f08f58','#e4b497','#e8d2c4'],mon:['#059669','#4cb892','#92c9b4','#c1dbd0'],ms:['#7c3aed','#a47bef','#c1a8f2','#dccdf6']};
+var MSL=['d0','d1','d2'],MSN={d0:'最近到期 d0',d1:'次近 d1',d2:'第三 d2'},MSC={d0:'#7c3aed',d1:'#db2777',d2:'#0891b2'};
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+function num(s){var v=parseFloat(s);return isNaN(v)?null:v}
+function fmt(x){return x==null?'-':Math.round(x).toLocaleString()}
+function fmt1(x){return x==null?'-':(Math.round(x*10)/10).toLocaleString()}
+function isMs(){return kind==='ms'}
+function mult(){return isMs()?5:50}
+function val(v){return v==null?null:(unit==='twd'?v*mult():v)}
+function pre(){return kind==='wed'?'w_':kind==='fri'?'f_':'m_'}
+function KN(){return kind==='wed'?'週三選':kind==='fri'?'週五選':kind==='mon'?'月選':'微 SP'}
+function ML(){return met==='tv'?'時間價值':'價平和'}
+function cur(){return isMs()?MROWS:ROWS}
+
+var API='https://script.google.com/macros/s/AKfycbz7zFm3gVFAq_-y8pxc873AeK0jAWyyrPbUJ9PL3N4vdllJ55rKnOBlbSXAP5zM99tlpQ/exec';
+var TOKEN_KEY='joption-monitor-token',memToken=null,busy=false,loaded=false,KEEP=20000;
+function getToken(){try{return localStorage.getItem(TOKEN_KEY)||memToken}catch(e){return memToken}}
+function setToken(t){memToken=t;try{t?localStorage.setItem(TOKEN_KEY,t):localStorage.removeItem(TOKEN_KEY)}catch(e){}}
+function api(body){
+  if(window.ODA_SNAPSHOT)return Promise.resolve(window.ODA_SNAPSHOT(body));  /* 本機預覽用的假資料 */
+  return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()});
+}
+function toRows(set){return set.rows.map(function(p){var o={};set.header.forEach(function(k,j){o[k]=p[j]});return o})}
+function showGate(msg){
+  document.getElementById('gate').hidden=false;document.getElementById('app').hidden=true;
+  var e=document.getElementById('err');e.textContent=msg||'';e.hidden=!msg;
+}
+function stale(msg){var e=document.getElementById('stale');e.textContent=msg||'';e.hidden=!msg}
+function load(){
+  var token=getToken();
+  if(!token){showGate();return}
+  if(busy)return;busy=true;
+  var since={tx:ROWS.length?ROWS[ROWS.length-1].ts:'',mes:MROWS.length?MROWS[MROWS.length-1].ts:''};
+  api({action:'odaData',token:token,since:since}).then(function(res){
+    busy=false;
+    if(!res.ok){
+      ROWS=[];MROWS=[];loaded=false;
+      if(res.auth){setToken(null);showGate('請重新登入')}
+      else if(res.denied)showGate('這個 Email 不能看歐大專區');
+      else throw new Error('bad');
+      return;
+    }
+    document.getElementById('gate').hidden=true;document.getElementById('app').hidden=false;stale('');
+    var a=toRows(res.sets.tx),b=toRows(res.sets.mes);
+    ROWS=ROWS.concat(a).slice(-KEEP);MROWS=MROWS.concat(b).slice(-KEEP);
+    if(!loaded||a.length||b.length){loaded=true;draw()}
+  }).catch(function(){
+    busy=false;
+    document.getElementById('gate').hidden=true;document.getElementById('app').hidden=false;
+    stale('連不上伺服器，畫面是上一次拿到的資料，稍後會自動再試。');
+  });
+}
+document.getElementById('gate').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var b=this.querySelector('button');b.disabled=true;
+  api({action:'login',email:document.getElementById('email').value.trim()}).then(function(res){
+    b.disabled=false;
+    if(res.ok){setToken(res.token);document.getElementById('sub').textContent='讀取中…';load()}
+    else showGate(res.pending?'這個 Email 還沒開通':(res.msg||'登入失敗'));
+  }).catch(function(){b.disabled=false;showGate('連不上伺服器，稍後再試')});
+});
+document.getElementById('out').addEventListener('click',function(){setToken(null);ROWS=[];MROWS=[];loaded=false;showGate()});
+function setLabels(){
+  document.body.classList.toggle('ms',isMs());
+  document.getElementById('unitMoney').textContent=isMs()?'金額（×5 美元）':'金額（×50 元）';
+  document.getElementById('h1t').textContent=isMs()?'每個契約的走勢（對齊到期前剩餘小時，每條線是一個到期日）':'與前幾期比較（對齊到期前剩餘時間）';
+  document.getElementById('n1').textContent=isMs()?'橫軸是距離到期（美東到期日 16:00）還剩幾小時，往右越接近到期。每條線是一個每日到期的契約，只畫它進入「最後三天」之後的資料。':'橫軸是距離到期（週三／週五 13:30）還剩幾小時，往右越接近到期。每條線是一期合約，最粗的是本期。';
+  document.getElementById('h2t').textContent=isMs()?'三條線（依時間）：最近到期 d0、次近 d1、第三 d2':'本期走勢（依時間）';
+}
+function draw(){
+  setLabels();
+  var R=cur(),empty=R.length===0;
+  var em=document.getElementById('empty');
+  em.textContent=(isMs()?'微 SP 還沒收到資料。':'還沒收到資料。')+'聯發哥那台要先裝好上傳程式；上傳密鑰在你雲端硬碟的「Joption 歐大專區資料」試算表「設定」分頁。';
+  em.style.display=empty?'block':'none';
+  if(empty){
+    document.getElementById('sub').textContent='尚無資料';
+    document.getElementById('cards').innerHTML='';document.getElementById('rows').innerHTML='';document.getElementById('thead').innerHTML='';
+    document.getElementById('decay').innerHTML='';
+    [c1,c2,c3].forEach(function(c){if(c)c.destroy()});c1=c2=c3=null;
+    return;
+  }
+  var last=R[R.length-1];
+  document.getElementById('sub').textContent='共 '+R.length+' 筆，最新 '+last.ts+'（每 2 分鐘一筆，頁面每 2 分鐘自動更新）';
+  if(isMs()){cardsMs(last);tableMs();chart1Ms();chart2Ms();decay()}
+  else{cards(last);table();chart1();chart2()}
+}
+function cards(last){
+  var h='';
+  [['w_','週三選'],['f_','週五選'],['m_','月選']].forEach(function(s){
+    var cur=num(last[s[0]+met]),code=last[s[0]+'code']||'-',hrs=num(last[s[0]+'hrs']);
+    var all=ROWS.filter(function(r){return r[s[0]+'code']===last[s[0]+'code']}).map(function(r){return num(r[s[0]+met])}).filter(function(x){return x!=null});
+    var hi=all.length?Math.max.apply(null,all):null,lo=all.length?Math.min.apply(null,all):null;
+    h+='<div class="card"><div class="l">'+s[1]+' 最新（'+code+'）</div><div class="v">'+fmt(val(cur))+'</div><div class="s">距到期 '+(hrs==null?'-':hrs.toFixed(1))+' 小時</div></div>';
+    h+='<div class="card"><div class="l">'+s[1]+' 本期高 / 低</div><div class="v" style="font-size:20px">'+fmt(val(hi))+' / '+fmt(val(lo))+'</div><div class="s">期貨 '+fmt(num(last.fut))+'</div></div>';
+  });
+  document.getElementById('cards').innerHTML=h;
+}
+function cardsMs(last){
+  var h='';
+  MSL.forEach(function(d){
+    var cur=num(last[d+'_'+met]),code=last[d+'_code']||'',hrs=num(last[d+'_hrs']);
+    h+='<div class="card"><div class="l">'+MSN[d]+(code?'（'+code+'）':'')+'</div><div class="v" style="color:'+MSC[d]+'">'+(code?fmt1(val(cur)):'-')+'</div><div class="s">'+(code&&hrs!=null?'距到期 '+hrs.toFixed(1)+' 小時':'這一輪沒有資料')+'</div></div>';
+  });
+  h+='<div class="card"><div class="l">標的（MES 期貨）</div><div class="v">'+(num(last.mes)==null?'-':fmt1(num(last.mes)))+'</div><div class="s">'+(last.d0_u?'模擬標的 '+fmt1(num(last.d0_u)):'')+'</div></div>';
+  document.getElementById('cards').innerHTML=h;
+}
+function table(){
+  document.getElementById('thead').innerHTML='<tr><th>時間</th><th>盤別</th><th>期貨</th><th>週三選</th><th>週五選</th><th>月選</th><th>價平履約價(三/五/月)</th></tr>';
+  var h='',L=ROWS.slice(-30).reverse();
+  L.forEach(function(r){
+    h+='<tr><td>'+r.ts.slice(5,16)+'</td><td>'+r.session+'</td><td>'+fmt(num(r.fut))+'</td><td>'+fmt(val(num(r['w_'+met])))+'</td><td>'+fmt(val(num(r['f_'+met])))+'</td><td>'+fmt(val(num(r['m_'+met])))+'</td><td>'+(r.w_k||'-')+' / '+(r.f_k||'-')+' / '+(r.m_k||'-')+'</td></tr>';
+  });
+  document.getElementById('rows').innerHTML=h;
+}
+function tableMs(){
+  document.getElementById('thead').innerHTML='<tr><th>時間</th><th>MES</th><th>d0</th><th>d1</th><th>d2</th><th>價平履約價(d0/d1/d2)</th></tr>';
+  var h='',L=MROWS.slice(-30).reverse();
+  L.forEach(function(r){
+    function c(d){return r[d+'_code']?fmt1(val(num(r[d+'_'+met])))+' <span style="color:var(--mute)">'+r[d+'_code']+'</span>':'-'}
+    h+='<tr><td>'+r.ts.slice(5,16)+'</td><td>'+(num(r.mes)==null?'-':fmt1(num(r.mes)))+'</td><td>'+c('d0')+'</td><td>'+c('d1')+'</td><td>'+c('d2')+'</td><td>'+(r.d0_k||'-')+' / '+(r.d1_k||'-')+' / '+(r.d2_k||'-')+'</td></tr>';
+  });
+  document.getElementById('rows').innerHTML=h;
+}
+function chart1(){
+  var p=pre(),g={},order=[];
+  ROWS.forEach(function(r){var c=r[p+'code'];if(!c)return;if(!g[c]){g[c]={exp:r[p+'exp'],pts:[]};order.push(c)}
+    var y=num(r[p+met]),x=num(r[p+'hrs']);if(y!=null&&x!=null)g[c].pts.push({x:x,y:val(y)})});
+  order.sort(function(a,b){return g[b].exp<g[a].exp?-1:1});
+  var names=['本期','上期','上上期','上上上期'],ds=[];
+  order.slice(0,4).forEach(function(c,i){ds.push({label:names[i]+'（'+c+'）',data:g[c].pts,borderColor:PAL[kind][i],backgroundColor:PAL[kind][i],borderWidth:i===0?2.4:1.5,pointRadius:0,tension:.1,showLine:true})});
+  scatter(ds);
+}
+function chart1Ms(){
+  var g={},order=[];
+  MROWS.forEach(function(r){MSL.forEach(function(d){
+    var c=r[d+'_code'];if(!c)return;var key=c+'|'+r[d+'_exp'];
+    if(!g[key]){g[key]={code:c,exp:r[d+'_exp'],pts:[]};order.push(key)}
+    var y=num(r[d+'_'+met]),x=num(r[d+'_hrs']);if(y!=null&&x!=null)g[key].pts.push({x:x,y:val(y)})})});
+  order.sort(function(a,b){return g[b].exp<g[a].exp?-1:1});
+  var cols=['#7c3aed','#db2777','#0891b2','#ea580c','#059669','#6b7280'],ds=[];
+  order.slice(0,6).forEach(function(k,i){ds.push({label:g[k].code+'（到期 '+g[k].exp.slice(5,10)+'）',data:g[k].pts,borderColor:cols[i],backgroundColor:cols[i],borderWidth:i===0?2.4:1.5,pointRadius:0,tension:.1,showLine:true})});
+  scatter(ds);
+}
+function scatter(ds){
+  var mute=css('--mute'),line=css('--line');
+  if(c1)c1.destroy();
+  c1=new Chart(document.getElementById('ch1'),{type:'scatter',data:{datasets:ds},options:{responsive:true,maintainAspectRatio:false,animation:false,parsing:false,
+    plugins:{legend:{labels:{color:mute,usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{title:function(i){return '距到期 '+i[0].parsed.x.toFixed(1)+' 小時'},label:function(c){return c.dataset.label+'：'+fmt1(c.parsed.y)}}}},
+    scales:{x:{type:'linear',reverse:true,title:{display:true,text:'距到期（小時）',color:mute},ticks:{color:mute},grid:{color:line}},y:{ticks:{color:mute},grid:{color:line},title:{display:true,text:unit==='twd'?ML()+'（'+(isMs()?'美元':'元')+'）':ML()+'（點）',color:mute}}}}});
+}
+function chart2(){
+  var p=pre(),lastRow=ROWS[ROWS.length-1],code=lastRow[p+'code'];
+  var R=ROWS.filter(function(r){return r[p+'code']===code});
+  var mute=css('--mute'),line=css('--line');
+  if(c2)c2.destroy();
+  c2=new Chart(document.getElementById('ch2'),{type:'line',data:{labels:R.map(function(r){return r.ts.slice(5,16)}),
+    datasets:[{label:KN()+' '+ML()+' '+code,data:R.map(function(r){return val(num(r[p+met]))}),borderColor:PAL[kind][0],borderWidth:1.8,pointRadius:0,tension:.1,spanGaps:true}]},
+    options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{color:mute,usePointStyle:true,boxWidth:8}}},
+    scales:{x:{ticks:{color:mute,maxTicksLimit:6,maxRotation:0},grid:{display:false}},y:{ticks:{color:mute},grid:{color:line}}}}});
+}
+function chart2Ms(){
+  var mute=css('--mute'),line=css('--line');
+  var R=MROWS.slice(-720); /* 最近約 24 小時（每 2 分鐘一筆） */
+  if(c2)c2.destroy();
+  c2=new Chart(document.getElementById('ch2'),{type:'line',data:{labels:R.map(function(r){return r.ts.slice(5,16)}),
+    datasets:MSL.map(function(d){return {label:MSN[d],data:R.map(function(r){return r[d+'_code']?val(num(r[d+'_'+met])):null}),borderColor:MSC[d],backgroundColor:MSC[d],borderWidth:1.8,pointRadius:0,tension:.1,spanGaps:false}})},
+    options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{color:mute,usePointStyle:true,boxWidth:8}}},
+    scales:{x:{ticks:{color:mute,maxTicksLimit:6,maxRotation:0},grid:{display:false}},y:{ticks:{color:mute},grid:{color:line}}}}});
+}
+/* 衰退速度：相鄰兩筆（同一個契約）的減少量 ÷ 開盤小時差，依「距到期開盤小時」分段 */
+var BINS=[[0,3,'0～3 小時'],[3,6,'3～6 小時'],[6,12,'6～12 小時'],[12,24,'12～24 小時'],[24,48,'24～48 小時'],[48,1e9,'48 小時以上']];
+function decayStats(){
+  var by={};
+  MROWS.forEach(function(r){MSL.forEach(function(d){
+    var c=r[d+'_code'];if(!c)return;var key=c+'|'+r[d+'_exp'];
+    var y=num(r[d+'_'+met]),h=num(r[d+'_ohrs']);if(y==null||h==null)return;
+    (by[key]=by[key]||[]).push({y:y,h:h})})});
+  var st=BINS.map(function(){return {dy:0,dh:0,base:0,n:0}});
+  Object.keys(by).forEach(function(k){
+    var a=by[k];
+    for(var i=1;i<a.length;i++){
+      var dh=a[i-1].h-a[i].h,dy=a[i-1].y-a[i].y;
+      if(!(dh>0)||dh>3)continue;
+      for(var b=0;b<BINS.length;b++){if(a[i].h>=BINS[b][0]&&a[i].h<BINS[b][1]){st[b].dy+=dy;st[b].dh+=dh;st[b].base+=a[i-1].y*dh;st[b].n++;break}}
+    }
+  });
+  return st;
+}
+function decay(){
+  var st=decayStats(),h='',labels=[],data=[];
+  st.forEach(function(s,i){
+    var per=s.dh>0?s.dy/s.dh:null,pct=s.base>0?s.dy/s.base*100:null;
+    labels.push(BINS[i][2]);data.push(per==null?null:val(per));
+    h+='<tr><td>'+BINS[i][2]+'</td><td>'+(per==null?'-':fmt1(val(per)))+'</td><td>'+(pct==null?'-':pct.toFixed(1)+'%')+'</td><td>'+s.n+'</td></tr>';
+  });
+  document.getElementById('decay').innerHTML=h;
+  var mute=css('--mute'),line=css('--line');
+  if(c3)c3.destroy();
+  c3=new Chart(document.getElementById('ch3'),{type:'bar',data:{labels:labels,datasets:[{label:ML()+' 每開盤小時衰退量',data:data,backgroundColor:'#7c3aed'}]},
+    options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{labels:{color:mute,usePointStyle:true,boxWidth:8}}},
+    scales:{x:{ticks:{color:mute},grid:{display:false},title:{display:true,text:'距到期（開盤小時）',color:mute}},y:{ticks:{color:mute},grid:{color:line}}}}});
+}
+function bind(id,key,setter){document.getElementById(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;setter(b.dataset[key]);[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});draw()})}
+bind('kind','k',function(v){kind=v});
+bind('met','m',function(v){met=v});
+bind('unit','u',function(v){unit=v});
+load();setInterval(load,120000);
+})();
+</script>
+</body>
+</html>
