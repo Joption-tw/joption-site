@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 230" role="img" aria-label="Telegram 通知設定五個步驟">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="230" fill="#f7f9fc"/>
+  <g font-family="Microsoft JhengHei, PingFang TC, sans-serif" text-anchor="middle">
+    <g>
+      <rect x="20" y="50" width="160" height="130" rx="12" fill="#ffffff" stroke="#2b6cb0" stroke-width="2"/>
+      <circle cx="100" cy="82" r="18" fill="#2b6cb0"/>
+      <text x="100" y="89" font-size="20" fill="#ffffff" font-weight="700">1</text>
+      <text x="100" y="128" font-size="19" fill="#1a202c" font-weight="700">找 @BotFather</text>
+      <text x="100" y="155" font-size="15" fill="#4a5568">傳 /newbot</text>
+    </g>
+    <g>
+      <rect x="210" y="50" width="160" height="130" rx="12" fill="#ffffff" stroke="#2b6cb0" stroke-width="2"/>
+      <circle cx="290" cy="82" r="18" fill="#2b6cb0"/>
+      <text x="290" y="89" font-size="20" fill="#ffffff" font-weight="700">2</text>
+      <text x="290" y="128" font-size="19" fill="#1a202c" font-weight="700">取得 Token</text>
+      <text x="290" y="155" font-size="15" fill="#4a5568">整串複製</text>
+    </g>
+    <g>
+      <rect x="400" y="50" width="160" height="130" rx="12" fill="#ffffff" stroke="#2b6cb0" stroke-width="2"/>
+      <circle cx="480" cy="82" r="18" fill="#2b6cb0"/>
+      <text x="480" y="89" font-size="20" fill="#ffffff" font-weight="700">3</text>
+      <text x="480" y="128" font-size="19" fill="#1a202c" font-weight="700">傳一句話給機器人</text>
+      <text x="480" y="155" font-size="15" fill="#4a5568">讓它認得你</text>
+    </g>
+    <g>
+      <rect x="590" y="50" width="160" height="130" rx="12" fill="#ffffff" stroke="#2b6cb0" stroke-width="2"/>
+      <circle cx="670" cy="82" r="18" fill="#2b6cb0"/>
+      <text x="670" y="89" font-size="20" fill="#ffffff" font-weight="700">4</text>
+      <text x="670" y="128" font-size="19" fill="#1a202c" font-weight="700">JOption 填入</text>
+      <text x="670" y="155" font-size="15" fill="#4a5568">找 chat id、傳送測試</text>
+    </g>
+    <g>
+      <rect x="780" y="50" width="200" height="130" rx="12" fill="#ffffff" stroke="#2b6cb0" stroke-width="2"/>
+      <circle cx="880" cy="82" r="18" fill="#2b6cb0"/>
+      <text x="880" y="89" font-size="20" fill="#ffffff" font-weight="700">5</text>
+      <text x="880" y="128" font-size="19" fill="#1a202c" font-weight="700">勾通知項目</text>
+      <text x="880" y="155" font-size="15" fill="#4a5568">按「確定」</text>
+    </g>
+  </g>
+  <g stroke="#555" stroke-width="2" fill="none" marker-end="url(#arr)">
+    <line x1="182" y1="115" x2="208" y2="115"/>
+    <line x1="372" y1="115" x2="398" y2="115"/>
+    <line x1="562" y1="115" x2="588" y2="115"/>
+    <line x1="752" y1="115" x2="778" y2="115"/>
+  </g>
+  <text x="500" y="212" font-size="14" fill="#718096" text-anchor="middle" font-family="Microsoft JhengHei, PingFang TC, sans-serif">Token 等於機器人的鑰匙，不要貼到群組、不要截圖分享。</text>
+</svg>
