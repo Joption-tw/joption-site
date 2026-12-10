@@ -835,14 +835,14 @@ td.tog, .m-only { display: none; }
       : s.gray ? '<li class="hit">灰燈（' + esc(s.gray) + '）：' + esc(s.why) + '</li>' : '';
     return '<h4 class="slip-h">這次的理由（' + esc(s.code) + '，' + esc(s.settle) + ' 結算・' + (s.market === '0' ? '日盤' : '夜盤') + '）</h4>' +
       '<ul class="slip-count">' + grayLine +
-        '<li class="' + (s.gray === '資料不足' ? 'hit' : '') + '">檢查權利金 10～200 點：<b>' + s.total + '</b> 檔，有雙邊報價 <b>' + s.n + '</b> 檔、單邊報價 <b>' + s.one + '</b> 檔（單邊的不算）</li>' +
+        '<li class="' + (s.gray === '資料不足' ? 'hit' : '') + '">檢查權利金 ' + (s.lo === undefined ? '50～300' : s.lo + '～' + s.hi) + ' 點：<b>' + s.total + '</b> 檔，有雙邊報價 <b>' + s.n + '</b> 檔、單邊報價 <b>' + s.one + '</b> 檔（單邊的不算）</li>' +
         '<li class="' + (s.pct >= R.yelPct ? 'hit' : '') + '">寬：<b>' + s.wide + '</b> 檔，佔雙邊報價 <b>' + s.pct + '%</b>（' + R.yelPct + '% 起黃燈、超過 ' + R.redPct + '% 紅燈）</li>' +
         '<li class="' + (s.vw ? 'hit' : '') + '">很寬：<b>' + s.vw + '</b> 檔（1～' + (R.redVw - 1) + ' 檔黃燈、' + R.redVw + ' 檔以上紅燈）</li>' +
         (s.mmN ? '<li class="' + (s.off ? 'hit' : '') + '">造市商：價平到價外 30 檔（' + s.mmN + ' 檔），五檔口數沒有都超過 ' + D + ' 口：<b>' + s.thin + '</b> 檔（超過 ' + N + ' 檔→注意：造市商可能下班？）</li>' : '') +
       '</ul>';
   }
   // 伺服器沒給門檻時（舊資料）用的起始值，跟後台 MON_SLIP_RULE 一樣
-  const SLIP_RULE0 = { wideTick: 5, widePct: 8, vwTick: 10, vwPct: 15, yelPct: 10, redPct: 30, redVw: 3, minN: 20 };
+  const SLIP_RULE0 = { wideTick: 5, widePct: 8, vwTick: 10, vwPct: 15, yelPct: 10, redPct: 30, redVw: 3, minN: 8 };
   function renderSlipDlg() {
     const s = state.quote && state.quote.slip;
     const R = (s && s.rule) || SLIP_RULE0, warm = (s && s.warm) || 5;
@@ -850,7 +850,7 @@ td.tog, .m-only { display: none; }
       '<small>' + esc(s.why || '') + '・' + (s.market === '0' ? '日盤' : '夜盤') + ' ' + slipHm(s.ms) + ' 更新</small></div></div>' + slipOff(s) + '</div>' : '';
     $('slip-body').innerHTML = '<div class="slip-rules">' + now + slipReason(s) +
       '<h4 class="slip-h">規則</h4><dl>' +
-        '<dt>看哪幾檔</dt><dd>最近一期還沒結算的合約，權利金 10～200 點的 Call、Put 全部，看最佳買價和賣價。</dd>' +
+        '<dt>看哪幾檔</dt><dd>最近一期還沒結算的合約，權利金 50～300 點的 Call、Put 全部，看最佳買價和賣價；價平單邊小於 300 點時，改看 10 點到價平。</dd>' +
         '<dt>每一檔怎麼算</dt><dd>先算買價和賣價中間空幾個 tick（例如買 90、賣 96 是 5 tick；10～50 點一個 tick 是 0.5 點，50 點以上一個 tick 是 1 點），再算價差佔買賣中間價幾 %。' +
           '<ul><li><b>寬</b>價差超過 ' + R.wideTick + ' tick，而且超過中間價的 ' + R.widePct + '%</li>' +
           '<li><b>很寬</b>價差超過 ' + R.vwTick + ' tick，而且超過中間價的 ' + R.vwPct + '%</li></ul>' +
