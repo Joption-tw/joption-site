@@ -1,3 +1,8 @@
+﻿## 2026-12-19 14:30（林口新電腦 DESKTOP-RGBLBKA-DCC2）：群益安裝說明 API 版本改 2.13.59.8
+- 群益安裝說明頁（content/選單/群益安裝說明.md）兩處 API 版本 2.13.58 → 2.13.59.8，已推上線（fbb73d0），線上核對兩處皆 2.13.59.8。
+- 配合雲端「群益JOPTION下單機下載\安裝包」：2.API\API 的 SKCOM.dll／Interop.SKCOMLib.dll 換成 2.13.59.8、雙賣 zip 換成 Beta 2026-11-05.5（含 joption.pdb、api_version.txt）、群益安裝包.exe 反編譯修改放行 joption.pdb（原 exe 備份在雲端 Claude專案\_備份_群益安裝包API_2.13.58_2026-12-19）。
+- 實測：另一台電腦用官網新版安裝包安裝完成無錯誤、pdb 有裝進去。未驗證：更新程式畫面、安裝包系統管理員模式完整流程。
+- 原始碼：GitHub Joption-tw/joption-site；雲端 Claude專案。
 # joption-site 進度
 
 ## 最後更新
