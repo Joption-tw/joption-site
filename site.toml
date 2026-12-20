@@ -80,3 +80,8 @@ url = "https://lihi.cc/2G8wG"
 [[footer_links]]
 title = "示範帳號 Telegram 通知群"
 url = "https://t.me/jnotify1688"
+
+[[home_cards]]
+title = "公開版下載介紹"
+url = "/選單/雙賣下單機公開版/"
+icon = "clock"
