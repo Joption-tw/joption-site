@@ -1,6 +1,7 @@
 ---
 title: Delta權重設置
 order: 207
+hidden: true
 summary: 不下單。設定算 Delta 合計時每一檔的權重（價平上下各 6 檔，CALL、PUT 分開），會影響主畫面的 Delta 合計和看 Delta 的平衡策略。
 ---
 

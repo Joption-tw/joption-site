@@ -21,6 +21,11 @@ hero_slogan = "不猜方向，賺時間價值"
 # 首頁卡片，照這裡的順序顯示，顏色會自動輪替。
 # icon 可用：coin seesaw book monitor sliders payoff person download chat clock
 [[home_cards]]
+title = "公開版下載介紹"
+url = "/選單/雙賣下單機公開版/"
+icon = "clock"
+
+[[home_cards]]
 title = "雙賣平衡下單機是什麼？"
 url = "/選單/joption是什麼/"
 icon = "coin"
@@ -80,8 +85,3 @@ url = "https://lihi.cc/2G8wG"
 [[footer_links]]
 title = "示範帳號 Telegram 通知群"
 url = "https://t.me/jnotify1688"
-
-[[home_cards]]
-title = "公開版下載介紹"
-url = "/選單/雙賣下單機公開版/"
-icon = "clock"
