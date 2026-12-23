@@ -1,4 +1,10 @@
-﻿# 2026-12-21 晚：公開版下載按鈕開放（林口新電腦 DESKTOP-RGBLBKA-DCC2）
+﻿## 2026-12-24 00:40（華碩 SUNTRE）：自我介紹頁加 2026 群益人機對決頒獎典禮
+- 接在「2026 群益人機對決：團體賽冠軍、個人賽第三名」後面、「特殊事蹟」前面；照片 `/images/歐大的自我介紹/32～34.jpg`。
+- 網站照片的說明平常看不到，這三張另外用 `<small>` 把圖說顯示在照片下面。
+- 已上線（35f56cf），正式網頁的手機版檢查過。下一步：無。
+- 原始碼：GitHub Joption-tw/joption-site；雲端 Claude專案「官網joption-site_改動_華碩_2026-12-24_人機頒獎典禮(已上線)」。
+
+# 2026-12-21 晚：公開版下載按鈕開放（林口新電腦 DESKTOP-RGBLBKA-DCC2）
 
 - 公開版頁下載按鈕連到 https://github.com/Joption-tw/JOption-Public/releases/latest/download/JOption_Public_Setup.exe（固定檔名，換版不用改網址；頁面上寫的版本號要手動改）。
 - 已上線（6e3a72f）；線上首頁、懶人包、公開版頁、下載及安裝說明都確認是新版、站內連結沒斷。
