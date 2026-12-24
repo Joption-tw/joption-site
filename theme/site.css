@@ -448,6 +448,17 @@ a.btn.dl-big:hover, a.btn.dl-big:focus-visible { animation: none; background: #f
   @keyframes dl-soft { 0%, 100% { background: var(--coin); } 50% { background: #fff3b8; } }
 }
 @media (max-width: 640px) { a.btn.dl-big { padding: 18px 12px; font-size: 26px; } .dl-top { padding: 20px 14px 14px; } }
+/* 公開版下載頁：左邊下載鈕＋影片、右邊安裝步驟；窄螢幕改成上下排 */
+.dl-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; align-items: start; }
+.dl-side a.btn.dl-big { font-size: 28px; padding: 18px 12px; }
+.dl-side video { display: block; width: 100%; height: auto; margin-top: 20px; border: var(--edge); border-radius: 14px; background: var(--coin); }
+.dl-steps { padding: 18px 20px; border: var(--edge); border-radius: 14px; background: #fff; text-align: left; }
+.prose .dl-steps h2 { margin: 0 0 8px; padding: 0; border: 0; background: none; font-size: 24px; }
+.dl-steps ol { margin: 0; padding-left: 1.5em; font-size: 16px; line-height: 1.65; }
+.dl-steps li { margin: 0 0 8px; }
+.dl-steps li::marker { font-weight: 900; color: var(--indigo); }
+.dl-steps p { margin: 10px 0 0; font-size: 15px; font-weight: 400; }
+@media (max-width: 1100px) { .dl-side { grid-template-columns: minmax(0, 1fr); } }
 /* 歐大專區首頁：五家排在一起 */
 .dl-many { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
 .dl-many a.btn.dl-big { width: 100%; font-size: 23px; padding: 16px 10px; }
