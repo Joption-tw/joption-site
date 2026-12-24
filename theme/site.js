@@ -219,6 +219,20 @@
       return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode('joption-owner-v1'), iterations: 150000, hash: 'SHA-256' }, base, 256);
     }).then(function (bits) { return btoa(String.fromCharCode.apply(null, new Uint8Array(bits))); });
   }
+  // 歐大專區的下載鈕：從客人下載頁讀出放安裝檔的地方，直接連到最新版；讀不到就先連到客人下載頁
+  function dlButton(btn, url) {
+    if (!url) { btn.textContent = btn.textContent.replace('⬇ 立即下載', '') + '：準備中'; return Promise.resolve('下載點準備中'); }
+    btn.href = url;
+    return fetch(new URL(url).pathname).then(function (r) { return r.text(); }).then(function (html) {
+      var a = new DOMParser().parseFromString(html, 'text/html').getElementById('dl-btn');
+      return fetch('https://api.github.com/repos/' + a.dataset.repo + '/releases/latest').then(function (r) { return r.json(); });
+    }).then(function (d) {
+      var f = d.assets.filter(function (x) { return /_Setup_.*\.exe$/i.test(x.name); })[0];
+      btn.href = f.browser_download_url;
+      btn.title = f.name;
+      return '最新版 ' + d.tag_name;
+    }).catch(function () { return '按下去會打開下載頁'; });
+  }
   function ownerSecrets() {
     var boxes = document.querySelectorAll('[data-owner-secret]');
     if (!boxes.length) return;
@@ -226,11 +240,15 @@
     try { k = localStorage.getItem(KEY + '-k'); } catch (e) {}
     boxes.forEach(function (box) {
       var slots = box.querySelectorAll('[data-dl]');
-      if (!k) { slots.forEach(function (s) { s.textContent = '按下面「歐大登出」再登入一次，客人下載網址就會出現'; }); return; }
+      var btns = box.querySelectorAll('[data-dl-btn]'), note = box.querySelector('[data-dl-note]');
+      function say(text) { if (note) note.textContent = text; }
+      if (!k) { say('按最下面「歐大登出」再登入一次，下載鈕就能按'); slots.forEach(function (s) { s.textContent = '按下面「歐大登出」再登入一次，客人下載網址就會出現'; }); return; }
       crypto.subtle.importKey('raw', b64(k), 'AES-GCM', false, ['decrypt']).then(function (key) {
         return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(box.dataset.iv) }, key, b64(box.dataset.ct));
       }).then(function (buf) {
         var map = JSON.parse(new TextDecoder().decode(buf));
+        if (btns.length) Promise.all(Array.prototype.map.call(btns, function (b) { return dlButton(b, map[b.dataset.dlBtn]); }))
+          .then(function (v) { say(btns.length > 1 ? '按下去直接下載各家最新版' : v[0]); });
         slots.forEach(function (s) {
           var url = map[s.dataset.dl];
           if (!url) { s.textContent = '客人下載網址：準備中'; return; }
@@ -241,7 +259,7 @@
             navigator.clipboard.writeText(url).then(function () { b.textContent = '已複製'; setTimeout(function () { b.textContent = '複製'; }, 1500); });
           });
         });
-      }).catch(function () { slots.forEach(function (s) { s.textContent = '解不開：請按「歐大登出」再登入一次'; }); });
+      }).catch(function () { say('解不開：請按最下面「歐大登出」再登入一次'); slots.forEach(function (s) { s.textContent = '解不開：請按「歐大登出」再登入一次'; }); });
     });
   }
   var ok = saved();

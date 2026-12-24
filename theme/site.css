@@ -448,3 +448,8 @@ a.btn.dl-big:hover, a.btn.dl-big:focus-visible { animation: none; background: #f
   @keyframes dl-soft { 0%, 100% { background: var(--coin); } 50% { background: #fff3b8; } }
 }
 @media (max-width: 640px) { a.btn.dl-big { padding: 18px 12px; font-size: 26px; } .dl-top { padding: 20px 14px 14px; } }
+/* 歐大專區首頁：五家排在一起 */
+.dl-many { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+.dl-many a.btn.dl-big { width: 100%; font-size: 23px; padding: 16px 10px; }
+.dl-many p { grid-column: 1 / -1; margin: 0; }
+a.btn.dl-big:not([href]) { animation: none; background: #e9e4d8; color: var(--muted); }

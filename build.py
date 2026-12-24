@@ -551,7 +551,7 @@ def build(base=None, preview=False):
             body_class, full_title = "home", site["name"]
         else:
             # 下載頁：下載鈕放在標題正下方，連分享列都排在它後面
-            top = re.match(r'\s*(<div class="dl-top">.*?</div>)', content, re.S)
+            top = re.match(r'\s*(<div class="dl-top[ "].*?</div>)', content, re.S)
             dl_top = top.group(1) if top else ""
             if top:
                 content = content[top.end():]
