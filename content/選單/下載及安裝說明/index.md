@@ -4,6 +4,11 @@ order: 260
 children: false
 ---
 
+<div class="dl-top">
+<a class="btn dl-big" href="https://github.com/Joption-tw/JOption-Public/releases/latest/download/JOption_Public_Setup.exe">⬇ 立即下載公開版</a>
+<p>免費試用，不用等審核．Windows 10 / 11 64 位元．<a href="/選單/雙賣下單機公開版/">先看介紹</a></p>
+</div>
+
 下單機有兩種拿法，看你現在是哪一種：
 
 ## ① 想先試用：公開版

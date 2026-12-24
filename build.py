@@ -550,7 +550,12 @@ def build(base=None, preview=False):
                     f'width="1120" height="1120" alt="" fetchpriority="high">{ART_FX}</div></div>{PAYOFF}</section>')
             body_class, full_title = "home", site["name"]
         else:
-            main = (f'{crumbs(p, nodes)}<article class="prose"><h1>{esc(p["title"])}</h1>{"" if p["owner"] else SHARE}{content}</article>'
+            # 下載頁：下載鈕放在標題正下方，連分享列都排在它後面
+            top = re.match(r'\s*(<div class="dl-top">.*?</div>)', content, re.S)
+            dl_top = top.group(1) if top else ""
+            if top:
+                content = content[top.end():]
+            main = (f'{crumbs(p, nodes)}<article class="prose"><h1>{esc(p["title"])}</h1>{dl_top}{"" if p["owner"] else SHARE}{content}</article>'
                     f'{extra}{pager}')
             hero, body_class = "", "doc owner-only" if p["owner"] else "doc"
             full_title = f'{p["title"]} | {site["name"]}'
