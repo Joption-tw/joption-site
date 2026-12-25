@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="zh-Hant" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>美國選擇權架構圖</title>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071a2e);--ink:light-dark(#0a2540,#eaf3fb);--mut:light-dark(#4a6076,#a9c0d4);--line:light-dark(#c9d6e2,#2b4a68);--soft:light-dark(#e3f2fd,#0f2f4f);--pink:light-dark(#c4205a,#ff7fa4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.7 "Hanken Grotesk","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3,p,ul,ol{margin:0}h1{font-size:clamp(32px,5vw,50px);line-height:1.15;font-weight:700}
+h2{font-size:clamp(25px,3.2vw,36px);line-height:1.25;margin-bottom:12px}h3{font-size:19px;line-height:1.4}
+p{max-width:44em}p+p{margin-top:12px}.mut{color:var(--mut)}
+.sea{background:#0a2540;color:#fff}.sea .lead{color:#cfe6f8;margin-top:12px}
+nav{display:flex;gap:22px;overflow-x:auto;margin-top:16px}nav a{flex:none;color:#8fd3ff;padding:10px 0;min-height:44px}
+.top{background:#fff;color:#0a2540;text-align:center;font-weight:700;padding:12px;margin-top:22px;border-radius:6px}
+.map{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 26px}
+.col{display:flex;flex-direction:column}
+.arr{text-align:center;color:#cfe6f8;font-size:14px;line-height:1.3;padding:7px 0}.arr:before{content:"";display:block;width:2px;height:13px;background:#8fd3ff;margin:0 auto 4px}
+.box{border-radius:6px;padding:13px 16px}.sec{background:#8fd3ff;color:#0a2540}.cf{background:#ffd9e4;color:#0a2540}
+.box b{display:block;font-size:18px;line-height:1.35}.box span{font-size:14px;line-height:1.5}
+.grow{flex:1}.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.g .box{padding:10px 12px}.g .box b{font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.chips i{font-style:normal;font-size:14px;font-weight:600;padding:2px 9px;border-radius:4px;background:#0a2540;color:#fff}
+.chips i.j{background:#c4205a}.chips i.t{background:#fff;color:#a3164a;box-shadow:inset 0 0 0 2px #c4205a}
+.key{margin-top:18px;font-size:14px;color:#cfe6f8;max-width:none}.key .chips{display:inline-flex;margin:0 4px 0 0;vertical-align:middle}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 44px;margin-top:22px}
+.soft{background:var(--soft)}
+table{width:100%;border-collapse:collapse;margin-top:18px}th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}th{font-weight:700}td:first-child{font-weight:700}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 14px;align-items:center;margin-top:12px}.bar div{display:flex;align-items:center;gap:10px}.bar u{display:block;height:26px;background:var(--ink);border-radius:2px;text-decoration:none;flex:none}.bar u.c{background:var(--pink)}.bar b{white-space:nowrap}
+.time{list-style:none;padding:0;margin-top:18px}.time li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid var(--line)}.time strong{font-size:21px;line-height:1.35}
+.trap li{margin-top:10px}.trap,.steps{padding-left:1.3em;max-width:46em}a{color:inherit}.src a{color:var(--ink)}
+.all small{display:block;font-size:13px;line-height:1.45;color:var(--mut);font-weight:400}.all b{display:block;line-height:1.4}.all td{font-weight:400}.all td:nth-child(3) b{color:var(--pink);font-size:18px}@media(min-width:721px){.all{font-size:15px}.all td{padding-right:10px}.all td:nth-child(7){white-space:nowrap}}
+@media(max-width:720px){.map,.two{grid-template-columns:minmax(0,1fr)}.map{gap:30px}.bar{grid-template-columns:minmax(0,1fr)}.time li{grid-template-columns:minmax(0,1fr);gap:2px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);border:0;padding:3px 0}.stack td:before{content:attr(data-l);font-weight:500;color:var(--mut)}}
+</style></head><body>
+<header class="band sea"><div class="in">
+<p class="lead">CME 屬於期貨圈，賣的是「期貨的選擇權」。Cboe 等二十家交易所屬於證券圈，賣的是「股票、ETF、指數的選擇權」。主管機關、清算所、保證金和到期拿到的東西都不同。</p>
+<nav class="scroll"><a href="#why">為什麼分兩邊</a><a href="#diff">差別對照</a><a href="#pair">同主題對照</a><a href="#sp">五種標普</a><a href="#margin">全部商品總表</a><a href="#size">成交量</a><a href="#hist">歷史</a><a href="#trap">容易踩到的地方</a></nav>
+<div class="top">美國上市選擇權</div>
+<div class="map">
+<div class="col"><div class="arr">標的是證券</div>
+<div class="box sec"><b>SEC 證券交易委員會</b><span>證券圈的主管機關</span></div><div class="arr">監管</div>
+<div class="box sec"><b>OCC 選擇權清算公司</b><span>二十家交易所共用這一家清算，在甲交易所買、乙交易所賣也能沖銷</span></div><div class="arr">清算 20 家交易所</div>
+<div class="g"><div class="box sec"><b>Cboe 集團，4 家</b><span>Cboe、C2、BZX、EDGX</span></div><div class="box sec"><b>Nasdaq 集團，6 家</b><span>PHLX、ISE、GEMX、MRX、NOM、Texas</span></div><div class="box sec"><b>MIAX 集團，4 家</b><span>MIAX、Pearl、Emerald、Sapphire</span></div><div class="box sec"><b>NYSE 2 家、MEMX 2 家</b><span>Arca、American；MEMX、MX2</span></div></div>
+<div class="arr" style="padding-top:9px">另有 BOX、IEX 各 1 家，掛牌交易</div>
+<div class="g grow"><div class="box sec"><b>指數選擇權</b><span>獨家為主，現金結算</span><div class="chips"><i class="j">SPX</i><i class="j">XSP</i><i class="t">VIX</i><i>RUT</i><i>NDX</i><i>XND</i></div></div>
+<div class="box sec"><b>ETF、個股選擇權</b><span>多家同時掛牌，交割股票</span><div class="chips"><i class="t">SPY</i><i class="t">QQQ</i><i class="t">NVDA</i><i class="t">TSLA</i><i>IWM</i><i>GLD</i><i>TLT</i></div></div></div></div>
+<div class="col"><div class="arr">標的是期貨</div>
+<div class="box cf"><b>CFTC 商品期貨交易委員會</b><span>期貨圈的主管機關</span></div><div class="arr">監管</div>
+<div class="box cf"><b>各集團自己的清算所</b><span>CME 用 CME Clearing，ICE 用 ICE Clear；兩邊不能互相沖銷</span></div><div class="arr">清算自家交易所</div>
+<div class="box cf"><b>CME 集團，4 家交易所</b><span>股價指數、利率、農產品、能源、金屬都在這裡</span></div>
+<div class="arr">掛牌交易</div>
+<div class="g grow"><div class="box cf"><b>CME</b><span>指數、短利、外匯、比特幣</span><div class="chips"><i class="j">微SP</i><i class="j">mini SP</i><i>NQ</i><i>SOFR</i></div></div><div class="box cf"><b>CBOT</b><span>美債、穀物</span><div class="chips"><i>美債</i><i>黃豆</i><i>玉米</i><i>小麥</i></div></div><div class="box cf"><b>NYMEX</b><span>能源</span><div class="chips"><i>原油</i><i>天然氣</i></div></div><div class="box cf"><b>COMEX</b><span>金屬</span><div class="chips"><i>黃金</i><i>白銀</i><i>銅</i></div></div></div>
+<div class="box cf" style="margin-top:8px"><b>ICE Futures U.S.</b><span>不是 CME：糖、咖啡、棉花、可可</span></div></div>
+</div>
+<div class="key"><span class="chips"><i class="j">粉紅底</i></span>JOption 可以交易　<span class="chips"><i class="t">粉紅框</i></span>JOption 有，只能模擬下單　<span class="chips"><i style="box-shadow:0 0 0 1px #8fd3ff">深色</i></span>JOption 沒有</div>
+</div></header>
+
+<section class="band" id="why"><div class="in"><h2>為什麼同一個標普 500，要分成兩邊？</h2>
+<p>故事的起點在芝加哥。1973 年，做穀物期貨的芝加哥期貨交易所（CBOT）成立了 Cboe，讓股票選擇權第一次有標準合約、集中交易。股票是證券，所以歸 SEC 管。</p>
+<p>到了 1982 年，另一家期貨交易所 CME 推出標普 500 期貨。問題來了：股價指數算證券，還是算期貨？SEC 和 CFTC 都覺得該自己管。</p>
+<p>最後兩邊談成一條界線，寫進法律，一直用到今天：<strong>直接以股票或指數為標的的選擇權歸 SEC；期貨，以及以期貨為標的的選擇權，歸 CFTC。</strong></p>
+<p>所以 1983 年出現了有趣的局面。CME 推出「標普期貨的選擇權」，Cboe 推出「指數本身的選擇權」。兩者漲跌幾乎一樣，卻是兩套法規、兩套清算、兩套保證金。微SP 和 XSP 的差別，根源就在這裡。</p>
+<p>還有一個轉折：當年生出 Cboe 的 CBOT，2007 年併進了 CME 集團。現在 Cboe 和 CME 是互相競爭的兩家公司。</p></div></section>
+
+<section class="band soft" id="diff"><div class="in"><h2>差在哪裡：八個重點</h2><table class="stack" id="t1"><thead><tr><th>項目</th><th>CME（期貨圈）</th><th>Cboe 等（證券圈）</th></tr></thead><tbody></tbody></table></div></section>
+
+<section class="band"><div class="in"><h2>證券圈裡還有一條線：獨家和多家</h2><div class="two">
+<div><h3>獨家：SPX、XSP、VIX</h3><p>指數有版權，Cboe 拿到授權，所以只有 Cboe 自家在賣。NDX 則屬於 Nasdaq 集團。好處是價格集中在一個地方，看到的報價就是市場報價。</p></div>
+<div><h3>多家：SPY、QQQ、NVDA、TSLA</h3><p>同一張合約在很多家同時交易，法規要求送單時照顧全市場最佳價。只看其中一家，買賣價可能比全市場寬。</p></div></div></div></section>
+
+<section class="band soft" id="pair"><div class="in"><h2>同一個主題，兩邊各有什麼</h2><table class="stack" id="t2"><thead><tr><th>主題</th><th>CME 集團</th><th>證券圈</th></tr></thead><tbody></tbody></table>
+<p class="mut" style="margin-top:16px">農產品、短期利率偏向期貨圈；個股只有證券圈有選擇權；波動率以 Cboe 的 VIX 為主。</p></div></section>
+
+<section class="band" id="sp"><div class="in"><h2>五種標普選擇權，一口差到 20 倍</h2><p>假設標普在 7,380 點，一口代表的市值如下。粉紅是 CME 的商品。</p><div id="b1"></div>
+<div class="two"><div><h3>微SP 今年剛換新版</h3><p>CME 在 2026 年 6 月 29 日推出現金結算的新合約，代碼 MS1A～MS5E，歐式、週一到週五都有到期。舊合約到期會變成微型期貨，7 月起不再掛新到期日，標準月選在 12 月 18 日下架。JOption 用的就是新合約 MS1A～MS5E。</p></div>
+<div><h3>歐式和美式</h3><p>歐式只有到期日才能行使，賣方不會中途被履約。美式隨時可以行使，賣方可能突然被要求交股票，常見在除息日前。SPY、QQQ 和個股都是美式，所以 JOption 先只開放模擬。</p></div></div></div></section>
+
+<section class="band soft" id="margin"><div class="in"><h2>全部商品一張表：保證金、結算、交易時間</h2>
+<p>金額都是美元，用 2026 年 12 月 24 日收盤價算。保證金是裸賣一口、履約價在價平附近的估計，權利金要另外加；「最低」是價外較遠時的下限。買方只付權利金，沒有保證金。</p>
+<table class="stack all" id="t5"><thead><tr><th>商品</th><th>一口價值</th><th>保證金約</th><th>到期拿到</th><th>到期週期</th><th>提前履約</th><th>台灣時間</th></tr></thead><tbody></tbody></table>
+<p class="mut" style="margin-top:14px">台灣時間是冬令，夏令（三月到十一月）提早一小時，收盤是隔天早上。XSP、SPX、VIX 在 22:25～22:30 休息五分鐘；到期當天的合約多半 05:00 停止交易。</p>
+<div class="two"><div><h3>怎麼算的</h3><p>CME 按整個帳戶的風險試算，沒有固定公式，表上拿期貨原始保證金當估計，價外越遠通常越低。SPX、XSP、SPY 是合約價值的 15%，QQQ、NVDA、TSLA、VIX 是 20%，都要扣掉價外金額，最低 10%。</p></div>
+<div><h3>金額會變</h3><p>保證金會隨行情和公告調整，期貨商也可以加收，下單前以當天公告為準。VIX 的保證金看起來很低，但它可能一天跳好幾成，裸賣買權的虧損沒有上限。</p></div></div></div></section>
+
+<section class="band sea" id="size"><div class="in"><h2>誰的量最大</h2><p class="lead">2026 年 11 月，平均每天成交口數（萬口）。</p><div id="b2" style="--ink:#8fd3ff;--pink:#ff7fa4"></div>
+<p class="lead">SPX 一口是 mini SP 的兩倍大，換成市值，SPX 每天的量大約是 mini SP 的 7.8 倍。SPX 的量有六成多是當天到期的合約（2026 年 7 月是 66.2%）。</p>
+<p style="font-size:14px;color:#cfe6f8">個股、ETF、指數是 OCC 全月總口數除以 20 個交易日。個股、ETF、指數三項是大類，SPX、VIX、XSP 包含在指數裡。VIX 的 130 萬口，新聞稿沒寫明是日均，由總數推算應為日均。</p></div></section>
+
+<section class="band soft" id="hist"><div class="in"><h2>五十年走到現在</h2><ol class="time" id="h"></ol></div></section>
+
+<section class="band" id="trap"><div class="in"><h2>交易時容易踩到的地方</h2><ul class="trap">
+<li><strong>不能跨圈沖銷。</strong>買 XSP、賣微SP，看起來對鎖，帳上仍是兩個部位，保證金通常也各算各的。</li>
+<li><strong>SPX 月選和日選不同。</strong>月選（第三個週五）用開盤價結算，前一天就停止交易；日選用收盤價結算。JOption 只有日選。</li>
+<li><strong>VIX 也是前一天停止交易。</strong>到期日早上才算出結算價，停止交易後那段時間不能再平倉。它的價格跟著 VIX 期貨走，跟現貨 VIX 會有落差。</li>
+<li><strong>SPY、QQQ、個股會交割股票。</strong>賣方被履約一口就是 100 股，SPY 大約要 7 萬多美元。</li>
+<li><strong>mini SP 到期可能變成期貨。</strong>價內合約到期會換成 ES 期貨部位，之後要另外處理。</li>
+</ul></div></section>
+
+<footer class="band soft src"><div class="in"><h2 style="font-size:22px">資料來源</h2><p style="font-size:14px">
+<a target="_blank" rel="noopener" href="https://thefederalregister.org/documents/2026-26110/agency-information-collection-activities-proposed-collection-comment-request-extension-rule-9b-1">SEC 公告的二十家名單</a>、<a target="_blank" rel="noopener" href="https://www.theocc.com/newsroom/views/2026/12-02-november-2026-volume-data">OCC 11 月成交量</a>、<a target="_blank" rel="noopener" href="https://ir.cboe.com/news/news-details/2026/Cboe-Global-Markets-Reports-Trading-Volume-for-November-2026/default.aspx">Cboe 11 月成交量</a>、<a target="_blank" rel="noopener" href="https://www.prnewswire.com/news-releases/cme-group-hits-record-november-adv-of-39-5-million-contracts-up-19-year-over-year-302955298.html">CME 11 月成交量</a>、<a target="_blank" rel="noopener" href="https://www.cboe.com/tradable-products/product-comparison">Cboe 商品比較</a>、<a target="_blank" rel="noopener" href="https://investor.cmegroup.com/news-releases/news-release-details/cme-group-launch-new-financially-settled-micro-e-mini-sp-500-and">CME 現金結算微型選擇權</a>、舊微型合約下架時程、<a target="_blank" rel="noopener" href="https://www.cmegroup.com/trading/equity-index/weekly-eom-options-faq.html">CME 週選與月底選說明</a>、<a target="_blank" rel="noopener" href="https://www.cftc.gov/About/HistoryoftheCFTC/history_1980s.html">CFTC 歷史</a>、<a target="_blank" rel="noopener" href="https://www.cboe.com/insights/posts/the-creation-of-listed-options-at-cboe">Cboe 歷史</a>、Cboe 選擇權保證金公式、標普期貨保證金、<a target="_blank" rel="noopener" href="https://blockonomi.com/options-trading-statistics-2026">當天到期占比</a>。</p>
+<p class="mut" style="font-size:14px">OCC 和 CME 官網擋住自動讀取，那幾項的數字取自搜尋摘要或新聞稿轉載。保證金、交割細節與部分商品歸屬是一般市場知識，實際以您的期貨商為準。整理日期 2026-12-25，僅供了解市場，不是投資建議。</p></div></footer>
+<script>{
+const $=i=>document.getElementById(i);
+const tb=(i,r)=>{const h=[...$(i).rows[0].cells].map(c=>c.textContent);$(i).tBodies[0].innerHTML=r.map(x=>'<tr>'+x.map((c,k)=>`<td data-l="${h[k]}">${c}</td>`).join('')+'</tr>').join('')};
+tb('t1',[
+['標的','期貨合約','股票、ETF 或指數本身'],
+['主管機關','CFTC','SEC'],
+['清算','CME 自己清算','全部集中到 OCC'],
+['到期','多數換成期貨部位；新版微SP 是現金結算','指數給現金；ETF、個股交割股票'],
+['保證金','整個帳戶按情境試算風險（SPAN 類），期貨和選擇權可以一起抵','多半按固定公式算，例如標的市值的一定比例；大戶可申請組合保證金'],
+['權利金跳動','標普：5 點以下 0.05、5～20 點 0.10，再往上變大','SPX 3 美元以下 0.05、以上 0.10；XSP、SPY、QQQ 都是 0.01'],
+['交易時間','幾乎 23 小時','指數有夜盤；ETF、個股多半只有白天'],
+['報價來源','單一交易所','SPX 等獨家單一；SPY 等要彙整多家']]);
+tb('t2',[
+['標普 500','mini SP（ES）、微SP（MES）','SPX、XSP、SPY'],['那斯達克 100','NQ、MNQ','NDX、XND、QQQ'],['羅素 2000','RTY','RUT、MRUT、IWM'],['波動率','沒有主流商品','VIX'],['個股','沒有','NVDA、TSLA、AAPL 等數千檔'],['黃金','COMEX 黃金','GLD'],['原油','NYMEX 輕原油','USO'],['美國長債','CBOT 美債','TLT'],['比特幣','CME 比特幣','IBIT'],['農產品','CBOT 黃豆、玉米、小麥','只有少數 ETF']]);
+const S=(a,b)=>`<div><b>${a}</b><small>${b}</small></div>`,C='現金',F='美股收盤前 30 秒的期貨均價',I='指數收盤價',K='收盤價判斷價內',W='週一到週五',D='最後交易：到期當天',Y='<strong>會，美式</strong>',N='不會，歐式',H='09:15～06:00',Q='多家交易所';
+tb('t5',[
+[S('微SP','CME'),S('3.7 萬','1 點 5 元'),S('2,800','最低不固定'),S(C,F),S(W,D),N,'07:00～06:00'],
+[S('mini SP','CME，週選和月底選'),S('37.2 萬','1 點 50 元'),S('28,300','最低不固定'),S('ES 期貨',F),S(W+'、月底',D),N,'07:00～06:00'],
+[S('XSP','Cboe'),S('7.4 萬','1 點 100 元'),S('11,150','最低 7,430'),S(C,I),S(W,D),N,H],
+[S('SPX 日選','Cboe'),S('74.3 萬','1 點 100 元'),S('111,460','最低 74,310'),S(C,I),S(W,D),N,H],
+[S('SPX 月選','Cboe，JOption 沒有'),S('74.3 萬','1 點 100 元'),S('111,460','最低 74,310'),S(C,'指數開盤價'),S('每月第三個週五','最後交易：前一天'),N,H],
+[S('SPY',Q),S('7.4 萬','1 點 100 元'),S('11,100','最低 7,400'),S('100 股 ETF',K),S(W,D),Y,'22:30～05:15'],
+[S('QQQ',Q),S('6.8 萬','1 點 100 元'),S('13,620','最低 6,810'),S('100 股 ETF',K),S(W,D),Y,'22:30～05:15'],
+[S('NVDA',Q),S('1.4 萬','1 點 100 元'),S('2,840','最低 1,420'),S('100 股股票',K),S('週一、三、五',D),Y,'22:30～05:00'],
+[S('TSLA',Q),S('3.9 萬','1 點 100 元'),S('7,870','最低 3,940'),S('100 股股票',K),S('週一、三、五',D),Y,'22:30～05:00'],
+[S('VIX','Cboe'),S('0.15 萬','1 點 100 元'),S('300','最低 150'),S(C,'到期日早上的特別開盤價'),S('每週，多半週三','最後交易：前一天'),N,H]]);
+const bar=(i,r,f)=>{const m=Math.max(...r.map(x=>x[1]));$(i).innerHTML=r.map(x=>`<div class="bar"><span>${x[0]}</span><div><u class="${x[2]?'c':''}" style="width:max(3px,${x[1]/m*70}%)"></u><b>${f(x[1])}</b></div></div>`).join('')};
+bar('b1',[['微SP',36900,1],['XSP',73800],['SPY（約）',73800],['mini SP',369000,1],['SPX',738000]],v=>(v/1e4).toFixed(1)+' 萬美元');
+bar('b2',[['全部個股',3572],['全部 ETF',3435],['全部指數',808],['SPX',620],['mini SP',160,1],['VIX',130],['XSP',40.3]],v=>v.toLocaleString());
+$('h').innerHTML=[
+['1973','Cboe 開張','4 月 26 日，16 檔股票開始有標準化選擇權。清算公司同年成立，後來變成 OCC。'],
+['1982','標普 500 期貨上市','4 月在 CME 開始交易。SEC 和 CFTC 同年劃定管轄界線。'],
+['1983','兩邊同時推出指數類選擇權','CME 在 1 月推出標普期貨選擇權；Cboe 3 月推出第一個現金結算的指數選擇權（後來的 OEX），7 月推出 SPX。'],
+['1997','E-mini 出現','CME 把合約縮小、改成電子交易，散戶開始進場。'],
+['2005～2006','SPY 和 VIX 選擇權上市','ETF 和波動率變成主流商品。'],
+['2007～2008','CME 集團成形','CME 先後併入 CBOT、NYMEX 和 COMEX。'],
+['2020','微型標普選擇權上市','一口只有 mini SP 的十分之一。'],
+['2022','SPX 每天都有到期','週一到週五都有，當天到期的交易大增。'],
+['2026','微SP 改現金結算，交易所增到 20 家','IEX 和 MEMX 的 MX2 加入。CME 的小合約變得更像 Cboe 的商品，兩個世界越走越近。']
+].map(x=>`<li><strong>${x[0]}</strong><div><h3>${x[1]}</h3><p>${x[2]}</p></div></li>`).join('')
+}</script></body></html>
