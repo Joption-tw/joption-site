@@ -2,9 +2,12 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>富台指轉換器-歐大選擇權教室</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="https://www.joption.com.tw/images/site/logo.png">
+    <meta name="theme-color" content="#ffc62e">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Noto+Sans+TC:wght@900&display=swap">
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -40,209 +43,108 @@
     </script>
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
-        
+        /* 跟官網同一套樣式（金幣黃、米色底、粗黑框）。顏色一律用下面的變數；漲紅跌綠 */
         :root {
-            --primary: #f59e0b;
-            --secondary: #1e293b;
+            --coin: #ffc62e; --sky: #cff3fb; --sky-deep: #7fd8ee; --indigo: #3a35c4; --indigo-deep: #241f86;
+            --ink: #17142b; --muted: #5c5870; --paper: #fffcf5; --line: #e7dfd0; --up: #d9321f; --down: #0a7f4d;
+            --edge: 2.5px solid var(--ink); --pop: 4px 4px 0 var(--ink); --pop-big: 6px 6px 0 var(--ink);
+            --display: "Lilita One", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+            color-scheme: light;
         }
+        * { box-sizing: border-box; }
+        .hidden { display: none !important; }
+        body { margin: 0; background: transparent; color: var(--ink); font: 16px/1.6 "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+        button, input { font: inherit; color: inherit; }
+        h1, h2, p { margin: 0; }
+        :focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
 
-        body { 
-            font-family: 'Noto Sans TC', sans-serif; 
-            background: transparent;
-            color: #1e293b;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
+        .pill { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 2px 12px; background: #fff; border: 2px solid var(--ink); border-radius: 99px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+        .pill b { min-width: 1ch; text-align: center; font-variant-numeric: tabular-nums; }
+        .dot { flex: none; width: 13px; height: 13px; border: 2px solid var(--ink); border-radius: 50%; background: #b4afc9; }
+        .dot.busy { background: #f0a30a; } .dot.ok { background: var(--down); } .dot.bad { background: var(--up); }
+        .ver { color: var(--muted); font-size: 13px; font-weight: 700; }
+
+        /* 內嵌在官網頁面裡：右、下留位置給卡片的黑影，才不會被切掉 */
+        .wrap { padding: 2px 8px 8px 2px; }
+        .bar { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-bottom: 14px; }
+
+        .prices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+        .price { display: flex; flex-direction: column; min-width: 0; padding: 20px 24px; border: var(--edge); border-radius: 16px; box-shadow: var(--pop); background: var(--sky); }
+        .price.tx { background: var(--coin); }
+        .price h2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 18px; font-weight: 900; line-height: 1.4; }
+        .big { margin: auto 0; padding: 10px 0; font-family: var(--display); font-size: clamp(48px, 7.4vw, 92px); font-weight: 400; line-height: 1.1; white-space: nowrap; }
+        .note { font-size: 14px; text-wrap: balance; color: var(--ink); }
+        .compare { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 10px 14px; background: #fff; border: 2px solid var(--ink); border-radius: 12px; }
+        .diff { display: flex; align-items: center; gap: 6px; font-family: var(--display); font-size: 28px; line-height: 1.2; }
+        .up-trend { color: var(--up); } .down-trend { color: var(--down); }
+        #diff-percent { font-size: 16px; font-weight: 700; }
+        .base { margin-left: auto; text-align: right; font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+        .links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
+        .link { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border: var(--edge); border-radius: 14px; background: var(--coin); color: var(--ink); font-size: 18px; font-weight: 900; line-height: 1.4; text-decoration: none; text-wrap: balance; box-shadow: var(--pop); transition: transform .12s, box-shadow .12s; }
+        .link:nth-child(2) { background: var(--sky-deep); }
+        .link:nth-child(3) { background: var(--indigo); color: #fff; }
+        .link:hover { transform: translate(-2px, -2px); box-shadow: var(--pop-big); }
+        .link:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+        .link i { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: var(--edge); border-radius: 50%; background: #fff; color: var(--ink); }
+        .link svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+        .visits { display: flex; justify-content: center; gap: 14px; margin-top: 32px; }
+        .visit { min-width: 150px; padding: 10px 18px; border: var(--edge); border-radius: 14px; box-shadow: var(--pop); background: #fff; text-align: center; }
+        .visit:nth-child(1) { background: var(--coin); } .visit:nth-child(2) { background: var(--sky); }
+        .visit b { display: block; font-family: var(--display); font-size: 30px; font-weight: 400; line-height: 1.15; }
+        .visit span { font-size: 14px; font-weight: 700; color: var(--muted); }
+
+        @media (max-width: 760px) {
+            .prices { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+            .price { padding: 16px 18px; }
+            .big { font-size: clamp(48px, 17vw, 84px); }
+            .note { font-size: 13px; }
+            .links { gap: 12px; }
+            .link { flex-direction: column; gap: 8px; padding: 14px 6px; font-size: 15px; text-align: center; }
+            .visits { gap: 10px; }
+            .visit { min-width: 0; flex: 1 1 0; padding: 8px 6px; }
+            .visit b { font-size: 24px; } .visit span { font-size: 13px; }
         }
-
-        .app-container {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .glass-card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(226, 232, 240, 0.8);
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04);
-        }
-
-        .price-text {
-            font-variant-numeric: tabular-nums;
-            letter-spacing: -0.02em;
-        }
-
-        .up-trend { color: #ef4444; } 
-        .down-trend { color: #10b981; } 
-
-        .watermark {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0.03;
-            font-weight: 900;
-            pointer-events: none;
-            z-index: 0;
-            user-select: none;
-            font-size: 15vw;
-        }
-
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-
-        @keyframes pulse-soft {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; }
-        }
-        .animate-soft { animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @media (prefers-reduced-motion: reduce) { .link { transition: none; } }
     </style>
 </head>
 <body>
+<main class="wrap">
+    <div class="bar"><span class="ver">v2.10.0</span><span class="pill"><i id="sync-dot" class="dot"></i><span><b id="countdown">5</b> 秒後更新</span></span></div>
 
-<div class="app-container">
-    <!-- 頂部導航 -->
-    <header class="sticky top-0 z-50 glass-card md:rounded-2xl mt-0 md:mt-2 mb-4 px-4 py-3 md:px-6 flex justify-between items-center border-x-0 md:border-x">
-        <div class="flex flex-col">
-            <div class="flex items-baseline gap-2">
-                <h1 class="text-lg md:text-2xl font-black text-slate-800 tracking-tight leading-none">
-                    富台指轉換器<span class="text-amber-500 font-normal">-</span>歐大選擇權教室
-                </h1>
-                <span class="text-[10px] bg-slate-100 text-slate-400 px-1.5 py-0.5 rounded font-mono font-bold">v2.9.9</span>
-            </div>
-            <p class="text-[10px] md:text-xs font-bold text-slate-400 uppercase tracking-widest mt-1">FTSE Taiwan Index Converter</p>
-        </div>
-        
-        <div class="flex items-center gap-2 md:gap-4">
-            <div class="flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-full border border-slate-100">
-                <div id="sync-dot" class="w-2 h-2 rounded-full bg-slate-300"></div>
-                <span class="text-[11px] md:text-xs font-bold text-slate-500 font-mono">
-                    REFRESH: <span id="countdown" class="text-amber-600">5</span>S
-                </span>
-            </div>
-            
-        </div>
-    </header>
-
-    <!-- 基準設定 (面板) -->
-
-    <main class="flex-grow px-2 md:px-0 space-y-4 relative">
-        <div class="watermark">J-OPTION</div>
-
-        <!-- 主顯示卡片 -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 relative z-10">
-            <!-- 目前富台 -->
-            <div class="glass-card rounded-3xl p-6 md:p-8 flex flex-col justify-between min-h-[160px] md:min-h-[200px]">
-                <div>
-                    <span class="inline-block px-2 py-0.5 bg-slate-800 text-white text-[10px] font-black rounded mb-2 uppercase tracking-tighter">Live Stream</span>
-                    <h2 class="text-sm font-bold text-slate-400 tracking-wider">富台指目前最新價</h2>
-                </div>
-                <div id="futai-val" class="text-5xl md:text-7xl font-black text-slate-900 price-text my-2">
-                    <span class="animate-soft text-slate-200">---.--</span>
-                </div>
-                <div class="text-[10px] md:text-xs text-slate-400 font-medium italic">
-                    Updated: <span id="last-update-time" class="font-mono text-slate-500">-</span>
+    <div class="prices">
+        <section class="price">
+            <h2>富台指目前最新價</h2>
+            <div id="futai-val" class="big">---.--</div>
+            <p class="note">更新時間：<span id="last-update-time">-</span></p>
+        </section>
+        <section class="price tx">
+            <h2>預估台指期價格<i id="status-indicator" class="dot"></i></h2>
+            <div id="tx-val" class="big">----</div>
+            <div id="diff-container" class="compare hidden">
+                <div id="diff-display" class="diff"><span id="diff-arrow"></span><span id="diff-points">0</span></div>
+                <div id="diff-percent">(0.00%)</div>
+                <div class="base">
+                    <div>與 <span id="base-label-short">--/--</span> 收盤價比較</div>
+                    <div>基準：TX <span id="base-tx-display">--</span> / FT <span id="base-ft-display">--</span></div>
                 </div>
             </div>
+        </section>
+    </div>
 
-            <!-- 預估台指 -->
-            <div class="bg-white rounded-3xl p-6 md:p-8 border-2 border-amber-500/20 shadow-2xl shadow-amber-500/5 flex flex-col justify-between min-h-[160px] md:min-h-[200px]">
-                <div class="flex justify-between items-start">
-                    <div>
-                        <span class="inline-block px-2 py-0.5 bg-amber-500 text-white text-[10px] font-black rounded mb-2 uppercase tracking-tighter">Calculation</span>
-                        <h2 class="text-sm font-bold text-amber-600/80 tracking-wider uppercase">預估台指期價格</h2>
-                    </div>
-                    <div id="status-indicator" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></div>
-                </div>
-                
-                <div id="tx-val" class="text-6xl md:text-8xl font-black text-amber-500 price-text leading-none py-1">
-                    ----
-                </div>
+    <nav class="links" aria-label="相關網站">
+        <a class="link" href="https://learn.joption.com.tw/" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-5"/></svg></i>歐大選擇權教室</a>
+        <a class="link" href="https://line.me/ti/g2/LqMZMyJ1RZSCoIGXdKOE8EWQDoybMtmzAk3D8A" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></i>歐伯供大小事</a>
+        <a class="link" href="https://www.joption.com.tw/" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></i>雙賣平衡下單機</a>
+    </nav>
 
-                <!-- 比較區域 (依照圖片樣式修復) -->
-                <div id="diff-container" class="hidden flex flex-col md:flex-row md:items-center gap-2 pt-2 border-t border-slate-50 mt-2">
-                    <div class="flex items-center gap-3">
-                        <div id="diff-display" class="flex items-center gap-1 font-black text-xl md:text-2xl font-mono">
-                            <span id="diff-arrow"></span>
-                            <span id="diff-points">0</span>
-                        </div>
-                        <div id="diff-percent" class="text-xs md:text-sm font-bold text-slate-400">
-                            (0.00%)
-                        </div>
-                    </div>
-                    
-                    <div class="md:ml-auto text-right text-[10px] font-bold text-slate-300 uppercase leading-tight">
-                        <div>與 <span id="base-label-short" class="text-slate-400 font-black">--/--</span> 收盤價比較</div>
-                        <div class="italic opacity-80 mt-0.5">
-                            基準: TX <span id="base-tx-display" class="font-mono">--</span> / FT <span id="base-ft-display" class="font-mono">--</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 導航連結 -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 relative z-10">
-            <a href="http://learn.joption.com.tw/" target="_blank" class="flex items-center gap-4 p-4 bg-emerald-500 text-white rounded-2xl hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-emerald-500/10">
-                <div class="p-2 bg-white/20 rounded-lg">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-5"/></svg>
-                </div>
-                <div>
-                    <div class="text-[10px] font-bold opacity-80 uppercase">Academy</div>
-                    <div class="text-sm font-black">歐大選擇權教室</div>
-                </div>
-            </a>
-            
-            <a href="https://line.me/ti/g2/LqMZMyJ1RZSCoIGXdKOE8EWQDoybMtmzAk3D8A" target="_blank" class="flex items-center gap-4 p-4 bg-slate-900 text-white rounded-2xl hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-slate-900/10">
-                <div class="p-2 bg-white/20 rounded-lg">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                </div>
-                <div>
-                    <div class="text-[10px] font-bold text-amber-500 uppercase">Community</div>
-                    <div class="text-sm font-black">歐伯供大小事</div>
-                </div>
-            </a>
-
-            <a href="https://www.joption.com.tw/" target="_blank" class="flex items-center gap-4 p-4 bg-amber-500 text-slate-900 rounded-2xl hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-amber-500/10">
-                <div class="p-2 bg-black/10 rounded-lg">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                </div>
-                <div>
-                    <div class="text-[10px] font-bold text-slate-700 uppercase">Pro Tools</div>
-                    <div class="text-sm font-black">雙賣平衡下單機</div>
-                </div>
-            </a>
-        </div>
-    </main>
-
-    <!-- 頁尾 -->
-    <footer class="mt-8 mb-6 px-4 py-6 md:py-8 border-t border-slate-200/60">
-        <div class="flex flex-wrap justify-center gap-4 md:gap-8 mb-6">
-            <div class="flex items-center gap-2">
-                <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Total Views</span>
-                <span id="total-views" class="text-sm font-black text-slate-700 font-mono">0</span>
-            </div>
-            <div class="w-px h-4 bg-slate-200 self-center hidden md:block"></div>
-            <div class="flex items-center gap-2">
-                <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Today</span>
-                <span id="today-views" class="text-sm font-black text-amber-600 font-mono">0</span>
-            </div>
-            <div class="w-px h-4 bg-slate-200 self-center hidden md:block"></div>
-            <div class="flex items-center gap-2">
-                <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
-                <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Online</span>
-                <span id="online-users" class="text-sm font-black text-slate-700 font-mono">1</span>
-            </div>
-        </div>
-        
-        <div class="text-center">
-            <p class="text-[10px] font-bold text-slate-300 tracking-[0.3em] uppercase">© JOPTION ACADEMY • PRECISION TRADING</p>
-        </div>
-    </footer>
-</div>
+    <div class="visits" aria-label="訪客人數">
+        <div class="visit"><b id="today-views">0</b><span>今天人數</span></div>
+        <div class="visit"><b id="online-users">1</b><span>在線人數</span></div>
+        <div class="visit"><b id="total-views">0</b><span>累積人數</span></div>
+    </div>
+</main>
 
 <script>
     const APP_STATE = {
@@ -436,9 +338,9 @@
         points.innerText = (diff > 0 ? "+" : "") + diff.toLocaleString();
         pctEl.innerText = `(${percent.toFixed(2)}%)`;
 
-        if (diff > 0) { display.className = "flex items-center gap-1 font-black text-xl md:text-2xl font-mono up-trend"; arrow.innerHTML = "▲"; }
-        else if (diff < 0) { display.className = "flex items-center gap-1 font-black text-xl md:text-2xl font-mono down-trend"; arrow.innerHTML = "▼"; }
-        else { display.className = "flex items-center gap-1 font-black text-xl md:text-2xl font-mono text-slate-300"; arrow.innerHTML = ""; }
+        if (diff > 0) { display.className = "diff up-trend"; arrow.innerHTML = "▲"; }
+        else if (diff < 0) { display.className = "diff down-trend"; arrow.innerHTML = "▼"; }
+        else { display.className = "diff"; arrow.innerHTML = ""; }
     }
 
     function parseCSV(text) {
@@ -510,8 +412,8 @@
         const statusInd = document.getElementById('status-indicator');
 
         APP_STATE.isFetching = true;
-        dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-ping";
-        statusInd.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
+        dot.className = "dot busy";
+        statusInd.className = "dot busy";
 
         try {
             const found = await fetchPrice();
@@ -520,12 +422,12 @@
                 calculateResults(found.price);
                 document.getElementById('last-update-time').innerText = new Date().toLocaleTimeString('zh-TW', { hour12: false })
                     + (found.delayed ? '（備用報價，延遲約 10 分鐘）' : '');
-                dot.className = "w-2 h-2 rounded-full bg-emerald-500 shadow-sm";
-                statusInd.className = "w-2 h-2 rounded-full bg-emerald-500";
+                dot.className = "dot ok";
+                statusInd.className = "dot ok";
             } else { throw new Error(); }
         } catch (err) {
-            dot.className = "w-2 h-2 rounded-full bg-rose-500 shadow-sm";
-            statusInd.className = "w-2 h-2 rounded-full bg-rose-500";
+            dot.className = "dot bad";
+            statusInd.className = "dot bad";
         } finally {
             APP_STATE.isFetching = false;
             APP_STATE.nextUpdate = APP_STATE.refreshSec;
