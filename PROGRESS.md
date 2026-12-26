@@ -1,3 +1,8 @@
+## 2026-12-26（林口新電腦 DESKTOP-RGBLBKA-DCC2）：免費版頁加 1 分 42 秒介紹影片（歐大說照這樣上線）
+- 免費版頁「下載」藍色區塊下面、分享按鈕上面加一段（class fv）：影片 content/files/joption-free-intro.mp4、封面 joption-free-intro-poster.jpg，點 0:35、1:03 會跳段。
+- build.py：緊接在 dl-top 後面的 .fv 區塊會一起排在分享按鈕上面。
+- 原始碼：GitHub Joption-tw/joption-site（main）。
+
 ## 2026-12-26（林口新電腦 DESKTOP-RGBLBKA-DCC2）：免費版 2026.12.26.2，拿掉展示模式（歐大說更版）
 - 免費版頁、下載及安裝說明、操作手冊、如何分享績效都拿掉「展示模式」，改寫「先跟營業員申請開通 API、裝好憑證」。以後不要加回來。
 - 60 秒安裝影片重做（網址不變，原始檔在雲端「17_公開版安裝教學影片」）、登入圖 login.png 重拍（沒有「申請 API」按鈕）、改版記錄加 2026.12.26.2。
