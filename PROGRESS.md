@@ -1,3 +1,7 @@
+## 2026-12-26（林口新電腦 DESKTOP-RGBLBKA-DCC2）：登入手冊的「商品」說明精簡
+- 歐大：客人只要知道有美選、有幾個產品就好。拿掉五個只能模擬的美選、第一次開是模擬帳戶、Cboe 行情同意書三段，以後不要加回來。
+- 原始碼：GitHub Joption-tw/joption-site（main）。
+
 ## 2026-12-26（林口新電腦 DESKTOP-RGBLBKA-DCC2）：登入手冊拿掉「申請 API」按鈕
 - 「第一次開啟與登入」：程式早就沒有「申請 API」按鈕，改成 API 請跟營業員申請。60 秒安裝影片的登入畫面還畫著這顆，這次只改手冊，影片沒改。
 - 原始碼：GitHub Joption-tw/joption-site（main）。
