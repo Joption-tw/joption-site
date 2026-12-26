@@ -1,3 +1,8 @@
+## 2026-12-26（華碩 SUNTRE）：左邊選單新增「歐大實用小工具」，排程小幫手和說明書合成一頁
+- 新的一大項「歐大實用小工具」在 FAQ 下面，裡面是「排程小幫手」「歐大健檢工具」。做法是這兩頁加 `menu: 歐大實用小工具`，檔案還在 `content/faq/`，網址不變。以後加小工具照這樣寫。
+- 操作說明書併進 `content/faq/排程小幫手.md`，重複的內容拿掉；`排程小幫手操作說明書.md` 只留轉址（舊連結自動轉到排程小幫手頁），不要刪。群益、凱基安裝說明的說明書按鈕也改連到合併頁。
+- 小幫手改版時改三處就好：`content/files/` 的安裝檔、排程小幫手頁、群益和凱基安裝說明第 8 節。
+
 ## 2026-12-26（林口新電腦 DESKTOP-RGBLBKA-DCC2）：富台指 VS 台指期頁減少資料庫讀取
 - `content/tools/富台指-vs-台指期.html`：線上人數改成只讀最近 5 分鐘有動作的訪客（原本每次開頁都讀歷來所有訪客，會用完每天 5 萬次免費額度）。畫面和算法不變，轉換器（Joption-tw/FTSE-Taiwan-Index-Futures）做同樣修改。
 - 原始碼：GitHub Joption-tw/joption-site（main），改之前是 310db58。
@@ -20,7 +25,7 @@
 ## 2026-12-26（林口新電腦 DESKTOP-RGBLBKA-DCC2）：排程小幫手換 1.5.0、新增操作說明書
 - 下載檔從 1.2.1 換成 1.5.0；新頁 FAQ →「排程小幫手操作說明書」（`content/faq/排程小幫手操作說明書.md`，order 476，圖在 `content/images/排程小幫手/`，全是假資料拍的）。
 - 說明書、群益和凱基安裝說明第 8 節的小幫手下載鈕，改成跟其他下載頁一樣的大顆閃爍鈕（`dl-top`＋`dl-big`，歐大要求）。版本號寫在按鈕下面，改版時一起改。
-- 小幫手改版時要改四處：`content/files/` 的安裝檔、FAQ 排程小幫手、操作說明書、群益和凱基安裝說明第 8 節的下載連結。
+- 小幫手改版時要改的地方看最上面 2026-12-26 華碩那段。
 - 原始碼：GitHub Joption-tw/joption-site（main）。
 
 ## 2026-12-26 01:21（林口新電腦 DESKTOP-RGBLBKA-DCC2）：放上「美國選擇權架構圖」，全站收費內容清掉
@@ -155,7 +160,7 @@ Joption 官網（https://www.joption.com.tw）。`content/*.md` 由 `build.py` �
 
 ## 重要做法
 - 下載檔放 `content/files/`（原樣複製，網址 `/files/檔名`）；`content/tools/` 只能放 html。
-- 排程小幫手改版時：換 `content/files/` 裡的安裝檔，並改四個地方的連結版本號（群益、凱基安裝說明第 8 節、FAQ 排程小幫手頁、排程小幫手操作說明書）。
+- 排程小幫手改版時：換 `content/files/` 裡的安裝檔，並改三個地方的連結版本號（群益、凱基安裝說明第 8 節、排程小幫手頁）。
 - 部署：`.github/workflows/deploy.yml` 已拆成 build／deploy 兩個工作、Pages 元件用 v5（11/24 同一工作裡 deploy-pages 連續找不到剛上傳的 github-pages 產物，拆開才好）。不要改回同一個工作；重跑請推新 commit，不要 re-run（會出現兩份產物）。
 - 轉址用 front matter `redirect: /路徑/`。
 - 側邊選單最下面的外部連結都是 `content/` 根目錄的轉址頁（只有 title／order／redirect）：歐大選擇權教室 900、富台指轉換器 910、歷史時間價值比對 920（sample/time-value）、示範帳號投資報表 930（Investment-Report demo）、同學會監控中心 940（/tools/monitor.html，11/24 起放進選單）。要加新的照這樣做一個 .md。
