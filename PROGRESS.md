@@ -1,3 +1,7 @@
+## 2026-12-26（林口新電腦 DESKTOP-RGBLBKA-DCC2）：登入手冊拿掉「申請 API」按鈕
+- 「第一次開啟與登入」：程式早就沒有「申請 API」按鈕，改成 API 請跟營業員申請。60 秒安裝影片的登入畫面還畫著這顆，歐大說先不動。
+- 原始碼：GitHub Joption-tw/joption-site（main）。
+
 ## 2026-12-26（華碩 SUNTRE）：富台指 VS 台指期頁的轉換器換成官網風格 v2.10.0（歐大說更版，已推上線）
 - `content/tools/富台指-vs-台指期.html` 只換畫面，報價和計算沒動；頁面說明的「REFRESH」改成「幾秒後更新」。轉換器主頁（FTSE-Taiwan-Index-Futures）做同樣修改，兩邊要一起上。
 
