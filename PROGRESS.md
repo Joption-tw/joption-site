@@ -1,3 +1,7 @@
+## 2026-12-26（林口新電腦 DESKTOP-RGBLBKA-DCC2）：富台指 VS 台指期頁減少資料庫讀取
+- `content/tools/富台指-vs-台指期.html`：線上人數改成只讀最近 5 分鐘有動作的訪客（原本每次開頁都讀歷來所有訪客，會用完每天 5 萬次免費額度）。畫面和算法不變，轉換器（Joption-tw/FTSE-Taiwan-Index-Futures）做同樣修改。
+- 原始碼：GitHub Joption-tw/joption-site（main），改之前是 310db58。
+
 ## 2026-12-26（林口新電腦 DESKTOP-RGBLBKA-DCC2）：歐大健檢工具 0.2.2 下載和操作手冊上架
 - 新頁 FAQ →「歐大健檢工具」（`content/faq/歐大健檢工具.md`，order 477，下載和手冊同一頁，圖在 `content/images/健檢工具/`）；「訂閱及下載點」頁最下面加入口。
 - 健檢工具改版時要改兩處：`content/files/歐大健檢工具_版號.exe`、這一頁的版號和下載連結。工具原始碼在私人庫 Joption-tw/oda-health-tool。

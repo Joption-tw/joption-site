@@ -8,7 +8,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, collection, onSnapshot, increment, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, setDoc, collection, onSnapshot, increment, getDoc, query, where } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // 優先使用環境配置，若無則使用開發備用配置
         const firebaseConfig = typeof __firebase_config !== 'undefined' 
@@ -32,7 +32,7 @@
             // 將工具掛載至 window 供後續腳本使用
             window.firebaseTools = { 
                 db, auth, appId, increment, doc, setDoc, getDoc, collection, onSnapshot, 
-                signInAnonymously, signInWithCustomToken, onAuthStateChanged 
+                signInAnonymously, signInWithCustomToken, onAuthStateChanged, query, where 
             };
         } catch (e) {
             console.error("Firebase 初始化失敗:", e);
@@ -317,7 +317,7 @@
 
     async function initStats() {
         if (!window.firebaseTools) return;
-        const { db, auth, appId, increment, doc, setDoc, collection, onSnapshot, signInAnonymously, signInWithCustomToken, onAuthStateChanged } = window.firebaseTools;
+        const { db, auth, appId, increment, doc, setDoc, collection, onSnapshot, signInAnonymously, signInWithCustomToken, onAuthStateChanged, query, where } = window.firebaseTools;
         
         // 強制驗證流程
         const startAuth = async () => {
@@ -370,7 +370,8 @@
                 updateActive();
                 setInterval(updateActive, 60000);
 
-                onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'presence'), (snap) => {
+                // 只讀最近 5 分鐘有動作的人；原本每次開頁都把歷來所有訪客讀一遍，會用完每天的免費額度
+                onSnapshot(query(collection(db, 'artifacts', appId, 'public', 'data', 'presence'), where('lastActive', '>', Date.now() - 300000)), (snap) => {
                     const activeNow = Date.now();
                     const activeCount = snap.docs.filter(d => (activeNow - (d.data().lastActive || 0)) < 300000).length;
                     document.getElementById('online-users').innerText = activeCount || '1';
