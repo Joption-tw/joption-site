@@ -1,3 +1,8 @@
+## 2026-12-26（林口新電腦 DESKTOP-RGBLBKA-DCC2）：安裝影片改用歐大配音版（72.4 秒）
+- content/files/joption-install-60s.mp4 換成歐大配音版，檔名、網址、封面、頁面文字都不變。**以後重做畫面時不要換回女聲。**
+- 原始檔在雲端「17_公開版安裝教學影片\歐大配音\免費版安裝教學_歐大配音_72秒.mp4」。
+- 原始碼：GitHub Joption-tw/joption-site（main）。
+
 ## 2026-12-26（林口新電腦 DESKTOP-RGBLBKA-DCC2）：免費版頁加 1 分 42 秒介紹影片（歐大說照這樣上線）
 - 免費版頁「下載」藍色區塊下面、分享按鈕上面加一段（class fv）：影片 content/files/joption-free-intro.mp4、封面 joption-free-intro-poster.jpg，點 0:35、1:03 會跳段。
 - build.py：緊接在 dl-top 後面的 .fv 區塊會一起排在分享按鈕上面。
