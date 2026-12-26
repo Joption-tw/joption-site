@@ -5,19 +5,19 @@ children: false
 ---
 
 <div class="dl-top">
-<a class="btn dl-big" href="https://github.com/Joption-tw/JOption-Public/releases/latest/download/JOption_Public_Setup.exe">⬇ 立即下載公開版</a>
+<a class="btn dl-big" href="https://github.com/Joption-tw/JOption-Public/releases/latest/download/JOption_Public_Setup.exe">⬇ 立即下載免費版</a>
 <p>免費試用，不用等審核．Windows 10 / 11 64 位元．<a href="/選單/雙賣下單機公開版/">60 秒安裝教學影片和步驟</a></p>
 </div>
 
 下單機有兩種拿法，看你現在是哪一種：
 
-## ① 想先試用：公開版
+## ① 想先試用：免費版
 
 - **直接下載安裝**，第一次打開用 email 收一組驗證碼就能用，不用等審核。
 - **展示模式、模擬帳戶都免費、不用金鑰**：先看畫面、用真的報價和假的錢把策略練熟。
-- 在**實單帳戶**，公開版只開放手工單（每筆 1 口）；要讓策略自動下單請看下面的訂閱版。
+- 在**實單帳戶**，免費版只開放手工單（每筆 1 口）；要讓策略自動下單請看下面的訂閱版。
 
-[看公開版下載介紹](/選單/雙賣下單機公開版/){.btn}
+[看免費版下載介紹](/選單/雙賣下單機公開版/){.btn}
 
 ## ② 已經是同學，或想訂閱：訂閱版
 

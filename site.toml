@@ -21,7 +21,7 @@ hero_slogan = "不猜方向，賺時間價值"
 # 首頁卡片，照這裡的順序顯示，顏色會自動輪替。
 # icon 可用：coin seesaw book monitor sliders payoff person download chat clock
 [[home_cards]]
-title = "公開版下載介紹"
+title = "免費版下載介紹"
 url = "/選單/雙賣下單機公開版/"
 icon = "clock"
 
