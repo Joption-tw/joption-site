@@ -1,3 +1,8 @@
+## 2026-12-26（林口新電腦 DESKTOP-RGBLBKA-DCC2）：排程小幫手換 1.5.0、新增操作說明書
+- 下載檔從 1.2.1 換成 1.5.0；新頁 FAQ →「排程小幫手操作說明書」（`content/faq/排程小幫手操作說明書.md`，order 476，圖在 `content/images/排程小幫手/`，全是假資料拍的）。
+- 小幫手改版時要改四處：`content/files/` 的安裝檔、FAQ 排程小幫手、操作說明書、群益和凱基安裝說明第 8 節的下載連結。
+- 原始碼：GitHub Joption-tw/joption-site（main）。
+
 ## 2026-12-26 01:21（林口新電腦 DESKTOP-RGBLBKA-DCC2）：放上「美國選擇權架構圖」，全站收費內容清掉
 - 新頁：FAQ →「選擇權知識」→「美國選擇權架構圖」（content/tools/美國選擇權架構圖.html，用內嵌工具顯示）。表上的數字是 2026-12-24 收盤價算的，不會自動更新。
 - 歐大規定：官網不能出現券商收費、交易費用的內容。十處文字、四張截圖、一張動畫已改，八張沒人用的舊圖已移除；以後寫官網、放截圖都要照做。
@@ -130,7 +135,7 @@ Joption 官網（https://www.joption.com.tw）。`content/*.md` 由 `build.py` �
 
 ## 重要做法
 - 下載檔放 `content/files/`（原樣複製，網址 `/files/檔名`）；`content/tools/` 只能放 html。
-- 排程小幫手改版時：換 `content/files/` 裡的安裝檔，並改兩個地方的連結版本號（群益安裝說明第 8 節、FAQ 排程小幫手頁）。
+- 排程小幫手改版時：換 `content/files/` 裡的安裝檔，並改四個地方的連結版本號（群益、凱基安裝說明第 8 節、FAQ 排程小幫手頁、排程小幫手操作說明書）。
 - 部署：`.github/workflows/deploy.yml` 已拆成 build／deploy 兩個工作、Pages 元件用 v5（11/24 同一工作裡 deploy-pages 連續找不到剛上傳的 github-pages 產物，拆開才好）。不要改回同一個工作；重跑請推新 commit，不要 re-run（會出現兩份產物）。
 - 轉址用 front matter `redirect: /路徑/`。
 - 側邊選單最下面的外部連結都是 `content/` 根目錄的轉址頁（只有 title／order／redirect）：歐大選擇權教室 900、富台指轉換器 910、歷史時間價值比對 920（sample/time-value）、示範帳號投資報表 930（Investment-Report demo）、同學會監控中心 940（/tools/monitor.html，11/24 起放進選單）。要加新的照這樣做一個 .md。
