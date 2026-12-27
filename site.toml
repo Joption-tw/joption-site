@@ -56,7 +56,7 @@ url = "/選單/硬體設備建議/"
 icon = "monitor"
 
 [[home_cards]]
-title = "訂閱及下載點"
+title = "下載及安裝說明"
 url = "/選單/下載及安裝說明/"
 icon = "download"
 
@@ -83,5 +83,5 @@ title = "Joption 平衡示範帳戶實績"
 url = "https://lihi.cc/2G8wG"
 
 [[footer_links]]
-title = "示範帳號 Telegram 通知群"
+title = "示範帳號 Telegram 通知群（僅供參考）"
 url = "https://t.me/jnotify1688"

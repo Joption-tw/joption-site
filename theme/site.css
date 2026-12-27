@@ -468,3 +468,27 @@ a.btn.dl-big:hover, a.btn.dl-big:focus-visible { animation: none; background: #f
 .dl-many a.btn.dl-big { width: 100%; font-size: 23px; padding: 16px 10px; }
 .dl-many p { grid-column: 1 / -1; margin: 0; }
 a.btn.dl-big:not([href]) { animation: none; background: #e9e4d8; color: var(--muted); }
+
+/* 僅供參考：有數字的地方都放這一條 */
+.prose .ref-note { display: flex; align-items: center; gap: 12px; margin: 16px 0; padding: 10px 14px; border: 2px dashed var(--ink); border-radius: 12px; background: var(--kraft); font-size: 15px; line-height: 1.6; }
+.prose .ref-note b { flex: none; padding: 3px 12px; border-radius: 999px; background: var(--ink); color: var(--coin); font-weight: 900; white-space: nowrap; }
+/* 懶人包參數表：一個步驟一張卡 */
+.prose .params { margin: 22px 4px 26px 0; border: var(--edge); border-radius: 16px; background: #fff; box-shadow: var(--pop-big); overflow: hidden; }
+.prose .params h3 { margin: 0; padding: 12px 18px; border-bottom: var(--edge); background: var(--coin); font-size: 21px; }
+.prose .p-bal h3 { background: var(--sky-deep); }
+.prose .p-out h3 { background: var(--indigo); color: #fff; }
+.prose .params > p { margin: 0; padding: 12px 18px; }
+.prose .params .table-wrap { margin: 0; border: 0; border-top: 2px solid var(--line); border-radius: 0; box-shadow: none; }
+.prose .params th { background: var(--paper); border-bottom: 2px solid var(--line); color: var(--muted); font-size: 14px; }
+.prose .params td { background: #fff !important; vertical-align: top; }
+.prose .params td:first-child { min-width: 8.5em; }
+.prose .params.p-in td:nth-child(2), .prose .params.p-bal td:nth-child(2) { color: var(--indigo); font-weight: 900; min-width: 10em; }
+.prose .params.p-out td:nth-child(3) { color: var(--indigo); font-weight: 700; }
+@media (max-width: 640px) {
+  .prose .ref-note { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .prose .params thead { display: none; }
+  .prose .params table, .prose .params tbody, .prose .params tr, .prose .params td { display: block; }
+  .prose .params tr { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .prose .params tr:last-child { border-bottom: 0; }
+  .prose .params td, .prose .params td:first-child { min-width: 0; padding: 2px 0; border: 0; font-size: 15px; }
+}
