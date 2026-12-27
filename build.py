@@ -550,8 +550,10 @@ def build(base=None, preview=False):
                     f'width="1120" height="1120" alt="" fetchpriority="high">{ART_FX}</div></div>{PAYOFF}</section>')
             body_class, full_title = "home", site["name"]
         else:
-            # 下載頁：下載鈕（和緊接著的介紹影片 .fv）放在標題正下方，連分享列都排在它後面
-            top = re.match(r'\s*(<div class="dl-top[ "].*?</div>(?:\s*<section class="fv".*?</script>)?)', content, re.S)
+            # 下載頁：下載鈕放在標題正下方，連分享列都排在它後面
+            # 內文有寫 <!--share--> 的頁（免費版頁），分享列就放在那個位置
+            top = (re.match(r'(.*?)<!--share-->', content, re.S)
+                   or re.match(r'\s*(<div class="dl-top[ "].*?</div>)', content, re.S))
             dl_top = top.group(1) if top else ""
             if top:
                 content = content[top.end():]
