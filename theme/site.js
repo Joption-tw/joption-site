@@ -252,8 +252,9 @@
         slots.forEach(function (s) {
           var url = map[s.dataset.dl];
           if (!url) { s.textContent = '客人下載網址：準備中'; return; }
-          s.innerHTML = '客人下載網址：<a href="' + url + '" target="_blank" rel="noopener"></a> <button type="button" class="dl-copy">複製</button>';
-          s.querySelector('a').textContent = url;
+          s.innerHTML = '<a class="btn dl-new" href="' + url + '" target="_blank" rel="noopener"></a> <button type="button" class="dl-copy">複製</button><div class="dl-url"></div>';
+          s.querySelector('a').textContent = '⬇ ' + (s.dataset.dlName || '') + '客人下載網頁(新版)';
+          s.querySelector('.dl-url').textContent = url;
           s.querySelector('button').addEventListener('click', function (ev) {
             var b = ev.currentTarget;
             navigator.clipboard.writeText(url).then(function () { b.textContent = '已複製'; setTimeout(function () { b.textContent = '複製'; }, 1500); });
