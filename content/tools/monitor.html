@@ -726,17 +726,17 @@ td.tog, .m-only { display: none; }
     const slots = slotsOf(c.settle), at = posOf(slots, SETTLE_MIN - c.last.days * 1440);
     if (at === null) return null;
     const i = slotOf(at);
-    let base = null, first = null;
+    let base = null, first = null, baseAt = 0;
     c.days.forEach((d, k) => {
       const v = c.data[k], p = posOf(slots, SETTLE_MIN - d * 1440);
       if (v === null || p === null) return;
-      if (p < i) base = v;
+      if (p < i) { base = v; baseAt = slotOf(p); }
       else if (first === null && slotOf(p) === i) first = v;
     });
     const from = base !== null ? base : first;
     if (!from) return null;
     const diff = c.last.value - from;
-    return { i: i, slots: slots, from: from, diff: diff, pct: diff / from * 100, vs: base !== null ? (i ? slotName(slots[i - 1], i - 1) : '上一盤') + '收盤' : '這盤開盤' };
+    return { i: i, slots: slots, from: from, diff: diff, pct: diff / from * 100, vs: base !== null ? slotName(slots[baseAt], baseAt) + '收盤' : '這盤開盤' };
   }
   // 時間價值最後一筆是幾點的：結算日 13:30 往前推剩下的天數
   function tvStamp(c) {
@@ -1069,7 +1069,7 @@ td.tog, .m-only { display: none; }
     const first = {};
     h.contracts.filter(c => c.live).forEach(c => { if (!first[c.settle] || c.date < first[c.settle]) first[c.settle] = c.date; });
     h.contracts.forEach(c => {
-      const friday = c.settle === '五';
+      const friday = c.settle !== '三';  // 週五選遇國定假日會延到週一結算，顏色照週五
       const color = c.date !== first[c.settle] ? 'var(--live-next)' : friday ? 'var(--coin-deep)' : 'var(--indigo)';
       if (c.live) live.push({ name: c.name, settle: c.settle, date: c.date, days: c.days, data: c.data, color: color, w: 3.2, main: true, gap: 4, live: true, last: c.last });
       else past.push({ name: c.name, settle: c.settle, date: c.date, days: c.days, data: c.data, color: friday ? 'var(--fri-past)' : 'var(--past)', w: 1.3 });

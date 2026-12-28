@@ -1,3 +1,7 @@
+## 2026-12-29 凌晨（林口新電腦 DESKTOP-RGBLBKA-DCC2）：同學會監控中心時間價值修正（歐大說更版）
+- 結算日遇國定假日順延到下一個交易日，「比○○收盤」改寫實際拿來比的那一盤。後台 Apps Script 第 54 版，原始碼和測試在私人 repo joption-monitor。
+- 原始碼：GitHub Joption-tw/joption-site（main）。
+
 ## 2026-12-28 晚上 林口新電腦：免費版頁個資說明的聯絡方式改 LINE@ 客服
 - 歐大選的。只換那一句，其他沒動。
 
