@@ -23,7 +23,7 @@ summary: 只有歐大登入後才看得到：各家下載點、安裝說明和�
 
 #### 下載點及安裝說明
 
-<div class="dl-owner" markdown="0" data-owner-secret data-ct="t5DmjLbpYFno2IgvCPpNzo1rCHpBR+TstyIfB6wufeNdmkQ4tyajb0JYexavT2F+DX0/ekOTEDnwucdUdLq6gnO0nFIywbci950qq7nEx86/wCTJiPcNQcCwJuBrKhAruM2kXuM5WWbeoQYx3Ekut+FXTSUq9SH7fZ2YE6Xto//GE9adFpSwVJoxkr9nk+k5wU8C1a1lBwWW/SbAV9QZ9cQh43C9zP4JQoR6GORB2l3RsVZTFeFIdYLj0QDXSOgBLEjI+Dq/IHxx5KkIHRxwrwYQPOFUrLT4jfVJFag6uIIJg9XQC6gcgb5T8PvGk2Uo7buisZfyuJl11o42ozDFESHxhOQT8wqGUZ+sylzBwbSMhzEKdFHd/gaIpA==" data-iv="G+5hKEdrxC/3MQ9P"><div class="dl-row"><a class="btn" href="/歐大專區/群益下載點及安裝說明/">群益下載點及安裝說明(舊版)</a><div class="dl-share" data-dl="capital" data-dl-name="群益">讀取中…</div></div>
+<div class="dl-owner" markdown="0" data-owner-secret data-ct="ipcFVi6puCZa0s+IkuYhYUAIRWq5n5m9dRr3MFxT8u2Uo1dCocGxwjLEWoXvlhCWuXnZqPRX3rBrbNZAM5IvQCrocmHUM5qY4PdfP7SVrtW7pCeexuktjHg8Cvq2IoWZxJhNMvxFgBUtrGNTNTDkIj+jyPhKu8gAZQQO2fYPTDeeAFla4n97irAx3NJ0gNVvFSDl39c2UxqMOxUvgMJ+exJ8JtxhvdEWGsKf0e677AkQoaSIJVDKjDblgszgWVJMIKZ7uGvF+V0JCiWn6S9RDRStPblw3U9DoySFXWs/meESH0XgkWKeeZy3L30LstUTNc6dzefBmcJmzyEo2Bwn2aX8Uw==" data-iv="KDILn3n2yY5RDwbe"><div class="dl-row"><a class="btn" href="/歐大專區/群益下載點及安裝說明/">群益下載點及安裝說明(舊版)</a><div class="dl-share" data-dl="capital" data-dl-name="群益">讀取中…</div></div>
 <div class="dl-row"><a class="btn" href="/歐大專區/凱基下載點及安裝說明/">凱基下載點及安裝說明(舊版)</a><div class="dl-share" data-dl="kgi" data-dl-name="凱基">讀取中…</div></div>
 <div class="dl-row"><a class="btn" href="/歐大專區/台新下載點及安裝說明/">台新下載點及安裝說明(舊版)</a><div class="dl-share" data-dl="taishin" data-dl-name="台新">讀取中…</div></div>
 <div class="dl-row"><a class="btn" href="/歐大專區/富邦期貨下載點及安裝說明/">富邦期貨下載點及安裝說明(舊版)</a><div class="dl-share" data-dl="fubon" data-dl-name="富邦期貨">讀取中…</div></div>
