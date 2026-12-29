@@ -1,3 +1,8 @@
+## 2026-12-29（林口新電腦 DESKTOP-RGBLBKA-DCC2）：歐大健檢工具 0.7.0 上架（歐大說更版）
+- 下載檔換成 `content/files/歐大健檢工具_0.7.0.exe`；說明頁加「網路或電腦會休眠、重開機要密碼」、圖 `06-會休眠.png`，`01-開始.png` 換新。
+- 官網、富邦、群益三個網頁從這版起放同一個檔（內容完全一樣），各自放在自己的網址下。
+- 圖是示範資料。原始碼：GitHub Joption-tw/joption-site（main）。
+
 ## 2026-12-29 凌晨（林口新電腦 DESKTOP-RGBLBKA-DCC2）：同學會監控中心時間價值修正（歐大說更版）
 - 結算日遇國定假日順延到下一個交易日，「比○○收盤」改寫實際拿來比的那一盤。後台 Apps Script 第 54 版，原始碼和測試在私人 repo joption-monitor。
 - 原始碼：GitHub Joption-tw/joption-site（main）。
